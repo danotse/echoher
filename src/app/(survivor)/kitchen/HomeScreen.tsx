@@ -2,11 +2,10 @@
 
 import Link from "next/link";
 import { useTranslations } from "next-intl";
+import { useState } from "react";
 import { Card, Chip, Eyebrow, Rings, ScreenColumn } from "@/components/ui";
 import { useSpace } from "@/lib/crypto";
-import { useMyReports } from "@/lib/report/client";
 import { SITUATION_CHOICES, type SituationChoiceId } from "@/lib/situation";
-import { KITCHEN_DESTINATIONS } from "./destinations";
 
 // Safe space home (Home.dc.html).
 const TILES = [
@@ -14,15 +13,20 @@ const TILES = [
   { href: "/kitchen/ask", eyebrow: "share", title: "shareTitle", tone: "purple", glow: "purple" },
   { href: "/kitchen/basics", eyebrow: "learn", title: "learnTitle", tone: "green", glow: "green" },
   { href: "/kitchen/help", eyebrow: "help", title: "helpTitle", tone: "slate", glow: "slate" },
-  { href: "/kitchen/share/report", eyebrow: "report", title: "reportTitle", tone: "accent-ink", glow: "accent" },
 ] as const;
+
+// Only the most common situations show at first; the rest are one tap away ("More…").
+// Every situation stays available; the one she chose always stays visible.
+const FIRST_SITUATIONS = 3;
 
 export function HomeScreen() {
   const t = useTranslations("home");
-  const all = useTranslations();
-  const common = useTranslations("common");
   const { settings, updateSettings } = useSpace();
   const choice = settings?.situation ?? null;
+  const [allSituations, setAllSituations] = useState(false);
+  const shownSituations = allSituations
+    ? SITUATION_CHOICES
+    : SITUATION_CHOICES.filter((c, i) => i < FIRST_SITUATIONS || c.id === choice);
 
   function choose(id: SituationChoiceId) {
     // Tapping the chosen chip again clears it. Stored encrypted, only on this phone.
@@ -48,11 +52,14 @@ export function HomeScreen() {
 
         <h2 className="mt-7 font-serif text-[28px] leading-tight text-fg">{t("happening")}</h2>
         <div role="group" aria-label={t("happening")} className="mt-4 flex flex-wrap gap-2">
-          {SITUATION_CHOICES.map((c) => (
+          {shownSituations.map((c) => (
             <Chip key={c.id} selected={choice === c.id} onClick={() => choose(c.id)}>
               {t(`situations.${c.id}`)}
             </Chip>
           ))}
+          <Chip onClick={() => setAllSituations((v) => !v)} aria-expanded={allSituations}>
+            {allSituations ? t("fewerSituations") : t("moreSituations")}
+          </Chip>
         </div>
         <p className="mt-4 text-[15px] leading-relaxed text-muted">{t(`situationNote.${choice ?? "none"}`)}</p>
       </Card>
@@ -66,29 +73,9 @@ export function HomeScreen() {
             </Card>
           </Link>
         ))}
-        <MyReportsTile />
       </div>
 
-      {/* Temporary "More" list until a nav design exists (CLAUDE.md §6). TODO(design) */}
-      <Card className="py-2">
-        <Eyebrow tone="muted" className="pt-3">
-          {common("more")}
-        </Eyebrow>
-        <ul className="mt-1">
-          {KITCHEN_DESTINATIONS.map(({ href, ns, titleKey = "title" }) => (
-            <li key={href} className="border-b border-line last:border-b-0">
-              <Link href={href} className="flex min-h-12 items-center justify-between text-base text-fg">
-                {all(`${ns}.${titleKey}`)}
-                <span aria-hidden className="text-muted">
-                  →
-                </span>
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </Card>
-
-      <div className="sticky bottom-4 mt-2 flex items-center justify-between gap-3 rounded-card bg-surface py-3 pl-5 pr-3">
+      <div className="mt-1 flex items-center justify-between gap-3 rounded-card bg-surface py-3 pl-5 pr-3">
         <div className="min-w-0">
           <p className="text-[17px] font-semibold text-fg">{t("danger")}</p>
           <p className="text-[14px] text-muted">{t("dangerSub")}</p>
@@ -104,19 +91,3 @@ export function HomeScreen() {
   );
 }
 
-/** "My reports" in the home tile style, with an in-app badge when an organization changed something. */
-function MyReportsTile() {
-  const t = useTranslations("report.mine");
-  const { anyChanged } = useMyReports(false);
-  return (
-    <Link href="/kitchen/share/reports" className="block">
-      <Card glow="purple" className="flex h-[111px] flex-col justify-between p-4" as="div">
-        <span className="flex items-center justify-between">
-          <Eyebrow tone="purple">{t("tileEyebrow")}</Eyebrow>
-          {anyChanged ? <span aria-label={t("changed")} className="size-3 rounded-full bg-accent" /> : null}
-        </span>
-        <p className="mt-8 font-serif text-[22px] leading-tight text-fg">{t("tileTitle")}</p>
-      </Card>
-    </Link>
-  );
-}

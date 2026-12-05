@@ -1,5 +1,6 @@
 "use client";
 
+import { SectionLinks } from "@/components/nav/SectionLinks";
 import Link from "next/link";
 import { useLocale, useTranslations } from "next-intl";
 import { Card, Eyebrow, ScreenColumn } from "@/components/ui";
@@ -76,6 +77,7 @@ export function LessonList() {
         })}
       </ol>
       <SituationPicker />
+      <SectionLinks section="learn" />
     </ScreenColumn>
   );
 }

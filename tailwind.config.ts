@@ -45,6 +45,7 @@ const config: Config = {
       },
       boxShadow: {
         orb: "var(--shadow-orb)",
+        nav: "var(--shadow-nav)",
       },
       fontFamily: {
         serif: ["var(--font-serif)"],
