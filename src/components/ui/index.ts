@@ -10,3 +10,4 @@ export { Rings } from "./Rings";
 export { RoundButton } from "./RoundButton";
 export { Row } from "./Row";
 export { ScreenColumn, ScreenFooter } from "./Screen";
+export { Switch } from "./Switch";

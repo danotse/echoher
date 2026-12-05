@@ -1,6 +1,104 @@
 {
   "title": "Choose what to share",
+  "eyebrow": "Who can see what you shared",
+  "levels": {
+    "me": {
+      "name": "Only me",
+      "body": "Only you can see what you wrote. Nothing is shared."
+    },
+    "counselor": {
+      "name": "Counselor",
+      "body": "A counselor sees a summary, never who you are."
+    },
+    "legal": {
+      "name": "Legal aid",
+      "body": "A legal aid service sees only the card you approve."
+    },
+    "police": {
+      "name": "Police",
+      "body": "The police see only the card you approve, after you say yes."
+    }
+  },
+  "levelsLabel": "Who can see it",
+  "neverShared": "Your name and phone are never shared.",
+  "continue": "Continue",
+  "noService": "No service of this kind is listed yet. You can call 7711 for free.",
+  "police": {
+    "eyebrow": "Before the police",
+    "title": "Would it be safe for you if the police contacted the person who hurt you?",
+    "body": "Once the police know, they may act on their own, and you may not be able to stop it. Only say yes if you feel safe with that.",
+    "yes": "Yes, share with the police",
+    "no": "No, or I'm not sure"
+  },
+  "mine": {
+    "title": "Your referrals",
+    "note": "Services message you only here, never by phone unless you put it on the card.",
+    "empty": "You haven't sent a referral yet.",
+    "loading": "Checking…",
+    "offline": "Can't check right now. Your referrals are safe; try again later.",
+    "expires": "Expires {date}",
+    "proposed": "Your counselor suggests this",
+    "review": "Review",
+    "takeBack": "Take it back",
+    "confirmTakeBack": "Take this referral back? The service won't be able to open it any more.",
+    "yesTakeBack": "Yes, take it back",
+    "showCode": "Show code",
+    "hideCode": "Hide code",
+    "codeLabel": "Your code",
+    "newMessage": "New message",
+    "openMessages": "Messages",
+    "closeMessages": "Close",
+    "noMessages": "No messages yet.",
+    "fromService": "Service",
+    "fromYou": "You",
+    "reply": "Write to the service…",
+    "send": "Send",
+    "sendFailed": "Not sent. Try again.",
+    "status": {
+      "proposed": "Suggested",
+      "sent": "Sent",
+      "accepted": "Accepted",
+      "meeting_booked": "Meeting booked",
+      "completed": "Completed",
+      "declined": "Declined",
+      "withdrawn": "Taken back"
+    }
+  },
   "card": {
-    "title": "Referral card"
+    "title": "Referral card",
+    "eyebrow": "Referral card",
+    "heading": "Before we send this, you decide what they see.",
+    "to": "To",
+    "from": "From",
+    "summary": "Summary from your counselor",
+    "summaryEmpty": "Write a short summary, or leave it off",
+    "summaryPlaceholder": "What you want them to know",
+    "children": "Children",
+    "childrenEmpty": "Add what you want them to know",
+    "childrenPlaceholder": "e.g. two children, ages kept private",
+    "area": "Area",
+    "areaSub": "{area} city only, no kebele",
+    "areaChoose": "Your city",
+    "phone": "Your phone number",
+    "phoneOff": "Off: they message you in this app",
+    "phoneOnEmpty": "Add the number they may call",
+    "phonePlaceholder": "Phone number",
+    "name": "Your name",
+    "nameOff": "Off: you stay {handle}",
+    "expires": "Expires in 7 days. You can take it back at any time.",
+    "encrypted": "The card is encrypted on your phone. The service opens it with a code only you hold.",
+    "notNow": "Not now",
+    "send": "Send referral",
+    "approve": "Approve and send",
+    "sending": "Sending…",
+    "failed": "It didn't send. Nothing was shared. Try again, or call:",
+    "offline": "Sending needs a connection. Nothing was shared. If you need help now:",
+    "notFound": "This referral isn't available any more.",
+    "sent": {
+      "eyebrow": "Sent",
+      "title": "Give this code to {service}.",
+      "body": "They need it to open your card. It's saved on this phone under Your referrals, encrypted with your PIN.",
+      "done": "Done"
+    }
   }
 }

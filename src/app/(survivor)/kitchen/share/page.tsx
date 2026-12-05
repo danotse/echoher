@@ -1,5 +1,10 @@
-import { Screen } from "@/components/Screen";
+import { Suspense } from "react";
+import { ConsentDial } from "./ConsentDial";
 
 export default function Page() {
-  return <Screen ns="share" backHref="/kitchen" />;
+  return (
+    <Suspense>
+      <ConsentDial />
+    </Suspense>
+  );
 }
