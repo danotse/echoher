@@ -31,7 +31,7 @@ export function MyReportsScreen() {
   if (crisis) return <FailsafeScreen reason="keyword" onBack={() => setCrisis(false)} onPerson={() => setCrisis(false)} />;
 
   return (
-    <ScreenColumn className="lg:grid lg:grid-cols-2 lg:content-start lg:items-start">
+    <ScreenColumn className="lg:grid lg:max-w-[1040px] lg:grid-cols-2 lg:content-start lg:items-start">
       <Card tone="hero" className="pb-8 lg:col-span-2">
         <BackLink href="/kitchen" label={common("back")} />
         <Eyebrow className="mt-8">{t("eyebrow")}</Eyebrow>

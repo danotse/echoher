@@ -61,7 +61,7 @@ export function DirectoryScreen() {
     normalize(`${helpline.number} ${t("hotline")} ${t("national")}`).includes(query);
 
   return (
-    <ScreenColumn>
+    <ScreenColumn className="lg:max-w-[1040px]">
       <SupportHeading eyebrow={t("eyebrow")} title={t("headline")} />
       <div className="flex min-w-0 gap-2">
         <label className="flex min-w-0 flex-1 items-center gap-2 rounded-full bg-surface px-4">
