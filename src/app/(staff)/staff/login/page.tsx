@@ -1,4 +1,5 @@
 import { redirect } from "next/navigation";
+import { DemoAccounts } from "@/components/demo/DemoAccounts";
 import { Card } from "@/components/ui";
 import { getStaffIdentity, staffHome } from "../_lib/session";
 import { StaffShell } from "../_ui/StaffShell";
@@ -14,6 +15,7 @@ export default async function Page() {
       <Card className="w-full max-w-lg md:p-7">
         <LoginForm />
       </Card>
+      <DemoAccounts />
     </StaffShell>
   );
 }

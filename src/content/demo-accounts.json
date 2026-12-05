@@ -1,0 +1,11 @@
+{
+  "survivor": {
+    "handle": "buna-4821",
+    "phrase": "market forest field rain"
+  },
+  "staff": [
+    { "role": "counselor", "email": "counselor@echoher.demo", "password": "U6sM-YgxL-cGtC-BwVL", "dashboard": "/staff/counselor" },
+    { "role": "provider", "email": "ewla@echoher.demo", "password": "6dUj-aknT-pbJG-gCyK", "dashboard": "/staff/provider" },
+    { "role": "admin", "email": "admin@echoher.demo", "password": "SkPa-fkbk-Bkji-VWtn", "dashboard": "/staff/admin" }
+  ]
+}

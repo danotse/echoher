@@ -47,5 +47,37 @@
   "reportTop": {
     "title": "Report abuse",
     "sub": "Safely, to a service you choose →"
+  },
+  "demoAccess": {
+    "eyebrow": "Hackathon demo · synthetic accounts",
+    "title": "Demo access for judges",
+    "intro": "Use these demo accounts to explore each role. Sign in through the normal login screen; each role keeps its existing permissions.",
+    "handle": "Demo handle",
+    "phrase": "Recovery phrase",
+    "email": "Email",
+    "password": "Password",
+    "login": "Staff sign in",
+    "dashboard": "Open dashboard",
+    "featureStatus": "Feature status: real and simulated",
+    "survivor": {
+      "title": "Survivor · returning",
+      "entry": "On this device, tap today on the calendar and enter the PIN you set. For recovery, open Keep my space → I already have my words.",
+      "sees": "Explore the safe space, chats, My reports, plan, vault, Mirror and fund.",
+      "local": "The PIN is specific to this device. Vault, plan, Mirror and fund data stay on that device and do not come back with the phrase.",
+      "limitation": "Demo limitation: the seeded buna-4821 account cannot currently be restored by the recovery form, which accepts her-xxxx names. Start a new space to explore the survivor screens.",
+      "link": "Keep my space"
+    },
+    "counselor": {
+      "title": "Counselor",
+      "sees": "Conversation queue, counselor chat and consent-based referrals."
+    },
+    "provider": {
+      "title": "EWLA partner · demo",
+      "sees": "Incoming reports and referrals in the partner console."
+    },
+    "admin": {
+      "title": "Admin / coordinator",
+      "sees": "Approve counselor applications, review overdue reports and view access logs."
+    }
   }
 }
