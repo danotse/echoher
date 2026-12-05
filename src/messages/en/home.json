@@ -43,5 +43,9 @@
   "dangerSub": "Free · Amharic, Oromo, Tigrinya",
   "call": "Call 7711",
   "moreSituations": "More…",
-  "fewerSituations": "Fewer"
+  "fewerSituations": "Fewer",
+  "reportTop": {
+    "title": "Report abuse",
+    "sub": "Safely, to a service you choose →"
+  }
 }

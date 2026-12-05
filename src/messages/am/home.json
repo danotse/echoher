@@ -43,5 +43,9 @@
   "dangerSub": "ነፃ · አማርኛ፣ ኦሮምኛ፣ ትግርኛ",
   "call": "7711 ደውዪ",
   "moreSituations": "ተጨማሪ…",
-  "fewerSituations": "ያነሰ"
+  "fewerSituations": "ያነሰ",
+  "reportTop": {
+    "title": "ጥቃትን ሪፖርት አድርጊ",
+    "sub": "በደህንነት፣ ለመረጥሽው አገልግሎት →"
+  }
 }

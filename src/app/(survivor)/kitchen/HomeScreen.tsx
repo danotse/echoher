@@ -35,6 +35,15 @@ export function HomeScreen() {
 
   return (
     <ScreenColumn>
+      {/* Report abuse first: the most important action, one tap from Home. Right padding keeps
+          the text clear of the fixed Exit control. TODO(design): not in Home.dc.html. */}
+      <Link
+        href="/kitchen/share/report"
+        className="flex min-h-[76px] flex-col justify-center rounded-card bg-accent-gradient py-3 pl-5 pr-28 text-on-accent"
+      >
+        <span className="font-serif text-[24px] leading-tight">{t("reportTop.title")}</span>
+        <span className="mt-0.5 text-[14px] opacity-90">{t("reportTop.sub")}</span>
+      </Link>
       <Card tone="hero" className="pb-7">
         <p className="flex items-center gap-2.5 text-[15px] text-muted">
           <span aria-hidden className="size-2 rounded-full bg-green-dot" />
