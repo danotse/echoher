@@ -303,7 +303,7 @@ function Chat({ handle, kept }: { handle: string; kept: boolean }) {
               aria-label={t("placeholder")}
               maxLength={4000}
               autoComplete="off"
-              className="min-w-0 flex-1 bg-transparent text-base text-fg placeholder:text-muted focus:outline-none md:focus-visible:outline-2 md:focus-visible:outline-offset-2 md:focus-visible:outline-accent-ink"
+              className="min-w-0 flex-1 bg-transparent text-base text-fg placeholder:text-muted focus:outline-none md:focus-visible:outline-2 md:focus-visible:outline-solid md:focus-visible:outline-offset-2 md:focus-visible:outline-accent-ink"
             />
             <button
               type="submit"
