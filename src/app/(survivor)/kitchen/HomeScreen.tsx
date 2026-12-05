@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { DemoAccounts } from "@/components/demo/DemoAccounts";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { Card, Chip, Eyebrow, Rings, ScreenColumn } from "@/components/ui";
@@ -96,6 +97,7 @@ export function HomeScreen() {
           {t("call")}
         </a>
       </div>
+      <DemoAccounts />
     </ScreenColumn>
   );
 }

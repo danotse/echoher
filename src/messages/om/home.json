@@ -2,5 +2,37 @@
   "reportTop": {
     "title": "Miidhaa gabaasi",
     "sub": "Nagaan, tajaajila filatteef →"
+  },
+  "demoAccess": {
+    "eyebrow": "Agarsiisa dorgommii · herregoota fakkeenyummaa",
+    "title": "Seensa agarsiisaa abbootii murtiif",
+    "intro": "Gahee hunda ilaaluuf herregoota agarsiisaa kana fayyadamaa. Fuula seensaa idilee irraa seenaa; hayyamni gahee hundaa akkuma jirutti itti fufa.",
+    "handle": "Maqaa agarsiisaa",
+    "phrase": "Jechoota deebisanii seensisan",
+    "email": "Imeelii",
+    "password": "Jecha icciitii",
+    "login": "Seensa hojjettootaa",
+    "dashboard": "Fuula hojii bani",
+    "featureStatus": "Haala tajaajilootaa: dhugaa fi fakkeenyummaa",
+    "survivor": {
+      "title": "Fayyadamtuu · deebitu",
+      "entry": "Meeshaa kana irratti guyyaa har’aa kalaandarii tuqaa; PIN ofii keessanii galchaa. Deebi’uuf, Bakka koo naaf kaa’i → Jechoonni koo na bira jiru banaa.",
+      "sees": "Bakka dhuunfaa, marii, gabaasota, karoora, kuusaa, Mirror fi qusannaa ilaalaa.",
+      "local": "PIN meeshaa kanaaf qofa. Kuusaan, karoorri, Mirror fi qusannaan meeshaa kana irratti hafu; jechoota deebisanii seensisan waliin hin deebi’an.",
+      "limitation": "Daangaa agarsiisaa: unkaan deebi’anii seensisu maqaa her-xxxx qofa waan fudhatuuf, herregni buna-4821 amma ittiin hin deebi’u. Fuulota fayyadamtuu ilaaluuf bakka haaraa jalqabaa.",
+      "link": "Bakka koo naaf kaa’i"
+    },
+    "counselor": {
+      "title": "Gorsituu",
+      "sees": "Tarree marii, marii gorsituu fi dabarsa hayyama irratti hundaa’e."
+    },
+    "provider": {
+      "title": "Dhaabbata EWLA · agarsiisa",
+      "sees": "Gabaasotaa fi dabarsawwan fuula dhaabbataa irratti dhufan."
+    },
+    "admin": {
+      "title": "Bulchaa / qindeessaa",
+      "sees": "Iyyata gorsitootaa raggaasisuu, gabaasota turanii fi galmee seensaa ilaalu."
+    }
   }
 }
