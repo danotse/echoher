@@ -1,6 +1,7 @@
 import { createCipheriv, createHash, randomBytes } from "node:crypto";
 import { hashPassword } from "better-auth/crypto";
-import { and, eq } from "drizzle-orm";
+import { and, eq, sql } from "drizzle-orm";
+import { SharedFieldsSchema } from "../lib/contracts";
 import { db } from "./index";
 import { account, counselorApplication, conversation, message, referral, service, user } from "./schema";
 import { services as directoryServices } from "../content";
@@ -12,6 +13,8 @@ const required = (key: string): string => {
 };
 const now = new Date();
 const uid = { admin: "seed-admin-2026", counselor: "seed-counselor-2026", provider: "seed-provider-2026", survivor: "seed-buna-4821" };
+const demoConversationId = "seed-demo-conversation";
+const demoSummary = "Synthetic demo: asked about options after unwanted pressure at a school. No identifying details.";
 
 async function upsertStaff(id: string, email: string, password: string, role: "admin" | "counselor" | "provider", displayName: string) {
   const passwordHash = await hashPassword(password);
@@ -62,15 +65,34 @@ async function main() {
   if (demoAccount[0]) await db.update(account).set({ password: recoveryHash, updatedAt: now }).where(eq(account.id, demoAccount[0].id));
   else await db.insert(account).values({ id: `${uid.survivor}-credential`, accountId: "buna-4821", providerId: "credential", userId: uid.survivor, password: recoveryHash });
 
+  const lastActivityAt = new Date(now.getTime() - 24 * 60 * 60 * 1000);
+  const handoffAt = new Date(lastActivityAt.getTime() - 2 * 60 * 1000);
+  const sharedFields = SharedFieldsSchema.parse({
+    facts: ["Asked about support after unwanted pressure at school"],
+    summary: true,
+    transcript: false,
+    sharedAt: handoffAt.toISOString(),
+  });
   await db.insert(conversation).values({
-    id: "seed-demo-conversation", survivorUserId: uid.survivor, assignedCounselorId: uid.counselor,
-    riskLevel: "support", abuseTypes: ["workplace_school"], aiSummary: "Synthetic demo: asked about options after unwanted pressure at a school. No identifying details.",
-    sharedFields: { situation: "workplace_school" }, status: "with_counselor", lastActivityAt: new Date(now.getTime() - 24 * 60 * 60 * 1000),
-  }).onConflictDoNothing();
-  const priorMessages = await db.select({ id: message.id }).from(message).where(eq(message.conversationId, "seed-demo-conversation")).limit(1);
+    id: demoConversationId, survivorUserId: uid.survivor, assignedCounselorId: uid.counselor,
+    riskLevel: "support", abuseTypes: ["workplace_school"], aiSummary: demoSummary,
+    sharedFields, status: "with_counselor", createdAt: handoffAt, lastActivityAt,
+  }).onConflictDoUpdate({
+    target: conversation.id,
+    // Upgrade only the legacy demo fixture. Leave any messages already on the server
+    // before this reseed outside the counselor's transcript.
+    set: { sharedFields: { ...sharedFields, sharedAt: now.toISOString() } },
+    setWhere: and(
+      eq(conversation.survivorUserId, uid.survivor),
+      eq(conversation.assignedCounselorId, uid.counselor),
+      eq(conversation.aiSummary, demoSummary),
+      sql`${conversation.sharedFields} = ${JSON.stringify({ situation: "workplace_school" })}::jsonb`,
+    ),
+  });
+  const priorMessages = await db.select({ id: message.id }).from(message).where(eq(message.conversationId, demoConversationId)).limit(1);
   if (!priorMessages.length) await db.insert(message).values([
-    { conversationId: "seed-demo-conversation", sender: "survivor", body: "I would like to understand what support choices are available after someone at school made me uncomfortable." },
-    { conversationId: "seed-demo-conversation", sender: "counselor", body: "I can explain the options at your pace. You do not need to share your name, and you can pause whenever you want." },
+    { conversationId: demoConversationId, sender: "survivor", body: "I would like to understand what support choices are available after someone at school made me uncomfortable.", createdAt: new Date(lastActivityAt.getTime() - 60 * 1000) },
+    { conversationId: demoConversationId, sender: "counselor", body: "I can explain the options at your pace. You do not need to share your name, and you can pause whenever you want.", createdAt: lastActivityAt },
   ]);
 
   const code = "DEMO-4821";
