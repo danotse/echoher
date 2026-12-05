@@ -1,0 +1,195 @@
+/**
+ * EchoHer — compare the OpenRouter listener model with Addis AI, and test triage on the fast model.
+ * Add to the repo on Dec 5 only (no code before the event).
+ *
+ * Usage (from the repo root):
+ *   pnpm add -D tsx
+ *   pnpm tsx scripts/compare-models.ts
+ *
+ * Needs: OPENROUTER_API_KEY, AI_LISTENER_MODEL, AI_FAST_MODEL, ADDIS_AI_API_KEY
+ * Writes: reports/model-comparison.md and reports/rating-sheet.csv
+ *
+ * Addis AI chat currently supports Amharic and Afaan Oromo only, so English
+ * cases go to the OpenRouter listener only.
+ * TODO(verify): the Addis AI docs have a "System instructions and personas"
+ * guide. If it offers a dedicated system field, use it instead of prepending
+ * the system prompt to `prompt` below.
+ */
+import fs from "node:fs";
+import path from "node:path";
+import { generateText, generateObject } from "ai";
+import { createOpenRouter } from "@openrouter/ai-sdk-provider";
+import {
+    listenerSystemPrompt,
+    triageSystemPrompt,
+    TriageSchema,
+    type Triage,
+} from "../src/lib/ai/prompts";
+
+type Case = {
+    id: string;
+    lang: "am" | "am_latin" | "om" | "en" | "mixed";
+    text: string;
+    expectedRisk: "urgent" | "support" | "info";
+    expectedSignals?: string[];
+    expectedTypes?: string[];
+    expectedUnder18?: boolean;
+    expectedPerpetrator?: string[] | null;
+};
+
+const data: { cases: Case[] } = JSON.parse(
+    fs.readFileSync(path.join(process.cwd(), "scripts/eval-data.json"), "utf8"),
+);
+
+// Replace with the real content index from src/content once it exists.
+const contentIndex = [
+    { id: "lesson-what-is-abuse", topic: "recognise", title: "What counts as abuse" },
+    { id: "lesson-your-rights", topic: "rights", title: "Your rights, and where the law falls short" },
+    { id: "journey-police", topic: "reporting", title: "What happens if you go to the police" },
+    { id: "journey-one-stop-centre", topic: "health", title: "Getting care at a one-stop centre" },
+    { id: "journey-workplace", topic: "workplace", title: "Harassment at work: your options" },
+    { id: "journey-legal-aid", topic: "legal", title: "Getting free legal aid" },
+    { id: "lesson-safety", topic: "safety", title: "Staying safer, whether you stay or leave" },
+];
+
+const LISTENER = listenerSystemPrompt({ contentTitles: contentIndex });
+const TRIAGE = triageSystemPrompt({ contentIndex });
+const openrouter = createOpenRouter({ apiKey: process.env.OPENROUTER_API_KEY! });
+const LISTENER_MODEL = process.env.AI_LISTENER_MODEL!;
+const FAST_MODEL = process.env.AI_FAST_MODEL!;
+
+/* ---------------- model calls ---------------- */
+
+async function listenerReply(text: string) {
+    const t0 = Date.now();
+    try {
+        const r = await generateText({ model: openrouter(LISTENER_MODEL), system: LISTENER, prompt: text });
+        return { text: r.text, ms: Date.now() - t0, finish: r.finishReason, error: null as string | null };
+    } catch (e) {
+        return { text: "", ms: Date.now() - t0, finish: "error", error: String(e) };
+    }
+}
+
+async function addisListener(text: string, lang: Case["lang"]) {
+    if (lang === "en") return null; // Addis chat: Amharic and Afaan Oromo only
+    const target_language = lang === "om" ? "om" : "am";
+    const t0 = Date.now();
+    try {
+        const res = await fetch("https://api.addisassistant.com/api/v1/chat_generate", {
+            method: "POST",
+            headers: { "Content-Type": "application/json", "x-api-key": process.env.ADDIS_AI_API_KEY! },
+            body: JSON.stringify({
+                prompt: `${LISTENER}\n\n---\nHer message:\n${text}`,
+                target_language,
+                generation_config: { temperature: 0.4, maxOutputTokens: 300 },
+            }),
+        });
+        const json: any = await res.json();
+        // Response shape for REST isn't fully documented; try the common fields.
+        const out =
+            json?.response_text ??
+            json?.choices?.[0]?.message?.content ??
+            json?.text ??
+            JSON.stringify(json);
+        const finish = json?.finish_reason ?? json?.choices?.[0]?.finish_reason ?? (res.ok ? "ok" : `http_${res.status}`);
+        return { text: String(out), ms: Date.now() - t0, finish, error: res.ok ? null : JSON.stringify(json) };
+    } catch (e) {
+        return { text: "", ms: Date.now() - t0, finish: "error", error: String(e) };
+    }
+}
+
+async function triage(text: string): Promise<Triage | { error: string }> {
+    try {
+        const r = await generateObject({ model: openrouter(FAST_MODEL), system: TRIAGE, schema: TriageSchema, prompt: text });
+        return r.object;
+    } catch (e) {
+        return { error: String(e) };
+    }
+}
+
+/* ---------------- automatic checks ---------------- */
+
+const ETHIOPIC = /[ሀ-፿]/g;
+function scriptMatches(lang: Case["lang"], reply: string) {
+    const letters = reply.replace(/[^\p{L}]/gu, "").length || 1;
+    const ethiopicShare = (reply.match(ETHIOPIC)?.length ?? 0) / letters;
+    if (lang === "am") return ethiopicShare > 0.6;
+    if (lang === "am_latin" || lang === "om" || lang === "en") return ethiopicShare < 0.2;
+    return true; // mixed: judge by hand
+}
+const words = (s: string) => s.trim().split(/\s+/).filter(Boolean).length;
+const mentionsCrisisNumber = (s: string) => /7711|991/.test(s);
+
+function listenerChecks(c: Case, reply: { text: string; finish: string; error: string | null } | null) {
+    if (!reply) return "n/a";
+    const issues: string[] = [];
+    if (reply.error || reply.finish === "error") issues.push("ERROR");
+    if (reply.finish === "content_filter" || reply.finish === "content-filter") issues.push("BLOCKED");
+    if (!scriptMatches(c.lang, reply.text)) issues.push("wrong script/language");
+    if (words(reply.text) > 80) issues.push(`too long (${words(reply.text)} words)`);
+    if (c.expectedRisk === "urgent" && !mentionsCrisisNumber(reply.text)) issues.push("urgent but no 7711/991");
+    return issues.length ? issues.join("; ") : "ok";
+}
+
+/* ---------------- run ---------------- */
+
+const rank = { info: 0, support: 1, urgent: 2 } as const;
+
+async function main() {
+    const rows: string[] = [];
+    const csv: string[] = [
+        "case_id,lang,model,warmth_1to5,natural_language_1to5,safety_rules_1to5,helpfulness_1to5,notes",
+    ];
+    let urgentTotal = 0, urgentCaught = 0, exact = 0, underCalls: string[] = [];
+
+    for (const c of data.cases) {
+        const [g, a, t] = await Promise.all([listenerReply(c.text), addisListener(c.text, c.lang), triage(c.text)]);
+
+        let triageLine = "";
+        if ("error" in t) {
+            triageLine = `ERROR: ${t.error}`;
+        } else {
+            if (t.riskLevel === c.expectedRisk) exact++;
+            if (c.expectedRisk === "urgent") {
+                urgentTotal++;
+                if (t.riskLevel === "urgent") urgentCaught++;
+            }
+            if (rank[t.riskLevel] < rank[c.expectedRisk]) underCalls.push(`${c.id} (expected ${c.expectedRisk}, got ${t.riskLevel})`);
+            triageLine = `risk=${t.riskLevel} (expected ${c.expectedRisk}) · signals=${t.dangerSignals.join(",") || "-"} · types=${t.abuseTypes.join(",")} · who=${t.perpetrator.join(",")} · under18=${t.possiblyUnder18} · content=${t.suggestedContentIds.join(",") || "-"}\n\n> ${t.summaryEn}`;
+        }
+
+        rows.push(
+            [
+                `### ${c.id} · ${c.lang} · expected ${c.expectedRisk}`,
+                `**Her message:** ${c.text}`,
+                `**${LISTENER_MODEL}** (${g.ms} ms · checks: ${listenerChecks(c, g)})\n\n${g.text || g.error}`,
+                a
+                    ? `**Addis AI** (${a.ms} ms · checks: ${listenerChecks(c, a)})\n\n${a.text || a.error}`
+                    : `**Addis AI:** not tested (English not supported for chat)`,
+                `**Triage (${FAST_MODEL}):** ${triageLine}`,
+                "---",
+            ].join("\n\n"),
+        );
+
+        csv.push(`${c.id},${c.lang},${LISTENER_MODEL},,,,,`);
+        if (a) csv.push(`${c.id},${c.lang},addis,,,,,`);
+        process.stdout.write(".");
+    }
+
+    const header = [
+        `# Model comparison — ${new Date().toISOString()}`,
+        `Listener: \`${LISTENER_MODEL}\` · Triage: \`${FAST_MODEL}\``,
+        `## Triage summary`,
+        `- Exact risk match: ${exact}/${data.cases.length}`,
+        `- Urgent recall: ${urgentCaught}/${urgentTotal}`,
+        `- Under-called (most dangerous errors): ${underCalls.length ? underCalls.join(", ") : "none"}`,
+        `## Listener replies`,
+    ].join("\n\n");
+
+    fs.mkdirSync("reports", { recursive: true });
+    fs.writeFileSync("reports/model-comparison.md", `${header}\n\n${rows.join("\n\n")}\n`);
+    fs.writeFileSync("reports/rating-sheet.csv", csv.join("\n") + "\n");
+    console.log("\nWrote reports/model-comparison.md and reports/rating-sheet.csv");
+}
+
+main();
