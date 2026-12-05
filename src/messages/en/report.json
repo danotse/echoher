@@ -94,7 +94,13 @@
     "sending": "Sending…",
     "failed": "Not sent. Check your connection and try again.",
     "none": "No organizations are available right now. Please call 7711.",
-    "back": "Back to my answers"
+    "back": "Back to my answers",
+    "problems": {
+      "chooseFirst": "Choose who should receive your report first.",
+      "rateLimited": "Too many reports in a short time. Please wait a few minutes and try again.",
+      "session": "Your space needs to reconnect. Go back to Home and try again.",
+      "failed": "Not sent. Check your connection and try again."
+    }
   },
   "fields": {
     "abuseTypes": "What happened",

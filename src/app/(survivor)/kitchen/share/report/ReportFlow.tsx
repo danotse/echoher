@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useLocale, useTranslations } from "next-intl";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { FailsafeScreen, SimulatedBadge } from "@/components/safety";
 import { BackLink, Button, Card, Chip, Eyebrow, Row, ScreenColumn, ScreenFooter } from "@/components/ui";
 import type { Locale } from "@/i18n/config";
@@ -242,6 +242,9 @@ function Recipient({
   // Every field starts on except "in danger now" (she can switch any of them off).
   const [shared, setShared] = useState<Set<ReportField>>(() => new Set(proposal ? [] : REPORT_FIELDS.filter((f) => f !== "dangerNow")));
   const [state, setState] = useState<"idle" | "sending" | "failed">("idle");
+  // Why it did not send, so she is never left with a button that "does nothing".
+  const [problem, setProblem] = useState<"chooseFirst" | "rateLimited" | "session" | "failed" | null>(null);
+  const orgList = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     let active = true;
@@ -277,7 +280,12 @@ function Recipient({
 
   async function send() {
     const organization = orgs?.find((o) => o.id === chosen);
-    if (!organization) return;
+    if (!organization) {
+      setProblem("chooseFirst");
+      orgList.current?.scrollIntoView({ behavior: "smooth", block: "center" });
+      return;
+    }
+    setProblem(null);
     setState("sending");
     const body = JSON.stringify({ organizationId: organization.id, answers, shared: [...shared], locale, proposalId: proposal?.proposalId });
     const post = () => fetch("/api/reports", { method: "POST", credentials: "same-origin", headers: { "content-type": "application/json" }, body });
@@ -287,10 +295,14 @@ function Recipient({
         await ensureSession();
         res = await post();
       }
-      const parsed = CreateReportResponseSchema.safeParse(await res.json());
-      if (!res.ok || !parsed.success) return setState("failed");
+      const parsed = CreateReportResponseSchema.safeParse(await res.json().catch(() => null));
+      if (!res.ok || !parsed.success) {
+        setProblem(res.status === 429 ? "rateLimited" : res.status === 401 ? "session" : "failed");
+        return setState("failed");
+      }
       await onSent(parsed.data.code, organization, parsed.data.reportId);
     } catch {
+      setProblem("failed");
       setState("failed");
     }
   }
@@ -308,14 +320,17 @@ function Recipient({
       {orgs === null ? null : orgs.length === 0 ? (
         <Card><p className="text-base text-fg">{t("recipient.none")}</p></Card>
       ) : (
-        <div role="radiogroup" aria-label={t("recipient.heading")} className="flex flex-col gap-2.5">
+        <div ref={orgList} role="radiogroup" aria-label={t("recipient.heading")} className="flex flex-col gap-2.5">
           {orgs.map((o) => (
             <button
               key={o.id}
               type="button"
               role="radio"
               aria-checked={chosen === o.id}
-              onClick={() => setChosen(o.id)}
+              onClick={() => {
+                setChosen(o.id);
+                setProblem(null);
+              }}
               className={cn("flex items-center justify-between gap-3 rounded-card border-2 bg-surface p-4 text-left", chosen === o.id ? "border-accent" : "border-transparent")}
             >
               <span>
@@ -352,8 +367,8 @@ function Recipient({
       </Card>
 
       <ScreenFooter>
-        <p role="alert" className="min-h-6 text-center text-[15px] text-accent-ink">{state === "failed" ? t("recipient.failed") : null}</p>
-        <Button onClick={send} disabled={!chosen || state === "sending"}>
+        <p role="alert" className="min-h-6 text-center text-[15px] text-accent-ink">{problem ? t(`recipient.problems.${problem}`) : null}</p>
+        <Button onClick={send} disabled={state === "sending"}>
           {state === "sending" ? t("recipient.sending") : t("recipient.send")}
         </Button>
       </ScreenFooter>

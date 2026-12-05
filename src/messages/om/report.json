@@ -24,5 +24,13 @@
     "completed": "Xumurameera",
     "declined": "Didameera",
     "withdrawn": "Deebifameera"
+  },
+  "recipient": {
+    "problems": {
+      "chooseFirst": "Dura gabaasa kee eenyu akka fudhatu filadhu.",
+      "rateLimited": "Yeroo gabaabaa keessatti gabaasni baay'een ergameera. Daqiiqaa muraasa eegiitii irra deebi'i.",
+      "session": "Bakki kee irra deebi'ee walqunnamuu qaba. Gara Manaatti deebi'iitii irra deebi'i.",
+      "failed": "Hin ergamne. Walqunnamtii kee mirkaneessiitii irra deebi'i."
+    }
   }
 }
