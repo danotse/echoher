@@ -14,9 +14,10 @@ function isEditable(target: EventTarget | null): boolean {
 
 /**
  * Visible "Exit" pill + Esc key + triple tap anywhere. Render once per survivor layout.
- * Sits where the designs put Exit: top-right of the hero card.
+ * Sits where the designs put Exit: top-right of the hero card. `pill={false}` keeps Esc and
+ * triple tap for a screen that renders its own visible exit control (helper "End & wipe").
  */
-export function QuickExit() {
+export function QuickExit({ pill = true }: { pill?: boolean }) {
   const t = useTranslations("common");
 
   useEffect(() => {
@@ -40,6 +41,7 @@ export function QuickExit() {
     };
   }, []);
 
+  if (!pill) return null;
   return (
     <div className="pointer-events-none fixed inset-x-0 top-[var(--exit-top,40px)] z-50 mx-auto flex max-w-[430px] justify-end px-9">
       <button

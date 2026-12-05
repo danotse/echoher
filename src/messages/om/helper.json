@@ -1,1 +1,70 @@
-{}
+{
+  "title": "Haala gargaaraa",
+  "intro": {
+    "eyebrow": "Haala gargaaraa · hojjettuu ekisteenshinii fayyaa",
+    "title": "Dubartii bilbila hin qabne gargaaruu.",
+    "stepsLabel": "Maal gochuu qabdu",
+    "steps": {
+      "private": {
+        "title": "Yeroo dhuunfaa barbaadi",
+        "body": "Nama ishee miidhuu danda'u irraa fagaadhaa. Amma nagaa ta'uu isaa gaafadhu."
+      },
+      "play": {
+        "title": "Gaaffilee Afaan Amaaraatiin taphachiisi",
+        "body": "Isheen dhaggeeffattee deebifti. Homaa barreessuun si hin barbaachisu."
+      },
+      "call": {
+        "title": "Waliin 7711 bilbilaa",
+        "body": "Ykn wiirtuu tajaajila tokkootti daawwannaa qabadhaa."
+      }
+    },
+    "notice": "Maqaan hin kuufamu. Yeroo cufamu wanti hundi ni haqama.",
+    "start": "Yeroo dhuunfaa jalqabi"
+  },
+  "session": {
+    "title": "Yeroo gargaaraa",
+    "offline": "Toora ala · interneetiin hin barbaachisu",
+    "endWipe": "Xumuri & haqi",
+    "eyebrow": "Yeroo gargaaraa · maqaan hin kuufamu",
+    "hint": "Bilbila ishee harka kenni, ykn waliin dhaggeeffadhaa.",
+    "question": "Gaaffii {current} kan {total}",
+    "play": "Gaaffii taphachiisi",
+    "pause": "Dhaabi",
+    "answers": "Deebii ishee"
+  },
+  "result": {
+    "eyebrow": "Deebiin ishee maal agarsiisa",
+    "now": {
+      "title": "Har'a nageenyi ishee eegamaa dhiisuu danda'a.",
+      "body": "Amma waliin 7711 bilbilaa. Namni amma ishee miidhaa jiraannaan poolisii 991 bilbilaa."
+    },
+    "support": {
+      "title": "Wanti isheen keessa jirtu maqaa qaba.",
+      "body": "Deebiin ishee miidhaa agarsiisa. Dogoggora ishee miti, gargaarsis bilisa."
+    },
+    "none": {
+      "title": "Deebiin ishee amma miidhaa hin agarsiisu.",
+      "body": "Wantoonni jijjiiramuu danda'u. Yeroo kamiyyuu 7711 bilisaan bilbiluu dandeessi."
+    },
+    "signs": "Eeyyee ykn yeroo tokko tokko jette",
+    "note": "Kun qorannoo yookaan gorsa seeraa miti. Itti aanee maal akka ta'u kan murteessitu ishee qofa.",
+    "call": "Waliin 7711 bilbilaa",
+    "again": "Irra deebi'ii jalqabi"
+  },
+  "referral": {
+    "open": "Kaardii riferaalaa qopheessi (filannoo)",
+    "eyebrow": "Kaardii riferaalaa · yoo isheen eeyyamte qofa",
+    "heading": "Tajaajilli maal akka argu kan murteessitu ishee.",
+    "service": "Tajaajila",
+    "summary": "Deebiin ishee maal agarsiisa",
+    "summaryNone": "Wanti isheen eeyyee jette hin jiru",
+    "areaOff": "Dhaamsameera: magaalaan kaardii irra hin jiru",
+    "name": "Maqaa ishee",
+    "nameOff": "Dhaamsameera: maqaan gonkumaa kaardii irra hin jiru",
+    "consent": "Isheen kaardii kanaaf eeyyamteetti",
+    "show": "Kaardii agarsiisi",
+    "change": "Jijjiiri",
+    "noName": "Maqaa hin qabu",
+    "local": "Kaardiin kun iskiriinii kana irra qofa jira. Homtuu hin ergamu, hin kuufamus. Tajaajila biratti agarsiisi; \"Xumuri & haqi\" ni haqa."
+  }
+}

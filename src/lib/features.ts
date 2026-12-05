@@ -27,7 +27,7 @@ export const FEATURES: readonly Feature[] = [
   { id: "community", name: "Community stories + AI cleaning + moderation", status: "real", note: "No identity stored on stories or comments." },
   { id: "on-device-stores", name: "Vault, safety plan, savings tracker", status: "real", note: "Encrypted on her phone only, including notes, photos, and EWLA attachment drafts." },
   { id: "counselor-approval", name: "Staff application and admin review", status: "real", note: "Staff sign in with email and password after an administrator approves counselor or provider access." },
-  { id: "helper-mode", name: "Helper mode", status: "real", note: "Works fully offline." },
+  { id: "helper-mode", name: "Helper mode", status: "real", note: "Works fully offline: six spoken Amharic questions, answers held in memory only, End & wipe clears everything. The optional referral card is shown on screen, never sent or saved." },
   { id: "multilingual", name: "Multilingual (am, om, en)", status: "real", note: "Locale stored in a cookie." },
   { id: "equb-fund", name: "Equb safety fund tracker", status: "real", note: "On her phone." },
   { id: "financial-link", name: "Enat Bank / financial support link, equb group payouts", status: "simulated", note: "No bank is contacted." },

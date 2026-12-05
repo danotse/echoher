@@ -60,6 +60,19 @@ export const scenarioSchema = z.object({
   audio: z.string().nullable(), review: reviewSchema.nullable(),
   resultTitle: z.string().min(1),
 });
+export const helperAnswerIds = ["yes", "sometimes", "no"] as const;
+export type HelperAnswer = (typeof helperAnswerIds)[number];
+/** Helper mode check: six spoken questions; "yes" always means a concern. */
+export const helperCheckSchema = z.object({
+  situations: z.array(situationSchema).min(1),
+  answers: z.object({ yes: z.string().min(1), sometimes: z.string().min(1), no: z.string().min(1) }),
+  questions: z.array(z.object({
+    id: z.string().regex(/^[a-z0-9-]+$/), text: z.string().min(1), sign: z.string().min(1),
+    urgent: z.boolean(), audio: z.string().nullable(),
+  })).length(6),
+  review: reviewSchema.nullable(),
+});
+export type HelperCheck = z.infer<typeof helperCheckSchema>;
 export const crisisTextSchema = z.object({ title: z.string(), intro: z.string(), numbers: z.array(z.object({ label: z.string(), number: z.string() })).min(3), footer: z.string() });
 export const confidentialitySchema = z.object({ title: z.string(), notice: z.string(), limits: z.array(z.string()).min(1), reviewer: z.string(), reviewedAt: z.string().date() });
 export const serviceSchema = z.object({

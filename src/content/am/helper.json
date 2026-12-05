@@ -1,0 +1,63 @@
+{
+  "situations": [
+    "partner",
+    "family",
+    "trusted_person",
+    "workplace_school",
+    "domestic_work_trafficking",
+    "stranger_public",
+    "online",
+    "marriage_practices",
+    "conflict"
+  ],
+  "answers": {
+    "yes": "አዎ",
+    "sometimes": "አንዳንዴ",
+    "no": "አይ"
+  },
+  "questions": [
+    {
+      "id": "body",
+      "text": "አንድ ሰው መቶሽ፣ ገፍቶሽ ወይም አንቆሽ ያውቃል?",
+      "sign": "አካላዊ ጥቃት",
+      "urgent": false,
+      "audio": "/audio/am/helper-01.mp3"
+    },
+    {
+      "id": "money",
+      "text": "ገንዘብሽን ይቆጣጠራሉ?",
+      "sign": "ገንዘብን መቆጣጠር",
+      "urgent": false,
+      "audio": "/audio/am/helper-02.mp3"
+    },
+    {
+      "id": "forced",
+      "text": "ያልፈለግሽውን ወሲብ ወይም ንክኪ እንድትፈጽሚ ተገደሽ ያውቃል?",
+      "sign": "ወሲባዊ ጥቃት",
+      "urgent": false,
+      "audio": "/audio/am/helper-03.mp3"
+    },
+    {
+      "id": "fear",
+      "text": "በቤት፣ በሥራ ወይም በትምህርት ቤት የምትፈሪው ሰው አለ?",
+      "sign": "በፍርሃት መኖር",
+      "urgent": false,
+      "audio": "/audio/am/helper-04.mp3"
+    },
+    {
+      "id": "watch",
+      "text": "ስልክሽን የሚፈትሽ ወይም ሰዎችን እንዳታገኚ የሚከለክልሽ ሰው አለ?",
+      "sign": "ቁጥጥርና ክትትል",
+      "urgent": false,
+      "audio": "/audio/am/helper-05.mp3"
+    },
+    {
+      "id": "tonight",
+      "text": "ዛሬ ወደምታድሪበት ቦታ መመለስ ያስፈራሻል?",
+      "sign": "ዛሬ ደህንነቷ የተጠበቀ ላይሆን ይችላል",
+      "urgent": true,
+      "audio": "/audio/am/helper-06.mp3"
+    }
+  ],
+  "review": null
+}
