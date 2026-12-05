@@ -8,10 +8,12 @@ import { staffHome, type StaffRole } from "../_lib/session";
 
 type View = "login" | "apply" | StaffRole;
 
-export async function StaffShell({ view, children, staff }: {
+export async function StaffShell({ view, children, staff, title, eyebrow }: {
   view: View;
   children?: ReactNode;
   staff?: { name: string; role: StaffRole };
+  title?: string;
+  eyebrow?: string;
 }) {
   const t = await getTranslations("staff");
   const links = staff
@@ -52,8 +54,8 @@ export async function StaffShell({ view, children, staff }: {
       </Card>
       <main className="flex min-w-0 flex-col gap-5 py-1">
         <header className="px-1">
-          <Eyebrow tone="muted">{t("workspace")}</Eyebrow>
-          <h1 className="mt-1 font-serif text-4xl leading-[1.1] md:text-[42px]">{t(`${view}.title`)}</h1>
+          <Eyebrow tone="muted">{eyebrow ?? t("workspace")}</Eyebrow>
+          <h1 className="mt-1 font-serif text-4xl leading-[1.1] md:text-[42px]">{title ?? t(`${view}.title`)}</h1>
         </header>
         {children}
       </main>

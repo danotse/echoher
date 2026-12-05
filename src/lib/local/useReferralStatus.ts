@@ -35,6 +35,7 @@ export function useReferralStatus(journey: JourneyId) {
   const matching = handle && snapshot?.handle === handle ? snapshot : undefined;
   const entry = matching?.journeys[journey];
   return {
+    referralId: entry?.referralId,
     status: entry && Date.parse(entry.expiresAt) > now ? entry.status : undefined,
     checkedAt: matching?.checkedAt,
     stale: query.isError || query.isPaused || (!query.data && Boolean(matching)),

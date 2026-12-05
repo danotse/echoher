@@ -16,9 +16,9 @@ export function isStaffRole(role: unknown): role is StaffRole {
   return role === "admin" || role === "counselor" || role === "provider";
 }
 
-export async function getStaffIdentity() {
+export async function getStaffIdentity(requestHeaders?: Headers) {
   const session = await auth.api.getSession({
-    headers: await headers(),
+    headers: requestHeaders ?? await headers(),
     query: { disableCookieCache: true },
   });
   const member = session?.user;

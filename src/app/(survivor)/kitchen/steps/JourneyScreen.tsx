@@ -16,6 +16,7 @@ import { useLearningOffline } from "@/lib/offline/useLearningOffline";
 import { cn } from "@/lib/utils";
 import { nextLink } from "../_learning/controls";
 import { ChoicePill, GuideNote, SupportHeading, useSupportDate } from "../_support/ui";
+import { ReferralViewHistory, ReferralViews } from "../_support/ReferralViews";
 
 const subscribeOnline = (listener: () => void) => onlineManager.subscribe(listener);
 const activeStep: Partial<Record<ReferralStatus, number>> = {
@@ -55,7 +56,7 @@ export function JourneyScreen() {
 
 function JourneyTimeline({ journey, content }: { journey: JourneyId; content: NonNullable<ReturnType<typeof getJourney>> }) {
   const t = useTranslations("steps");
-  const { status, checkedAt, stale } = useReferralStatus(journey);
+  const { status, referralId, checkedAt, stale } = useReferralStatus(journey);
   const online = useSyncExternalStore(subscribeOnline, () => onlineManager.isOnline(), () => false);
   const formatDate = useSupportDate();
   const current = status ? activeStep[status] : undefined;
@@ -98,6 +99,8 @@ function JourneyTimeline({ journey, content }: { journey: JourneyId; content: No
           : <p>{t("unavailable")}</p>}
         {(!online || stale) && <Link href="/kitchen/now" className="inline-flex min-h-11 items-center font-semibold text-accent-ink">{t("emergency")}</Link>}
       </div>
+      {referralId && <ReferralViews key={referralId} referralId={referralId} />}
+      <ReferralViewHistory current={referralId} />
       <GuideNote review={content.review} />
       <Link href={canReview ? "/kitchen/share/card" : "/kitchen/places"}
         prefetch={canReview ? false : undefined} className={nextLink}>

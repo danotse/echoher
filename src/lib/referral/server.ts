@@ -35,5 +35,8 @@ export const DAY_MS = 24 * 60 * 60 * 1000;
 
 /** True if Postgres refused the insert/update because the code hash already exists. */
 export function isUniqueViolation(error: unknown): boolean {
-  return typeof error === "object" && error !== null && "code" in error && (error as { code: unknown }).code === "23505";
+  if (typeof error !== "object" || !error) return false;
+  if ("code" in error && error.code === "23505") return true;
+  return error instanceof Error && typeof error.cause === "object" &&
+    error.cause !== null && "code" in error.cause && error.cause.code === "23505";
 }
