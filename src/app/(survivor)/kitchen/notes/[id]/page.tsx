@@ -1,5 +1,6 @@
-import { Screen } from "@/components/Screen";
+import { StoryScreen } from "./StoryScreen";
 
-export default function Page() {
-  return <Screen ns="notes" titleKey="story.title" backHref="/kitchen/notes" />;
+export default async function Page({ params }: PageProps<"/kitchen/notes/[id]">) {
+  const { id } = await params;
+  return <StoryScreen key={id} id={id} />;
 }

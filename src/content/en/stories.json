@@ -1,0 +1,22 @@
+[
+  {
+    "id": "sample-elders",
+    "body": "The day I said no to the elders. My mother sat next to me. When they asked me to forgive him again, my hands were shaking. I said I needed time. Nobody had ever heard me say that, not even me.",
+    "comments": [
+      { "id": "sample-elders-c1", "authorRole": "counselor", "counselorInitial": "M", "body": "Asking for time is a real choice, and you made it. If you want to talk, I am here." },
+      { "id": "sample-elders-c2", "authorRole": "community", "counselorInitial": null, "body": "I read this twice. Thank you." }
+    ]
+  },
+  {
+    "id": "sample-salary",
+    "body": "My salary, my name. I opened an account he does not know about. It started with 50 birr. Now when I feel afraid, I remember it is there.",
+    "comments": []
+  },
+  {
+    "id": "sample-lecturer",
+    "body": "I stopped going to his office alone. A lecturer kept asking me to come after class, and said my grade depended on it. I told a friend, and now we go together. I am still deciding if I will report it, and that is my choice.",
+    "comments": [
+      { "id": "sample-lecturer-c1", "authorRole": "community", "counselorInitial": null, "body": "Going together was smart. You are not alone in this." }
+    ]
+  }
+]

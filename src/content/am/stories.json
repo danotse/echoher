@@ -1,0 +1,22 @@
+[
+  {
+    "id": "sample-elders",
+    "body": "ሽማግሌዎቹን እምቢ ያልኩበት ቀን። እናቴ አጠገቤ ተቀምጣ ነበር። እንደገና ይቅር እንድለው ሲጠይቁኝ እጆቼ ይንቀጠቀጡ ነበር። ጊዜ ያስፈልገኛል አልኩ። ይህን ስል ማንም ሰምቶኝ አያውቅም፤ እኔም ጭምር።",
+    "comments": [
+      { "id": "sample-elders-c1", "authorRole": "counselor", "counselorInitial": "M", "body": "ጊዜ መጠየቅ እውነተኛ ምርጫ ነው፣ አንቺም መርጠሻል። ማውራት ከፈለግሽ እዚህ ነኝ።" },
+      { "id": "sample-elders-c2", "authorRole": "community", "counselorInitial": null, "body": "ሁለት ጊዜ አነበብኩት። አመሰግናለሁ።" }
+    ]
+  },
+  {
+    "id": "sample-salary",
+    "body": "ደመወዜ፣ ስሜ። እሱ የማያውቀው የባንክ ሂሳብ ከፈትኩ። በ50 ብር ጀመርኩ። አሁን ሲያስፈራኝ እዚያ እንዳለ አስታውሳለሁ።",
+    "comments": []
+  },
+  {
+    "id": "sample-lecturer",
+    "body": "ብቻዬን ወደ ቢሮው መሄድ አቆምኩ። አንድ መምህር ከክፍል በኋላ እንድመጣ ደጋግሞ ይጠይቀኝ ነበር፤ ውጤቴ በዚያ ላይ እንደሚወሰን ተናገረ። ለጓደኛዬ ነገርኳት፣ አሁን አብረን እንሄዳለን። ሪፖርት ማድረግ አለማድረጌን አሁንም እያሰብኩ ነው፤ ይህ የእኔ ምርጫ ነው።",
+    "comments": [
+      { "id": "sample-lecturer-c1", "authorRole": "community", "counselorInitial": null, "body": "አብሮ መሄዳችሁ ብልህነት ነው። በዚህ ብቻሽን አይደለሽም።" }
+    ]
+  }
+]
