@@ -23,8 +23,11 @@ import enElders from "./en/elders.json";
 import amHelp from "./am/help.json";
 import omHelp from "./om/help.json";
 import enHelp from "./en/help.json";
+import amHelper from "./am/helper.json";
+import omHelper from "./om/helper.json";
+import enHelper from "./en/helper.json";
 import { z } from "zod";
-import { confidentialitySchema, crisisTextSchema, guideSchema, helpContentSchema, journeyIds, journeySchema, lessonSchema, scenarioSchema, serviceSchema, situationIds, type Journey, type Lesson, type Scenario, type Service, type Situation } from "./schema";
+import { confidentialitySchema, crisisTextSchema, guideSchema, helpContentSchema, helperCheckSchema, journeyIds, journeySchema, lessonSchema, scenarioSchema, serviceSchema, situationIds, type Journey, type Lesson, type Scenario, type Service, type Situation } from "./schema";
 import { locales, type Locale } from "@/i18n/config";
 
 const validateList = <T>(schema: z.ZodType<T>, value: unknown, label: string): T[] => {
@@ -40,6 +43,7 @@ export const services: Service[] = validateList(serviceSchema, rawServices, "ser
 export const rightsGuides = { am: guideSchema.parse(amRights), om: guideSchema.parse(omRights), en: guideSchema.parse(enRights) };
 export const eldersGuides = { am: guideSchema.parse(amElders), om: guideSchema.parse(omElders), en: guideSchema.parse(enElders) };
 export const helpContent = { am: helpContentSchema.parse(amHelp), om: helpContentSchema.parse(omHelp), en: helpContentSchema.parse(enHelp) };
+export const helperCheck = { am: helperCheckSchema.parse(amHelper), om: helperCheckSchema.parse(omHelper), en: helperCheckSchema.parse(enHelper) };
 export const crisisText = { am: crisisTextSchema.parse(amCrisis), om: crisisTextSchema.parse(omCrisis), en: crisisTextSchema.parse(enCrisis) };
 export const confidentialityNotice = { am: confidentialitySchema.parse(amConfidentiality), om: confidentialitySchema.parse(omConfidentiality), en: confidentialitySchema.parse(enConfidentiality) };
 
@@ -55,6 +59,9 @@ export const listScenarios = (locale: Locale = "am", situation: Situation | null
   scenarios[locale].filter((item) => !situation || item.situations.includes(situation));
 
 for (const locale of locales) {
+  if (helperCheck[locale].questions.map(({ id }) => id).join() !== helperCheck.am.questions.map(({ id }) => id).join()) {
+    throw new Error(`Helper questions out of step for ${locale}`);
+  }
   for (const id of journeyIds) {
     if (journeys[locale].find((journey) => journey.id === id)?.steps.length !== 5) {
       throw new Error(`Expected five milestones for ${locale}:${id}`);

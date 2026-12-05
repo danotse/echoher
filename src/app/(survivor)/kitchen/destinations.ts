@@ -27,4 +27,5 @@ export const KITCHEN_DESTINATIONS: ReadonlyArray<{
   { href: "/kitchen/lock", ns: "lock" },
   { href: "/kitchen/key", ns: "key" },
   { href: "/telegram", ns: "telegram" },
+  { href: "/helper", ns: "helper" },
 ];

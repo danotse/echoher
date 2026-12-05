@@ -12,10 +12,11 @@ const pages = [
   "/kitchen/taste", "/kitchen/help", "/kitchen/now",
   "/kitchen/places", "/kitchen/steps", "/kitchen/rights", "/kitchen/elders",
   "/kitchen/mirror", "/kitchen/plan", "/kitchen/pantry", "/kitchen/budget",
+  "/helper", "/helper/session",
   ...lessons.map(({ id }) => `/kitchen/basics/${id}`),
 ];
 const audio = locales.flatMap((locale) =>
-  [...readContent(locale, "lessons"), ...readContent(locale, "scenarios")]
+  [...readContent(locale, "lessons"), ...readContent(locale, "scenarios"), ...readContent(locale, "helper").questions]
     .map(({ audio }) => audio)
     .filter((path) => path && existsSync(`public${path}`)),
 );

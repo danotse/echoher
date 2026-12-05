@@ -1,5 +1,11 @@
-import { Screen } from "@/components/Screen";
+import { QuickExit } from "@/components/safety";
+import { HelperIntro } from "./HelperIntro";
 
 export default function Page() {
-  return <Screen ns="helper" />;
+  return (
+    <>
+      <QuickExit />
+      <HelperIntro />
+    </>
+  );
 }

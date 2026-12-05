@@ -1,6 +1,70 @@
 {
-  "title": "Helper",
+  "title": "Helper mode",
+  "intro": {
+    "eyebrow": "Helper mode · health extension worker",
+    "title": "Helping a woman who has no phone.",
+    "stepsLabel": "What to do",
+    "steps": {
+      "private": {
+        "title": "Find a private moment",
+        "body": "Away from anyone who might hurt her. Ask if now is safe."
+      },
+      "play": {
+        "title": "Play the check in Amharic",
+        "body": "She listens and answers. You don’t need to write anything."
+      },
+      "call": {
+        "title": "Call 7711 together",
+        "body": "Or book a visit to the one-stop centre."
+      }
+    },
+    "notice": "No names saved. The session is wiped when you close it.",
+    "start": "Start a private session"
+  },
   "session": {
-    "title": "Helper session"
+    "title": "Helper session",
+    "offline": "Offline · no internet needed",
+    "endWipe": "End & wipe",
+    "eyebrow": "Helper session · no name saved",
+    "hint": "Hand her the phone, or listen together.",
+    "question": "Question {current} of {total}",
+    "play": "Play the question",
+    "pause": "Pause",
+    "answers": "Her answer"
+  },
+  "result": {
+    "eyebrow": "What her answers suggest",
+    "now": {
+      "title": "She may not be safe today.",
+      "body": "Call 7711 together now. If someone is hurting her right now, call the police on 991."
+    },
+    "support": {
+      "title": "What she lives with has a name.",
+      "body": "Her answers point to abuse. It is not her fault, and help is free."
+    },
+    "none": {
+      "title": "Her answers don’t point to abuse right now.",
+      "body": "Things can change. She can call 7711 at any time, for free."
+    },
+    "signs": "She said yes or sometimes to",
+    "note": "This is not a diagnosis or legal advice. Only she decides what happens next.",
+    "call": "Call 7711 together",
+    "again": "Start again"
+  },
+  "referral": {
+    "open": "Make a referral card (optional)",
+    "eyebrow": "Referral card · only if she says yes",
+    "heading": "She decides what the service sees.",
+    "service": "Service",
+    "summary": "What her answers suggest",
+    "summaryNone": "Nothing she said yes to",
+    "areaOff": "Off: no city on the card",
+    "name": "Her name",
+    "nameOff": "Off: no name is ever on the card",
+    "consent": "She said yes to this card",
+    "show": "Show the card",
+    "change": "Change",
+    "noName": "No name",
+    "local": "This card is only on this screen. Nothing is sent or saved. Show it at the service; End & wipe clears it."
   }
 }

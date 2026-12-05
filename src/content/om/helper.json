@@ -1,0 +1,63 @@
+{
+  "situations": [
+    "partner",
+    "family",
+    "trusted_person",
+    "workplace_school",
+    "domestic_work_trafficking",
+    "stranger_public",
+    "online",
+    "marriage_practices",
+    "conflict"
+  ],
+  "answers": {
+    "yes": "Eeyyee",
+    "sometimes": "Yeroo tokko tokko",
+    "no": "Lakki"
+  },
+  "questions": [
+    {
+      "id": "body",
+      "text": "Namni si rukute, si dhiibe ykn morma si qabe jiraa?",
+      "sign": "Miidhaa qaamaa",
+      "urgent": false,
+      "audio": null
+    },
+    {
+      "id": "money",
+      "text": "Namni maallaqa kee to'atu jiraa?",
+      "sign": "Maallaqa to'achuu",
+      "urgent": false,
+      "audio": null
+    },
+    {
+      "id": "forced",
+      "text": "Saal-qunnamtii ykn tuqaa hin barbaanne irratti dirqamtee beektaa?",
+      "sign": "Miidhaa saalaa",
+      "urgent": false,
+      "audio": null
+    },
+    {
+      "id": "fear",
+      "text": "Mana, hojii ykn mana barumsaatti nama sodaattu jiraa?",
+      "sign": "Sodaan jiraachuu",
+      "urgent": false,
+      "audio": null
+    },
+    {
+      "id": "watch",
+      "text": "Namni bilbila kee sakatta'u ykn namoota akka hin argine si dhorku jiraa?",
+      "sign": "To'annaa fi hordoffii",
+      "urgent": false,
+      "audio": null
+    },
+    {
+      "id": "tonight",
+      "text": "Har'a bakka itti bultu deemuun si sodaachisaa?",
+      "sign": "Har'a nageenyi ishee eegamaa dhiisuu danda'a",
+      "urgent": true,
+      "audio": null
+    }
+  ],
+  "review": null
+}

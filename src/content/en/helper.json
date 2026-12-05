@@ -1,0 +1,63 @@
+{
+  "situations": [
+    "partner",
+    "family",
+    "trusted_person",
+    "workplace_school",
+    "domestic_work_trafficking",
+    "stranger_public",
+    "online",
+    "marriage_practices",
+    "conflict"
+  ],
+  "answers": {
+    "yes": "Yes",
+    "sometimes": "Sometimes",
+    "no": "No"
+  },
+  "questions": [
+    {
+      "id": "body",
+      "text": "Has someone ever hit, pushed or choked you?",
+      "sign": "Physical violence",
+      "urgent": false,
+      "audio": null
+    },
+    {
+      "id": "money",
+      "text": "Does someone control your money?",
+      "sign": "Control of money",
+      "urgent": false,
+      "audio": null
+    },
+    {
+      "id": "forced",
+      "text": "Has someone forced you into sex or touching you did not want?",
+      "sign": "Sexual violence",
+      "urgent": false,
+      "audio": null
+    },
+    {
+      "id": "fear",
+      "text": "Is there someone you are afraid of, at home, at work or at school?",
+      "sign": "Living in fear",
+      "urgent": false,
+      "audio": null
+    },
+    {
+      "id": "watch",
+      "text": "Does someone check your phone or stop you from seeing people?",
+      "sign": "Control and watching",
+      "urgent": false,
+      "audio": null
+    },
+    {
+      "id": "tonight",
+      "text": "Are you afraid to go back tonight to where you sleep?",
+      "sign": "She may not be safe today",
+      "urgent": true,
+      "audio": null
+    }
+  ],
+  "review": null
+}

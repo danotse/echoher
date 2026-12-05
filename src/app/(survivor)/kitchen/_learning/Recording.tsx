@@ -15,7 +15,13 @@ function formatTime(seconds: number) {
   return `${Math.floor(whole / 60)}:${String(whole % 60).padStart(2, "0")}`;
 }
 
-export function Recording({ src, locale, compact = false }: { src: string | null; locale: Locale; compact?: boolean }) {
+export function Recording({ src, locale, compact = false, row }: {
+  src: string | null;
+  locale: Locale;
+  compact?: boolean;
+  /** Big play disc beside the waveform (HelperSession design), with its own labels. */
+  row?: { play: string; pause: string };
+}) {
   const t = useTranslations("basics");
   const taste = useTranslations("taste");
   const audio = useRef<HTMLAudioElement>(null);
@@ -55,7 +61,20 @@ export function Recording({ src, locale, compact = false }: { src: string | null
         onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)}
         onEnded={() => setPlaying(false)} onError={() => { setFailed(true); setPlaying(false); }}
       />}
-      {compact ? (
+      {row ? (
+        <div className="flex items-center gap-3.5">
+          <RoundButton className="size-16 shrink-0 text-[28px] text-accent-ink disabled:opacity-50"
+            aria-label={playing ? row.pause : row.play} onClick={toggle} disabled={unavailable}>
+            <span aria-hidden>{playing ? "Ⅱ" : "▸"}</span>
+          </RoundButton>
+          <div aria-hidden className="flex h-11 flex-1 items-center gap-0.5 sm:gap-1">
+            {bars.slice(0, 26).map((height, index) => (
+              <span key={index} style={{ height }}
+                className={`flex-1 rounded-xs ${duration && index / 26 < position / duration ? "bg-surface" : "bg-surface/45"}`} />
+            ))}
+          </div>
+        </div>
+      ) : compact ? (
         <button type="button" disabled={unavailable} onClick={toggle}
           className="flex min-h-11 items-center gap-2 rounded-full bg-surface/25 px-4 text-sm text-inherit disabled:opacity-50">
           <span aria-hidden>{playing ? "Ⅱ" : "▸"}</span>
@@ -98,7 +117,7 @@ export function Recording({ src, locale, compact = false }: { src: string | null
           </div>
         </>
       )}
-      {unavailable && <p role="status" className="mt-2 text-sm">{compact ? taste("noAudio") : t("noAudio")}</p>}
+      {unavailable && <p role="status" className="mt-2 text-sm">{compact || row ? taste("noAudio") : t("noAudio")}</p>}
     </div>
   );
 }

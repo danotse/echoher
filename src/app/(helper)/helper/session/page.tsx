@@ -1,5 +1,12 @@
-import { Screen } from "@/components/Screen";
+import { QuickExit } from "@/components/safety";
+import { HelperSession } from "./HelperSession";
 
 export default function Page() {
-  return <Screen ns="helper" titleKey="session.title" backHref="/helper" />;
+  return (
+    <>
+      {/* Esc and triple tap still exit; the visible control is the session's "End & wipe". */}
+      <QuickExit pill={false} />
+      <HelperSession />
+    </>
+  );
 }
