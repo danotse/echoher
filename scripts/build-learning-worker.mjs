@@ -11,6 +11,7 @@ const pages = [
   "/", "/kitchen", "/kitchen/unlock", "/kitchen/setup", "/kitchen/basics",
   "/kitchen/taste", "/kitchen/help", "/kitchen/now",
   "/kitchen/places", "/kitchen/steps", "/kitchen/rights", "/kitchen/elders",
+  "/kitchen/mirror", "/kitchen/plan", "/kitchen/pantry", "/kitchen/budget",
   ...lessons.map(({ id }) => `/kitchen/basics/${id}`),
 ];
 const audio = locales.flatMap((locale) =>

@@ -1,1 +1,12 @@
-{}
+{
+  "title": "Karoora nageenyaa",
+  "headline": "Karoora turuuf ykn deemuuf.",
+  "choose": "Karoora filadhu",
+  "staying": "Turuu",
+  "leaving": "Deemuu",
+  "saved": "{total} keessaa {count} qophaa’e · bilbila kana irratti kuufame",
+  "loading": "Karoora kee banaa jira…",
+  "error": "Karoora kee bilbila kana irratti dubbisuu ykn kuusuun hin danda’amne.",
+  "guidance": "Waan nageenya sitti dhageessisu fayyadami. Gorsa seeraa miti. Gamaaggama naannoo eeggata.",
+  "help": "Amma gargaarsa argadhu"
+}

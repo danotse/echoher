@@ -1,3 +1,12 @@
 {
-  "title": "Safety plan"
+  "title": "Safety plan",
+  "headline": "A plan for staying, or for leaving.",
+  "choose": "Choose a plan",
+  "staying": "Staying",
+  "leaving": "Leaving",
+  "saved": "{count} of {total} ready · saved on this phone",
+  "loading": "Opening your plan…",
+  "error": "Couldn’t read or save your plan on this phone.",
+  "guidance": "Use the prompts that feel safe for you. Information, not legal advice. Local review pending.",
+  "help": "Find help now"
 }

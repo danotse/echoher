@@ -1,0 +1,18 @@
+{
+  "staying": [
+    "A code word I can agree on with someone I trust",
+    "A safe way to contact support",
+    "Important papers somewhere I can safely reach",
+    "A nearby health service and its hours",
+    "A place I can reach if I need space"
+  ],
+  "leaving": [
+    "A place I could go and a way to get there",
+    "Someone I can reach if I need help",
+    "Essential documents, keys and medication, if safe to gather",
+    "What anyone who depends on me might need",
+    "A safe way to reach money for essentials"
+  ],
+  "source": "https://www.who.int/publications/i/item/WHO-RHR-14.26",
+  "review": null
+}

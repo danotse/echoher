@@ -1,3 +1,23 @@
 {
-  "title": "Equb savings"
+  "title": "Equb savings",
+  "headline": "Your safety fund",
+  "birr": "birr",
+  "goal": "Savings goal",
+  "progress": "{percent}% of your {goal} birr goal",
+  "editGoal": "Edit my goal",
+  "setGoal": "Set my goal",
+  "loading": "Opening your fund…",
+  "saveError": "Couldn’t open or save your fund on this phone.",
+  "amount": "Amount in birr",
+  "save": "Save",
+  "invalid": "Enter a positive birr amount with up to two decimal places.",
+  "saved": "Saved on this phone.",
+  "equb": "Your equb",
+  "group": "{count} women · {birr} birr a week",
+  "payout": "Example payout: {month} {day}",
+  "private": "Private",
+  "onPhone": "Saved on this phone",
+  "bank": "Enat Bank",
+  "bankDemo": "Demo link. No bank account is connected and no money is moved.",
+  "add": "Add to my fund"
 }

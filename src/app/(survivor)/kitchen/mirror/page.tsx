@@ -1,5 +1,6 @@
-import { Screen } from "@/components/Screen";
+import { MirrorScreen } from "./MirrorScreen";
 
+// TODO(design): Mirror.dc.html is absent. Use the checked-in Pattern Mirror PNG.
 export default function Page() {
-  return <Screen ns="mirror" backHref="/kitchen" />;
+  return <MirrorScreen />;
 }
