@@ -29,5 +29,16 @@
     "mismatch": "Those didn't match. Try again.",
     "saving": "Locking your space…"
   },
-  "haveWords": "I already have my 4 words"
+  "haveWords": "I already have my 4 words",
+  "profileTitle": "Set up your private space",
+  "welcome": {
+    "title": "Welcome to EchoHer",
+    "body": "EchoHer is a private space to find information and support if someone is hurting or controlling you.",
+    "disguise": "After setup, EchoHer will appear as the Ken calendar on this device."
+  },
+  "practice": {
+    "hint": "To come back, tap today’s date. Try it now.",
+    "done": "That’s your door.",
+    "retry": "Setup couldn’t finish. Please try again."
+  }
 }

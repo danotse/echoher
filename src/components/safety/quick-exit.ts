@@ -12,6 +12,16 @@ export function registerSensitiveState(clear: Clearer): () => void {
 
 export const DISGUISE_HOME = "/";
 
+const EXITED_KEY = "ken.closed";
+
+export function exitedToCalendar() {
+  try {
+    return sessionStorage.getItem(EXITED_KEY) === "1";
+  } catch {
+    return false;
+  }
+}
+
 export function quickExit() {
   for (const clear of clearers) {
     try {
@@ -22,6 +32,7 @@ export function quickExit() {
   }
   try {
     window.sessionStorage.clear();
+    window.sessionStorage.setItem(EXITED_KEY, "1");
   } catch {
     // ignore
   }

@@ -1,1 +1,13 @@
-{}
+{
+  "profileTitle": "Iddoo dhuunfaa kee qopheessi",
+  "welcome": {
+    "title": "Baga gara EchoHer dhuftan",
+    "body": "Namni tokko yoo si miidhaa ykn si to’achaa jiraate, EchoHer iddoo dhuunfaa odeeffannoo fi deeggarsa itti argattu dha.",
+    "disguise": "Qindaa’inni erga xumuramee booda, EchoHer meeshaa kana irratti akka kalaandarii Kenitti mul’ata."
+  },
+  "practice": {
+    "hint": "Deebi’uuf guyyaa har’aa tuqi. Amma yaali.",
+    "done": "Kun balbala kee ti.",
+    "retry": "Qindaa’inni hin xumuramne. Maaloo irra deebi’i yaali."
+  }
+}

@@ -48,5 +48,10 @@
     "ሐምሌ",
     "ነሐሴ",
     "ጳጉሜ"
-  ]
+  ],
+  "note": {
+    "title": "{month} {day}, {year} · add a note",
+    "input": "Note",
+    "save": "Save"
+  }
 }
