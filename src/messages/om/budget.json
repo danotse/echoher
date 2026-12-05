@@ -1,1 +1,23 @@
-{}
+{
+  "title": "Qusannoo iqqubii",
+  "headline": "Qusannoo nageenya kee",
+  "birr": "birrii",
+  "goal": "Kaayyoo qusannoo",
+  "progress": "Kaayyoo birrii {goal} keessaa {percent}%",
+  "editGoal": "Kaayyoo koo sirreessi",
+  "setGoal": "Kaayyoo naaf kaa’i",
+  "loading": "Qusannoo kee banaa jira…",
+  "saveError": "Qusannoo bilbila kana irratti banuu ykn kuusuun hin danda’amne.",
+  "amount": "Hanga birriidhaan",
+  "save": "Kuusi",
+  "invalid": "Hanga birrii zeeroo caalu galchi. Deesimaalii lama fayyadamuu dandeessa.",
+  "saved": "Bilbila kana irratti kuufameera.",
+  "equb": "Iqqubii kee",
+  "group": "Dubartoota {count} · torbanitti birrii {birr}",
+  "payout": "Fakkeenya guyyaa kaffaltii: {month} {day}",
+  "private": "Dhuunfaa",
+  "onPhone": "Bilbila kana irratti kuufame",
+  "bank": "Baankii Enat",
+  "bankDemo": "Geessituu fakkeenyaa. Herregni baankii hin hidhamne, maallaqni hin socho’u.",
+  "add": "Gara qusannoo kootti dabali"
+}

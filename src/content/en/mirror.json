@@ -1,0 +1,11 @@
+{
+  "tagged": "You used the tag “{tag}” in {count, plural, one {# of the last three weeks} other {# of the last three weeks}}.",
+  "ratings": {
+    "higher": "You rated your latest check-in harder than the previous one.",
+    "lower": "You rated your latest check-in less hard than the previous one.",
+    "same": "Your last two check-ins have the same rating.",
+    "single": "You’ve saved one weekly check-in.",
+    "missing": "Your check-ins and tagged notes will show here."
+  },
+  "context": "This reflection uses the tags and ratings you entered on this phone."
+}

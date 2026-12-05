@@ -1,1 +1,24 @@
-{}
+{
+  "title": "Daawwitii haalaa",
+  "eyebrow": "Daawwitii haalaa · dhuunfaa",
+  "headline": "Yaadannoowwan kee torban saddeet keessatti.",
+  "chart": "Torban hundi hammam ulfaataa ture?",
+  "fromCheckIns": "Galmee torbanii irraa",
+  "weekValue": "{date}: {value}",
+  "missing": "Galmeen hin jiru",
+  "weekly": "Galmee torbanii",
+  "question": "Torban kun hammam ulfaataa ture?",
+  "save": "Galmee kuusi",
+  "saved": "Galmeen bilbila kana irratti kuufameera.",
+  "saveError": "Galmee kee kuusuun hin danda’amne.",
+  "loadError": "Galmeewwan kee banuun hin danda’amne.",
+  "loading": "Galmeewwan kee banaa jira…",
+  "noticed": "Waan Echo hubate",
+  "talk": "Gorsaa waliin haasa’i",
+  "rating": {
+    "1": "Danda’amaa",
+    "2": "Xiqqoo ulfaataa",
+    "3": "Ulfaataa",
+    "4": "Baay’ee ulfaataa"
+  }
+}

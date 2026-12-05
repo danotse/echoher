@@ -1,0 +1,11 @@
+{
+  "tagged": "Torban sadan darban keessaa torban {count} keessatti mallattoo “{tag}” fayyadamte.",
+  "ratings": {
+    "higher": "Galmee dhumaa kan duraa caalaa ulfaataa jettee galmeessite.",
+    "lower": "Galmee dhumaa kan duraa caalaa salphaa jettee galmeessite.",
+    "same": "Galmeewwan kee lamaan dhumaa sadarkaa tokkicha qabu.",
+    "single": "Galmee torbanii tokko kuusteetta.",
+    "missing": "Galmee torbanii fi yaadannoo mallattoo qaban asitti argita."
+  },
+  "context": "Cuunfaan kun mallattoolee fi sadarkaalee bilbila kana irratti galchite fayyadama."
+}

@@ -1,3 +1,24 @@
 {
-  "title": "Mirror"
+  "title": "Mirror",
+  "eyebrow": "Pattern Mirror · private",
+  "headline": "Your notes, over eight weeks.",
+  "chart": "How hard each week felt",
+  "fromCheckIns": "From your check-ins",
+  "weekValue": "{date}: {value}",
+  "missing": "No check-in",
+  "weekly": "Weekly check-in",
+  "question": "How hard did this week feel?",
+  "save": "Save check-in",
+  "saved": "Check-in saved on this phone.",
+  "saveError": "Your check-in couldn’t be saved.",
+  "loadError": "Couldn’t open your local records.",
+  "loading": "Opening your records…",
+  "noticed": "What Echo noticed",
+  "talk": "Talk to a counselor",
+  "rating": {
+    "1": "Manageable",
+    "2": "Somewhat hard",
+    "3": "Hard",
+    "4": "Very hard"
+  }
 }
