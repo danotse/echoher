@@ -13,6 +13,7 @@ const TILES = [
   { href: "/kitchen/ask", eyebrow: "share", title: "shareTitle", tone: "purple", glow: "purple" },
   { href: "/kitchen/basics", eyebrow: "learn", title: "learnTitle", tone: "green", glow: "green" },
   { href: "/kitchen/help", eyebrow: "help", title: "helpTitle", tone: "slate", glow: "slate" },
+  { href: "/kitchen/share/report", eyebrow: "report", title: "reportTitle", tone: "accent-ink", glow: "accent" },
 ] as const;
 
 export function HomeScreen() {

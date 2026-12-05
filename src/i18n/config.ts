@@ -15,6 +15,7 @@ export const fallbackChain: Record<Locale, Locale[]> = {
 // One file per feature under src/messages/<locale>/<feature>.json. Add new features here.
 export const messageFeatures = [
   "common",
+  "report",
   "crisis",
   "disguise",
   "setup",
