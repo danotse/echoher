@@ -37,7 +37,7 @@
     "disguise": "After setup, EchoHer will appear as the Ken calendar on this device."
   },
   "practice": {
-    "hint": "To come back, tap today’s date. Try it now.",
+    "hint": "To come back, tap today’s date and enter your PIN.",
     "done": "That’s your door.",
     "retry": "Setup couldn’t finish. Please try again."
   }

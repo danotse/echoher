@@ -49,9 +49,5 @@
     "ነሐሴ",
     "ጳጉሜ"
   ],
-  "note": {
-    "title": "{month} {day}, {year} · add a note",
-    "input": "Note",
-    "save": "Save"
-  }
+  "pinLabel": "Enter your PIN"
 }

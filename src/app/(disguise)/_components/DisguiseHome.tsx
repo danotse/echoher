@@ -8,7 +8,7 @@ import { useSpace } from "@/lib/crypto";
 import { ethiopianDayOf } from "@/lib/ethiopian-date";
 import { KenCalendar } from "./KenCalendar";
 import { RecipesHome } from "./RecipesHome";
-import { CalendarNote } from "./CalendarNote";
+import { PinSheet } from "./PinSheet";
 import { Welcome } from "./Welcome";
 
 // The disguise lives only on her phone, so the server renders nothing until we know it:
@@ -19,7 +19,7 @@ export function DisguiseHome() {
   const disguise = useSyncExternalStore(subscribeDisguise, readDisguise, getServerSnapshot);
   const { status } = useSpace();
   const router = useRouter();
-  const [noteDate, setNoteDate] = useState<ReturnType<typeof ethiopianDayOf> | null>(null);
+  const [pinOpen, setPinOpen] = useState(false);
   if (!disguise || status === "loading") return <div className="flex-1 bg-bg" />;
   if (status === "new" && !exitedToCalendar()) return <Welcome />;
 
@@ -29,13 +29,13 @@ export function DisguiseHome() {
   if (status === "new") {
     return <KenCalendar today={today} onToday={() => router.replace("/kitchen/setup")} />;
   }
-  // Devices that already chose Recipes keep it, with the same door (today → note sheet).
+  // Devices that already chose Recipes keep it, with the same door (today → PIN pad).
   return (
     <>
       {disguise === "recipes"
-        ? <RecipesHome today={today} onToday={() => setNoteDate(today)} />
-        : <KenCalendar today={today} onToday={() => setNoteDate(today)} />}
-      {noteDate && <CalendarNote date={noteDate} onClose={() => setNoteDate(null)} />}
+        ? <RecipesHome today={today} onToday={() => setPinOpen(true)} />
+        : <KenCalendar today={today} onToday={() => setPinOpen(true)} />}
+      {pinOpen && <PinSheet onClose={() => setPinOpen(false)} />}
     </>
   );
 }
