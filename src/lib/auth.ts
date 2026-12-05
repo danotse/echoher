@@ -1,0 +1,63 @@
+import { betterAuth } from "better-auth";
+import { drizzleAdapter } from "better-auth/adapters/drizzle";
+import { admin, anonymous, username } from "better-auth/plugins";
+import { adminAc, userAc } from "better-auth/plugins/admin/access";
+import { nextCookies } from "better-auth/next-js";
+import { db } from "@/db";
+import * as schema from "@/db/schema";
+
+export const ROLES = ["survivor", "counselor", "provider", "admin"] as const;
+export type Role = (typeof ROLES)[number];
+
+// Generated handles look like her-7c1a (CLAUDE.md §7).
+const HANDLE_PATTERN = /^[a-z]+-[0-9a-f]{4}$/;
+
+export const auth = betterAuth({
+  database: drizzleAdapter(db, {
+    provider: "pg",
+    schema: {
+      user: schema.user,
+      session: schema.session,
+      account: schema.account,
+      verification: schema.verification,
+    },
+  }),
+  // Staff sign in with email + password. Survivors who "keep my space" sign in with
+  // handle + recovery phrase through the username plugin, which uses this too.
+  emailAndPassword: { enabled: true, minPasswordLength: 8 },
+  databaseHooks: {
+    session: {
+      create: {
+        // Safety rule 1: never store device identifiers.
+        before: async (session) => ({
+          data: { ...session, ipAddress: null, userAgent: null },
+        }),
+      },
+    },
+  },
+  plugins: [
+    anonymous({
+      // A random, non-routable address so the required email column holds nothing personal.
+      generateRandomEmail: () => `${crypto.randomUUID()}@anon.invalid`,
+      generateName: () => "anon",
+    }),
+    username({
+      minUsernameLength: 6,
+      maxUsernameLength: 24,
+      usernameValidator: (value) => HANDLE_PATTERN.test(value),
+    }),
+    admin({
+      defaultRole: "survivor",
+      adminRoles: ["admin"],
+      roles: {
+        admin: adminAc,
+        survivor: userAc,
+        counselor: userAc,
+        provider: userAc,
+      },
+    }),
+    nextCookies(),
+  ],
+});
+
+export type Session = typeof auth.$Infer.Session;

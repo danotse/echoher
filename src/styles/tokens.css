@@ -1,0 +1,19 @@
+/*
+ * Design tokens — port BY HAND from docs/design/ds/echomind/colors_and_type.css (CLAUDE.md §3).
+ *
+ * TODO(design): docs/design/ is not in the repo yet. Until it is, every token below points at a
+ * CSS system color so no colors are invented. Replace the values (and add any missing tokens)
+ * with the exact ones from colors_and_type.css, then mirror the names in tailwind.config.ts.
+ */
+:root {
+  --color-bg: Canvas;
+  --color-fg: CanvasText;
+  --color-muted: GrayText;
+  --color-surface: Canvas;
+  --color-border: GrayText;
+  --color-accent: LinkText;
+  --color-danger: CanvasText;
+
+  --font-serif: var(--font-newsreader), var(--font-noto-serif-ethiopic), serif;
+  --font-ethiopic: var(--font-noto-serif-ethiopic), var(--font-newsreader), serif;
+}

@@ -1,0 +1,17 @@
+{
+  "login": {
+    "title": "Staff sign in"
+  },
+  "apply": {
+    "title": "Apply as a counselor"
+  },
+  "admin": {
+    "title": "Admin"
+  },
+  "counselor": {
+    "title": "Counselor dashboard"
+  },
+  "provider": {
+    "title": "Provider console"
+  }
+}

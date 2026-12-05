@@ -1,0 +1,13 @@
+{
+  "status": {
+    "title": "የባህሪያት ሁኔታ",
+    "feature": "ባህሪ",
+    "status": "ሁኔታ",
+    "note": "ማስታወሻ",
+    "real": "እውነተኛ",
+    "simulated": "ማሳያ"
+  },
+  "ussd": {
+    "title": "የUSSD ማሳያ"
+  }
+}

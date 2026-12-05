@@ -1,0 +1,24 @@
+{
+  "exit": "Exit",
+  "more": "More",
+  "back": "Back",
+  "demo": "Demo",
+  "language": "Language",
+  "calendar": {
+    "months": [
+      "Meskerem",
+      "Tikimt",
+      "Hidar",
+      "Tahsas",
+      "Tir",
+      "Yekatit",
+      "Megabit",
+      "Miyazia",
+      "Ginbot",
+      "Sene",
+      "Hamle",
+      "Nehase",
+      "Pagume"
+    ]
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "status": {
+    "title": "Feature status",
+    "feature": "Feature",
+    "status": "Status",
+    "note": "Note",
+    "real": "Real",
+    "simulated": "Simulated"
+  },
+  "ussd": {
+    "title": "USSD simulator"
+  }
+}
