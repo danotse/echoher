@@ -150,5 +150,34 @@
     "at_capacity": "አሁን ሞልተዋል",
     "other": "ሌላ ምክንያት"
   },
-  "suggested": "የሚጠቁሙት፦ {org}"
+  "suggested": "የሚጠቁሙት፦ {org}",
+  "mine": {
+    "title": "ሪፖርቶቼ",
+    "eyebrow": "በስክሪንሽ ላይ ብቻ",
+    "heading": "ሪፖርቶችሽ",
+    "note": "ይህን ዝርዝር የምታዪው አንቺ ብቻ ነሽ። ማሳወቂያ ወይም የጽሑፍ መልዕክት ፈጽሞ አይላክም።",
+    "empty": "እስካሁን ሪፖርት አልላክሽም።",
+    "newReport": "ሪፖርት ላኪ",
+    "changed": "አዲስ",
+    "messages": "መልዕክቶች",
+    "write": "ጻፊላቸው",
+    "send": "ላኪ",
+    "sendFailed": "አልተላከም። እንደገና ሞክሪ።",
+    "withdraw": "ሪፖርቱን መልሰሽ ውሰጂ",
+    "confirmWithdraw": "ይህን ሪፖርት መልሰሽ ትወስጂዋለሽ? ድርጅቱ ከዚያ በኋላ ሊያነበው አይችልም።",
+    "yesWithdraw": "አዎ፣ መልሰሽ ውሰጂ",
+    "offline": "ኢንተርኔት የለም። ስትገናኚ ሪፖርቶችሽ ይታያሉ።",
+    "tileEyebrow": "ተከታተዪ",
+    "tileTitle": "ሪፖርቶቼ"
+  },
+  "status": {
+    "proposed": "የቀረበ",
+    "sent": "ተልኳል",
+    "accepted": "ተቀባይነት አግኝቷል",
+    "in_progress": "በሂደት ላይ",
+    "meeting_booked": "ቀጠሮ ተይዟል",
+    "completed": "ተጠናቋል",
+    "declined": "አልተቀበሉትም",
+    "withdrawn": "ተመልሷል"
+  }
 }

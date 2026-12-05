@@ -648,8 +648,11 @@ export const MyReportSchema = z.object({
   createdAt: z.iso.datetime(),
   events: z.array(TimelineEventSchema),
   messages: z.array(ReportMessageSchema),
-  /** Highest event or message id, for the "changed since you last looked" badge. */
-  changeMark: z.number().int(),
+  /**
+   * "<last organization event id>:<last organization message id>". Compared with the mark she
+   * saw last (kept on her phone) for the in-app "changed" badge. No notifications are sent.
+   */
+  changeMark: z.string(),
 });
 export type MyReport = z.infer<typeof MyReportSchema>;
 

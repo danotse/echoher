@@ -150,5 +150,34 @@
     "at_capacity": "They are full right now",
     "other": "Another reason"
   },
-  "suggested": "They suggest: {org}"
+  "suggested": "They suggest: {org}",
+  "mine": {
+    "title": "My reports",
+    "eyebrow": "Only on your screen",
+    "heading": "Your reports",
+    "note": "Only you see this list. No notifications or texts are ever sent.",
+    "empty": "You haven't sent a report yet.",
+    "newReport": "Send a report",
+    "changed": "New",
+    "messages": "Messages",
+    "write": "Write to them",
+    "send": "Send",
+    "sendFailed": "Not sent. Try again.",
+    "withdraw": "Withdraw report",
+    "confirmWithdraw": "Withdraw this report? The organization will no longer be able to read it.",
+    "yesWithdraw": "Yes, withdraw",
+    "offline": "You're offline. Your reports will show when you're back online.",
+    "tileEyebrow": "Track",
+    "tileTitle": "My reports"
+  },
+  "status": {
+    "proposed": "Proposed",
+    "sent": "Sent",
+    "accepted": "Accepted",
+    "in_progress": "In progress",
+    "meeting_booked": "Meeting booked",
+    "completed": "Completed",
+    "declined": "Declined",
+    "withdrawn": "Withdrawn"
+  }
 }

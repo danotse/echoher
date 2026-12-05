@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useTranslations } from "next-intl";
 import { Card, Chip, Eyebrow, Rings, ScreenColumn } from "@/components/ui";
 import { useSpace } from "@/lib/crypto";
+import { useMyReports } from "@/lib/report/client";
 import { SITUATION_CHOICES, type SituationChoiceId } from "@/lib/situation";
 import { KITCHEN_DESTINATIONS } from "./destinations";
 
@@ -65,6 +66,7 @@ export function HomeScreen() {
             </Card>
           </Link>
         ))}
+        <MyReportsTile />
       </div>
 
       {/* Temporary "More" list until a nav design exists (CLAUDE.md §6). TODO(design) */}
@@ -99,5 +101,22 @@ export function HomeScreen() {
         </a>
       </div>
     </ScreenColumn>
+  );
+}
+
+/** "My reports" in the home tile style, with an in-app badge when an organization changed something. */
+function MyReportsTile() {
+  const t = useTranslations("report.mine");
+  const { anyChanged } = useMyReports(false);
+  return (
+    <Link href="/kitchen/share/reports" className="block">
+      <Card glow="purple" className="flex h-[111px] flex-col justify-between p-4" as="div">
+        <span className="flex items-center justify-between">
+          <Eyebrow tone="purple">{t("tileEyebrow")}</Eyebrow>
+          {anyChanged ? <span aria-label={t("changed")} className="size-3 rounded-full bg-accent" /> : null}
+        </span>
+        <p className="mt-8 font-serif text-[22px] leading-tight text-fg">{t("tileTitle")}</p>
+      </Card>
+    </Link>
   );
 }
