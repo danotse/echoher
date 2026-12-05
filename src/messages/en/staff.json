@@ -84,12 +84,49 @@
       "meeting_booked": "Meeting booked",
       "completed": "Completed",
       "declined": "Declined",
-      "withdrawn": "Withdrawn"
+      "withdrawn": "Withdrawn",
+      "in_progress": "In progress"
     }
   },
   "brand": "EchoHer",
   "workspace": "Staff workspace",
   "email": "Staff email",
   "password": "Password",
-  "signOut": "Sign out"
+  "signOut": "Sign out",
+  "inbox": {
+    "title": "Inbox",
+    "eyebrow": "Reports and referrals for {org}",
+    "empty": "Nothing in your inbox yet.",
+    "noOrganization": "Your account is not linked to an organization. Ask the coordinator.",
+    "kind": {
+      "report": "Report",
+      "referral": "Referral"
+    },
+    "overdue": "Overdue",
+    "new": "New",
+    "opened": "Opened",
+    "open": "Open",
+    "opening": "Opening…",
+    "logged": "Opening is logged and shown to her on her timeline.",
+    "received": "Received {date}",
+    "answers": "What she chose to share",
+    "referralNoContent": "Referral card: ask her for the case code to read it.",
+    "accept": "Accept",
+    "decline": "Decline",
+    "reason": "Reason",
+    "suggest": "Suggest another service (optional)",
+    "noSuggestion": "No suggestion",
+    "confirmDecline": "Decline and tell her",
+    "inProgress": "Mark in progress",
+    "book": "Book a meeting",
+    "complete": "Mark completed",
+    "write": "Message her",
+    "send": "Send",
+    "timeline": "Timeline",
+    "messages": "Messages",
+    "fromSurvivor": "From her",
+    "fromProvider": "From you",
+    "failed": "That didn't work. Refresh and try again.",
+    "close": "Close"
+  }
 }

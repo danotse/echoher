@@ -131,5 +131,24 @@
     "photo_item": "ፎቶ",
     "print": "አትሚ ወይም አስቀምጪ",
     "back": "ተመለስ"
-  }
+  },
+  "events": {
+    "sent": "ተልኳል",
+    "delivered": "ለ{org} ደርሷል",
+    "opened": "{org} ከፍቶታል",
+    "accepted": "{org} ተቀብሎታል",
+    "declined": "{org} አልተቀበለውም",
+    "in_progress": "{org} እየሰራበት ነው",
+    "meeting_booked": "ከ{org} ጋር ቀጠሮ ተይዟል",
+    "completed": "{org} ጨርሶታል",
+    "withdrawn": "መልሰሽ ወስደሽዋል",
+    "overdue": "እስካሁን አልተከፈተም"
+  },
+  "reasons": {
+    "out_of_area": "ከሚያገለግሉት አካባቢ ውጭ ነው",
+    "not_our_service": "የሚሰጡት አገልግሎት አይደለም",
+    "at_capacity": "አሁን ሞልተዋል",
+    "other": "ሌላ ምክንያት"
+  },
+  "suggested": "የሚጠቁሙት፦ {org}"
 }

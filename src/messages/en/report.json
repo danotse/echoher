@@ -131,5 +131,24 @@
     "photo_item": "Photo",
     "print": "Print or save",
     "back": "Back"
-  }
+  },
+  "events": {
+    "sent": "Sent",
+    "delivered": "Delivered to {org}",
+    "opened": "Opened by {org}",
+    "accepted": "Accepted by {org}",
+    "declined": "Declined by {org}",
+    "in_progress": "{org} is working on it",
+    "meeting_booked": "Meeting booked with {org}",
+    "completed": "Completed by {org}",
+    "withdrawn": "You withdrew it",
+    "overdue": "Not opened yet"
+  },
+  "reasons": {
+    "out_of_area": "Outside the area they serve",
+    "not_our_service": "Not a service they offer",
+    "at_capacity": "They are full right now",
+    "other": "Another reason"
+  },
+  "suggested": "They suggest: {org}"
 }

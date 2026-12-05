@@ -84,12 +84,49 @@
       "meeting_booked": "ቀጠሮ ተይዟል",
       "completed": "ተጠናቋል",
       "declined": "ውድቅ ተደርጓል",
-      "withdrawn": "ተመልሷል"
+      "withdrawn": "ተመልሷል",
+      "in_progress": "በሂደት ላይ"
     }
   },
   "brand": "EchoHer",
   "workspace": "የሠራተኞች መሥሪያ ቦታ",
   "email": "የሥራ ኢሜይል",
   "password": "የይለፍ ቃል",
-  "signOut": "ይውጡ"
+  "signOut": "ይውጡ",
+  "inbox": {
+    "title": "የገቢ ሳጥን",
+    "eyebrow": "ለ{org} የመጡ ሪፖርቶችና ሪፈራሎች",
+    "empty": "የገቢ ሳጥንሽ ባዶ ነው።",
+    "noOrganization": "መለያሽ ከድርጅት ጋር አልተገናኘም። አስተባባሪውን ጠይቂ።",
+    "kind": {
+      "report": "ሪፖርት",
+      "referral": "ሪፈራል"
+    },
+    "overdue": "ዘግይቷል",
+    "new": "አዲስ",
+    "opened": "ተከፍቷል",
+    "open": "ክፈት",
+    "opening": "እየከፈትን ነው…",
+    "logged": "መክፈት ይመዘገባል፣ በጊዜ ሰሌዳዋም ላይ ይታያታል።",
+    "received": "የደረሰው {date}",
+    "answers": "ለማጋራት የመረጠችው",
+    "referralNoContent": "የሪፈራል ካርድ፦ ለማንበብ የጉዳይ ኮዱን ጠይቋት።",
+    "accept": "ተቀበል",
+    "decline": "አትቀበል",
+    "reason": "ምክንያት",
+    "suggest": "ሌላ አገልግሎት ጠቁም (አማራጭ)",
+    "noSuggestion": "ጥቆማ የለም",
+    "confirmDecline": "አትቀበል፣ ንገራት",
+    "inProgress": "በሂደት ላይ ብለህ ምልክት አድርግ",
+    "book": "ቀጠሮ ያዝ",
+    "complete": "እንደተጠናቀቀ ምልክት አድርግ",
+    "write": "መልዕክት ላክላት",
+    "send": "ላክ",
+    "timeline": "የጊዜ ሰሌዳ",
+    "messages": "መልዕክቶች",
+    "fromSurvivor": "ከእሷ",
+    "fromProvider": "ካንተ",
+    "failed": "አልሰራም። አድስና እንደገና ሞክር።",
+    "close": "ዝጋ"
+  }
 }
