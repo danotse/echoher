@@ -55,7 +55,7 @@ export async function GET(request: Request) {
   const rows = await db
     .select()
     .from(referral)
-    .where(eq(referral.recipientOrganizationId, ctx.org.id))
+    .where(and(eq(referral.recipientOrganizationId, ctx.org.id), ne(referral.status, "proposed")))
     .orderBy(desc(referral.createdAt))
     .limit(100);
   const ids = rows.map((r) => r.id);

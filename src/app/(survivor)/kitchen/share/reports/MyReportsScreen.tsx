@@ -111,6 +111,13 @@ function ReportCard({ report, changed, onSeen, onCrisis, refetch }: {
         </div>
       </div>
 
+      {report.status === "proposed" && (
+        <Link href={{ pathname: "/kitchen/share/report", query: { proposalId: report.reportId, organizationId: report.organization.id } }}
+          className="mt-3 inline-flex min-h-11 items-center text-base font-semibold text-accent-ink">
+          {t("mine.reviewProposal")}
+        </Link>
+      )}
+
       <ol className="mt-4 grid gap-3 border-t border-line pt-4">
         {report.events.map((e) => (
           <li key={e.id} className="flex gap-3">

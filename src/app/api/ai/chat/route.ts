@@ -47,7 +47,7 @@ export async function POST(request: Request) {
 
   const convo = await openOrCreateConversation(session.user.id, parsed.data.conversationId);
   const clean = stripIdentifiers(body);
-  await addMessage(convo.id, "survivor", clean);
+  await addMessage(convo.id, "survivor", clean, locale);
 
   const failsafe: FailsafeReason | null = quick === "not_safe" ? "not_safe" : checkFailsafe(body).hit ? "keyword" : null;
   if (failsafe) {

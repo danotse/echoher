@@ -229,6 +229,9 @@ export function LiveChat({
             <Link href="/kitchen/plan" className="flex min-h-11 items-center rounded-full border border-border bg-hero px-4 text-base text-fg">
               {t("safetyPlan")}
             </Link>
+            <Link href="/kitchen/share/reports" className="flex min-h-11 items-center rounded-full border border-border bg-hero px-4 text-base text-fg">
+              {t("myReports")}
+            </Link>
             {showElders ? (
               <Link href="/kitchen/elders" className="flex min-h-11 items-center rounded-full border border-border bg-hero px-4 text-base text-fg">
                 {t("elders")}

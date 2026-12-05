@@ -95,7 +95,7 @@ async function main() {
   await db.insert(conversation).values({
     id: demoConversationId, survivorUserId: uid.survivor, assignedCounselorId: uid.counselor,
     riskLevel: "support", abuseTypes: ["workplace_school"], aiSummary: demoSummary,
-    sharedFields, status: "with_counselor", createdAt: handoffAt, lastActivityAt,
+    sharedFields: { ...sharedFields, _locale: "en" }, status: "with_counselor", createdAt: handoffAt, lastActivityAt,
   }).onConflictDoUpdate({
     target: conversation.id,
     // Upgrade only the legacy demo fixture. Leave any messages already on the server
@@ -113,6 +113,29 @@ async function main() {
     { conversationId: demoConversationId, sender: "survivor", body: "I would like to understand what support choices are available after someone at school made me uncomfortable.", createdAt: new Date(lastActivityAt.getTime() - 60 * 1000) },
     { conversationId: demoConversationId, sender: "counselor", body: "I can explain the options at your pace. You do not need to share your name, and you can pause whenever you want.", createdAt: lastActivityAt },
   ]);
+
+  const queueFixtures = [
+    { handle: "her-d0a1", riskLevel: "urgent", abuseType: "monitoring_control", locale: "am", duress: true },
+    { handle: "her-d0a2", riskLevel: "support", abuseType: "harassment", locale: "en", duress: false },
+  ] as const;
+  for (const fixture of queueFixtures) {
+    const id = `seed-${fixture.handle}`;
+    await db.insert(user).values({
+      id, name: "anon", email: `${fixture.handle}@anon.invalid`, emailVerified: true,
+      displayUsername: fixture.handle, role: "survivor", isAnonymous: true,
+    }).onConflictDoNothing();
+    const queuedAt = new Date(now.getTime() - (fixture.duress ? 6 : 12) * 60_000);
+    await db.insert(conversation).values({
+      id: `${id}-case`, survivorUserId: id,
+      riskLevel: fixture.riskLevel, abuseTypes: [fixture.abuseType],
+      aiSummary: fixture.duress
+        ? "የማሳያ ጉዳይ፦ ስልክ ስለሚቆጣጠር ሰው ድጋፍ ትፈልጋለች።"
+        : "Synthetic demo: asked about support after unwanted comments at work.",
+      duressAlertAt: fixture.duress ? queuedAt : null,
+      status: "waiting", createdAt: queuedAt, lastActivityAt: queuedAt,
+      sharedFields: { facts: [], summary: true, transcript: false, sharedAt: queuedAt.toISOString(), _locale: fixture.locale },
+    }).onConflictDoNothing();
+  }
 
   const code = "DEMO-4821";
   const serviceId = "demo-workplace-support";
@@ -182,7 +205,7 @@ async function main() {
   }
 
   console.info(`Seeded 4 organizations (7711 = demo partner), 4 provider logins, 2 demo reports (codes DEMO-REPORT1, DEMO-REPORT2). `);
-  console.info(`Seeded ${directoryServices.length} synthetic services, 3 staff accounts, demo survivor buna-4821, 1 conversation (2 messages), and 1 demo referral (code ${code}).`);
+  console.info(`Seeded ${directoryServices.length} synthetic services, 3 staff accounts, demo survivor buna-4821, 1 conversation (2 messages), 2 synthetic queue cases, and 1 demo referral (code ${code}).`);
 }
 
 main().catch((error: unknown) => {

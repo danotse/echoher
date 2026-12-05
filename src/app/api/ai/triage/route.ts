@@ -1,4 +1,4 @@
-import { eq } from "drizzle-orm";
+import { eq, sql } from "drizzle-orm";
 import { NextResponse } from "next/server";
 import { db } from "@/db";
 import { conversation } from "@/db/schema";
@@ -28,17 +28,22 @@ export async function POST(request: Request) {
     // Stored messages are already stripped of identifiers.
     const triage = await triageConversation(await recentMessages(convo.id));
     const riskLevel = higherRisk(convo.riskLevel, triage.riskLevel);
+    const needsHuman = triage.needsHuman || riskLevel === "urgent";
     await db
       .update(conversation)
       .set({
-        riskLevel,
+        riskLevel: sql`least(${conversation.riskLevel}, ${riskLevel}::risk_level)`,
+        ...(needsHuman ? {
+          sharedFields: sql`${conversation.sharedFields} || jsonb_build_object('_needsHuman', true, '_queuedAt',
+            coalesce(${conversation.sharedFields}->>'_queuedAt', ${conversation.sharedFields}->>'sharedAt', ${new Date().toISOString()}::text))`,
+        } : {}),
         abuseTypes: [...new Set([...convo.abuseTypes, ...triage.abuseTypes])],
         aiSummary: triage.summary,
       })
       .where(eq(conversation.id, convo.id));
     return NextResponse.json({
       riskLevel,
-      needsHuman: triage.needsHuman || riskLevel === "urgent",
+      needsHuman,
       suggestedContentIds: triage.suggestedContentIds,
       keyFacts: triage.keyFacts.slice(0, 5),
     } satisfies TriageResponse);

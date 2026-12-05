@@ -1,4 +1,4 @@
-import { eq } from "drizzle-orm";
+import { and, eq, ne, sql } from "drizzle-orm";
 import { NextResponse } from "next/server";
 import { db } from "@/db";
 import { conversation } from "@/db/schema";
@@ -23,15 +23,24 @@ export async function POST(request: Request) {
     return NextResponse.json({ conversationId: convo.id, status: "with_counselor" } satisfies HandoffResponse);
   }
   const { facts, summary, transcript } = parsed.data.shared;
+  const locale = request.headers.get("cookie")?.match(/(?:^|;\s*)NEXT_LOCALE=(am|om|en)(?:;|$)/)?.[1];
   const sharedFields: SharedFields = {
     facts: [...new Set(facts.map((f) => stripIdentifiers(f).trim()).filter(Boolean))],
     summary,
     transcript,
     sharedAt: new Date().toISOString(),
   };
-  await db
+  const queued = { ...sharedFields, ...(locale ? { _locale: locale } : {}), _queuedAt: sharedFields.sharedAt };
+  const [updated] = await db
     .update(conversation)
-    .set({ status: "waiting", sharedFields, lastActivityAt: new Date() })
-    .where(eq(conversation.id, convo.id));
-  return NextResponse.json({ conversationId: convo.id, status: "waiting" } satisfies HandoffResponse);
+    .set({
+      status: sql`case when ${conversation.assignedCounselorId} is null then 'waiting'::conversation_status else 'with_counselor'::conversation_status end`,
+      sharedFields: sql`${conversation.sharedFields} || ${JSON.stringify(queued)}::jsonb`,
+      lastActivityAt: new Date(),
+    })
+    .where(and(eq(conversation.id, convo.id), ne(conversation.status, "closed")))
+    .returning({ status: conversation.status });
+  if (!updated) return NextResponse.json({ error: "not_found", showCrisisCard: false }, { status: 404 });
+  const status = updated.status === "with_counselor" ? "with_counselor" : "waiting";
+  return NextResponse.json({ conversationId: convo.id, status } satisfies HandoffResponse);
 }
