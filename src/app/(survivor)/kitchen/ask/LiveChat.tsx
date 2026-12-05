@@ -2,12 +2,13 @@
 
 import { useQuery } from "@tanstack/react-query";
 import Link from "next/link";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { FailsafeScreen } from "@/components/safety";
 import { BackLink, Card, Eyebrow } from "@/components/ui";
 import { checkFailsafe } from "@/lib/ai/failsafe";
-import { pollMessages, sendToCounselor } from "@/lib/chat/client";
+import { pollMessages, sendMessage, sendToCounselor } from "@/lib/chat/client";
+import type { Locale } from "@/i18n/config";
 import type { ChatMessage, SharedChoices } from "@/lib/contracts";
 import { useSpace } from "@/lib/crypto";
 import { cn } from "@/lib/utils";
@@ -37,6 +38,9 @@ export function LiveChat({
   const tAsk = useTranslations("ask");
   const common = useTranslations("common");
   const { settings } = useSpace();
+  const locale = useLocale() as Locale;
+  // Echo's reply while it streams in (before polling picks up the saved message).
+  const [echoDraft, setEchoDraft] = useState<string | null>(null);
   const [pending, setPending] = useState<Array<{ key: string; body: string }>>([]);
   const [draft, setDraft] = useState("");
   const [sendFailed, setSendFailed] = useState(false);
@@ -92,6 +96,19 @@ export function LiveChat({
     if (checkFailsafe(body).hit) setFailsafe(true);
     const key = `p${Date.now()}`;
     setPending((p) => [...p, { key, body }]);
+
+    // Until a counselor joins, Echo keeps her company (she is never left talking to silence).
+    if (!joined) {
+      setEchoDraft("");
+      const outcome = await sendMessage({ conversationId, body, locale }, (partial) => setEchoDraft(partial));
+      await poll.refetch();
+      setPending((p) => p.filter((x) => x.key !== key));
+      setEchoDraft(null);
+      if (outcome.kind === "failsafe") setFailsafe(true);
+      else if (outcome.kind === "unauthorized" || outcome.kind === "rate_limited") setSendFailed(true);
+      return;
+    }
+
     const res = await sendToCounselor(conversationId, body);
     if (!res) {
       setPending((p) => p.filter((x) => x.key !== key));
@@ -135,7 +152,7 @@ export function LiveChat({
           </p>
           <p className={cn("flex items-center gap-1.5 text-[14px]", joined ? "text-green" : "text-muted")}>
             {joined ? <span aria-hidden className="size-1.5 rounded-full bg-green" /> : null}
-            {joined ? t("joined") : t("waiting")}
+            {joined ? t("joined") : echoDraft !== null ? tAsk("thinking") : t("waiting")}
           </p>
         </div>
       </header>
@@ -184,6 +201,11 @@ export function LiveChat({
               {p.body}
             </li>
           ))}
+          {echoDraft ? (
+            <li className="max-w-[88%] self-start whitespace-pre-wrap rounded-[28px] rounded-bl-md bg-surface px-[18px] py-4 text-base leading-relaxed text-fg">
+              {echoDraft}
+            </li>
+          ) : null}
         </ol>
 
         {status === "closed" ? (
@@ -218,8 +240,8 @@ export function LiveChat({
             <input
               value={draft}
               onChange={(e) => setDraft(e.target.value)}
-              placeholder={t("placeholder")}
-              aria-label={t("placeholder")}
+              placeholder={joined ? t("placeholder") : t("placeholderWaiting")}
+              aria-label={joined ? t("placeholder") : t("placeholderWaiting")}
               maxLength={4000}
               autoComplete="off"
               className="min-w-0 flex-1 bg-transparent text-base text-fg placeholder:text-muted focus:outline-none"

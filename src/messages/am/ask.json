@@ -60,12 +60,13 @@
     "transcriptChip": "ከEcho ጋር ያደረግሽው ውይይት",
     "nothingShared": "እስካሁን ምንም ላለማጋራት መርጠሻል።",
     "waitingTitle": "አማካሪ ይህን ውይይት ይቀላቀላል።",
-    "waitingBody": "እዚህ ቆዪ፣ ወይም ወጥተሽ ተመለሺ። ውይይትሽ ይጠብቅሻል።",
+    "waitingBody": "አማካሪ እስኪቀላቀል ድረስ Echo ማዳመጡን ይቀጥላል። እዚህ ማውራትሽን መቀጠል፣ ወይም ወጥተሽ መመለስ ትችያለሽ።",
     "closedTitle": "ይህ ውይይት አብቅቷል።",
     "talkAgain": "ከEcho ጋር እንደገና አውሪ",
     "placeholder": "ለአማካሪሽ ጻፊ…",
     "sendFailed": "አልተላከም። ግንኙነትሽን አረጋግጠሽ እንደገና ሞክሪ።",
     "safetyPlan": "የደህንነት እቅድ",
-    "elders": "የሽማግሌዎች ስብሰባ"
+    "elders": "የሽማግሌዎች ስብሰባ",
+    "placeholderWaiting": "የተሰማሽን ሁሉ ተናገሪ…"
   }
 }

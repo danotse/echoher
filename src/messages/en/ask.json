@@ -60,12 +60,13 @@
     "transcriptChip": "your chat with Echo",
     "nothingShared": "You chose not to share anything yet.",
     "waitingTitle": "A counselor will join this chat.",
-    "waitingBody": "Stay here, or leave and come back. Your chat will wait for you.",
+    "waitingBody": "Echo keeps listening until a counselor joins. You can keep talking here, or leave and come back.",
     "closedTitle": "This chat has ended.",
     "talkAgain": "Talk to Echo again",
     "placeholder": "Write to your counselor…",
     "sendFailed": "Not sent. Check your connection and try again.",
     "safetyPlan": "Safety plan",
-    "elders": "The elders' meeting"
+    "elders": "The elders' meeting",
+    "placeholderWaiting": "Say whatever's on your mind…"
   }
 }

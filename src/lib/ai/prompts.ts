@@ -71,3 +71,6 @@ Block a comment ("block") if it:
 - urges her to confront or take revenge on the person who hurt her, or gives legal verdicts.
 Otherwise allow it. Support, shared experience, gentle encouragement and pointing to 7711 are welcome.
 Give a one-sentence reason in the same language as the comment.`;
+
+/** Added to the listener prompt while she waits for a counselor she asked for. */
+export const waitingForCounselorNote = `She has asked to talk to a human counselor, who has not joined yet. Keep her company until they do. You may say a counselor has been asked for, but never promise when they will arrive or that they will. If she may be in danger, remind her she can call 7711 (free) or 991 now.`;

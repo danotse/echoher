@@ -1,6 +1,6 @@
 import "server-only";
 
-import { headers } from "next/headers";
+import { cookies, headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { auth } from "@/lib/auth";
 
@@ -16,9 +16,25 @@ export function isStaffRole(role: unknown): role is StaffRole {
   return role === "admin" || role === "counselor" || role === "provider";
 }
 
+/**
+ * Request headers with the cookie header rebuilt from Next's cookie store. After signInStaff()
+ * sets the session cookie and redirects, Next renders the staff page in the same request:
+ * headers() still holds the old cookies, but cookies() already has the new session. Without
+ * this the page saw no session and sent staff back to the login form, so they had to enter
+ * their password twice.
+ */
+async function currentHeaders(): Promise<Headers> {
+  const merged = new Headers(await headers());
+  const jar = (await cookies()).getAll();
+  if (jar.length > 0) {
+    merged.set("cookie", jar.map((c) => `${c.name}=${encodeURIComponent(c.value)}`).join("; "));
+  }
+  return merged;
+}
+
 export async function getStaffIdentity(requestHeaders?: Headers) {
   const session = await auth.api.getSession({
-    headers: requestHeaders ?? await headers(),
+    headers: requestHeaders ?? await currentHeaders(),
     query: { disableCookieCache: true },
   });
   const member = session?.user;

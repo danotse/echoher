@@ -10,7 +10,7 @@ import { addisEnabled, addisReply } from "@/lib/ai/addis";
 import { CONTENT_ENTRIES } from "@/lib/ai/content";
 import { checkFailsafe } from "@/lib/ai/failsafe";
 import { AiUnavailableError, streamListener } from "@/lib/ai/models";
-import { listenerSystemPrompt } from "@/lib/ai/prompts";
+import { listenerSystemPrompt, waitingForCounselorNote } from "@/lib/ai/prompts";
 import { stripIdentifiers } from "@/lib/ai/strip";
 import { addMessage, markUrgent, openOrCreateConversation, recentMessages, survivorSession } from "@/lib/chat/server";
 import { allow, clientAddress } from "@/lib/rate-limit";
@@ -23,6 +23,7 @@ import { allow, clientAddress } from "@/lib/rate-limit";
 export const maxDuration = 30;
 
 const INSTRUCTIONS = listenerSystemPrompt({ contentTitles: CONTENT_ENTRIES });
+const WAITING_NOTE = waitingForCounselorNote;
 
 function json(body: ListenerJsonResponse) {
   return NextResponse.json(body);
@@ -54,10 +55,12 @@ export async function POST(request: Request) {
     return json({ conversationId: convo.id, failsafe, handoff: false });
   }
 
-  // A person is (or will be) answering: the AI stays quiet.
-  if (convo.status === "waiting" || convo.status === "with_counselor") {
+  // A counselor has joined: the AI steps back. While she is still waiting for one, Echo keeps
+  // her company (she should never be left talking to silence).
+  if (convo.status === "with_counselor") {
     return json({ conversationId: convo.id, failsafe: null, handoff: true });
   }
+  const instructions = convo.status === "waiting" ? `${INSTRUCTIONS}\n\n${WAITING_NOTE}` : INSTRUCTIONS;
 
   const history = await recentMessages(convo.id);
   const messages: ModelMessage[] = history
@@ -67,7 +70,7 @@ export async function POST(request: Request) {
   // Optional Addis AI listener for Amharic / Afaan Oromo: 5 s, not streamed.
   if (addisEnabled() && locale !== "en") {
     const conversation = history.map((m) => `${m.sender === "survivor" ? "Her" : "Echo"}: ${m.body}`).join("\n");
-    const reply = await addisReply({ instructions: INSTRUCTIONS, conversation, language: locale });
+    const reply = await addisReply({ instructions, conversation, language: locale });
     if (reply) {
       await addMessage(convo.id, "ai", reply);
       return textResponse(convo.id, (async function* () {
@@ -77,7 +80,7 @@ export async function POST(request: Request) {
   }
 
   try {
-    const stream = await streamListener({ instructions: INSTRUCTIONS, messages });
+    const stream = await streamListener({ instructions, messages });
     return textResponse(convo.id, stream, true);
   } catch (error) {
     if (!(error instanceof AiUnavailableError)) throw error;
