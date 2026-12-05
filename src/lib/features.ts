@@ -39,6 +39,13 @@ export const FEATURES: readonly Feature[] = [
   { id: "audio", name: "Listening: audio for lessons, scenarios and crisis info", status: "real", note: "Pre-generated Addis AI files." },
   { id: "read-aloud", name: "\"Read aloud\" on Echo's replies", status: "simulated", note: "Stretch goal: hidden until P0 works." },
   { id: "voice-conversation", name: "Voice conversation with the AI", status: "simulated", note: "Roadmap only: not built, shown on the vision slide." },
+  { id: "secure-report", name: "Secure Report", status: "real", note: "She picks one verified organization and switches each field on or off; contents AES-GCM encrypted at rest; case code kept as a peppered hash. No name, phone or vault contents are ever sent. Draft and police report pack stay on her phone." },
+  { id: "partner-console", name: "Partner console (organization inbox)", status: "real", note: "Staff see only their own organization's reports, checked on the server. Opening decrypts server-side and is logged; accept, decline with reason and suggestion, in progress, complete, message her." },
+  { id: "report-timeline", name: "Report status timeline she can see", status: "real", note: "Sent, delivered, opened by <organization>, accepted/declined, messages, completed; withdraw removes the organization's access. In-app badge only: no notifications or SMS." },
+  { id: "coordinator-dashboard", name: "Coordinator dashboard", status: "real", note: "Counts by status and organization only, never contents; manage and verify organizations." },
+  { id: "overdue-flag", name: "Overdue flag", status: "real", note: "A report not opened within OVERDUE_MINUTES (demo: 10) shows as overdue for the coordinator and her counselor. Computed on read, no cron." },
+  { id: "report-meeting-booking", name: "Booking a meeting from a report", status: "simulated", note: "Writes a timeline event only; no real calendar is contacted." },
+  { id: "partner-7711", name: "7711 as a report recipient", status: "simulated", note: "Demo partner in the seed data; 7711 does not receive anything." },
 ];
 
 export function featureStatus(id: string): FeatureStatus | undefined {
