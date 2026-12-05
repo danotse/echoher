@@ -12,7 +12,20 @@ export type Role = (typeof ROLES)[number];
 // Generated handles look like her-7c1a (CLAUDE.md §7).
 const HANDLE_PATTERN = /^[a-z]+-[0-9a-f]{4}$/;
 
+// On Vercel, use the deployment's own address (system env vars) so a stale
+// BETTER_AUTH_URL can't lock sign-in out; locally, BETTER_AUTH_URL applies.
+const vercelHost =
+  process.env.VERCEL_ENV === "production"
+    ? process.env.VERCEL_PROJECT_PRODUCTION_URL
+    : process.env.VERCEL_URL;
+const baseURL = vercelHost ? `https://${vercelHost}` : process.env.BETTER_AUTH_URL;
+const trustedOrigins = [process.env.VERCEL_URL, process.env.VERCEL_BRANCH_URL]
+  .filter((host): host is string => Boolean(host))
+  .map((host) => `https://${host}`);
+
 export const auth = betterAuth({
+  baseURL,
+  trustedOrigins,
   database: drizzleAdapter(db, {
     provider: "pg",
     schema: {
