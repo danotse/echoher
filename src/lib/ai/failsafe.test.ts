@@ -13,6 +13,9 @@ describe("fail-safe keywords", () => {
     "Inni na ajjeesa jedhe",
     "Albee qaba",
     "He CHOKED ME last night",
+    "ዛሬ ባሌ ደበደበኝ",
+    "My husband beat me today",
+    "Inni har'a na reebe",
   ])("fires on %s", (text) => {
     expect(checkFailsafe(text).hit).toBe(true);
   });

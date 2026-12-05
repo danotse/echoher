@@ -204,7 +204,8 @@ function Chat({ handle, kept }: { handle: string; kept: boolean }) {
 
   return (
     <div className="mx-auto flex min-h-dvh w-full max-w-[430px] flex-col">
-      <header className="flex h-20 items-center gap-3 border-b border-line-strong px-[18px]">
+      {/* Sticky, so the Exit control always sits on the header, never over her messages. */}
+      <header className="sticky top-0 z-40 flex h-20 items-center gap-3 border-b border-line-strong bg-bg px-[18px]">
         <BackLink href="/kitchen" label={t("echo")} />
         <span aria-hidden className="size-11 rounded-full bg-orb-gradient shadow-orb" />
         <div>
