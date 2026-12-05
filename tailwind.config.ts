@@ -23,6 +23,7 @@ const config: Config = {
         "accent-soft": "var(--color-accent-soft)",
         "ring-1": "var(--color-ring-1)",
         "ring-2": "var(--color-ring-2)",
+        "ring-3": "var(--color-ring-3)",
         purple: "var(--color-purple)",
         "purple-soft": "var(--color-purple-soft)",
         green: "var(--color-green)",

@@ -190,7 +190,7 @@ export const ReferralStatusSchema = z.enum([
 ]);
 export type ReferralStatus = z.infer<typeof ReferralStatusSchema>;
 
-// TODO(decide): final code format with owner B (length/alphabet shown on the referral card).
+/** One-time code from lib/referral/crypto.ts generateCode(), e.g. 7K3QF-2XW9M. */
 const ReferralCode = z
   .string()
   .trim()
@@ -205,7 +205,8 @@ export const CreateReferralRequestSchema = z.object({
   ciphertext: Base64,
   iv: Base64,
   salt: Base64,
-  expiresInDays: z.number().int().min(1).max(90).default(30),
+  /** The referral card says "Expires in 7 days". */
+  expiresInDays: z.number().int().min(1).max(90).default(7),
 });
 export type CreateReferralRequest = z.infer<typeof CreateReferralRequestSchema>;
 
@@ -252,6 +253,82 @@ export const UpdateReferralStatusResponseSchema = z.object({
   status: ReferralStatusSchema,
 });
 export type UpdateReferralStatusResponse = z.infer<typeof UpdateReferralStatusResponseSchema>;
+
+/**
+ * The plaintext card, built and encrypted only on her phone (never sent in clear).
+ * Holds only the fields she switched on; her name is never a field.
+ */
+export const ReferralCardSchema = z.object({
+  v: z.literal(1),
+  serviceId: Id,
+  /** Her generated handle, e.g. her-7c1a. */
+  handle: z.string().max(32),
+  summary: z.string().max(800).optional(),
+  children: z.string().max(200).optional(),
+  /** City only, never a kebele or GPS (safety rule 13). */
+  area: z.string().max(80).optional(),
+  phone: z.string().max(32).optional(),
+  createdAt: z.iso.datetime(),
+});
+export type ReferralCard = z.infer<typeof ReferralCardSchema>;
+
+/** She approves a referral her counselor proposed: her card replaces the proposal. */
+export const ApproveReferralRequestSchema = z.object({
+  referralId: Id,
+  code: ReferralCode,
+  ciphertext: Base64,
+  iv: Base64,
+  salt: Base64,
+});
+export type ApproveReferralRequest = z.infer<typeof ApproveReferralRequestSchema>;
+
+export const WithdrawReferralRequestSchema = z.object({ referralId: Id });
+export type WithdrawReferralRequest = z.infer<typeof WithdrawReferralRequestSchema>;
+
+/** One of her referrals, as she sees it (GET /api/referrals/mine). */
+export const MyReferralSchema = z.object({
+  referralId: Id,
+  serviceId: Id,
+  status: ReferralStatusSchema,
+  expiresAt: z.iso.datetime(),
+  createdAt: z.iso.datetime(),
+  proposedByCounselor: z.boolean(),
+  /** The counselor's suggested summary, only while the referral is still `proposed`. */
+  proposedSummary: z.string().nullable(),
+  /** Id of the newest provider message, so her screen can mark new replies. */
+  lastProviderMessageId: z.number().int().nullable(),
+});
+export type MyReferral = z.infer<typeof MyReferralSchema>;
+
+export const ListMyReferralsResponseSchema = z.object({ referrals: z.array(MyReferralSchema) });
+export type ListMyReferralsResponse = z.infer<typeof ListMyReferralsResponseSchema>;
+
+export const ReferralMessageSchema = z.object({
+  id: z.number().int().positive(),
+  sender: z.enum(["survivor", "provider"]),
+  body: z.string(),
+  createdAt: z.iso.datetime(),
+});
+export type ReferralMessage = z.infer<typeof ReferralMessageSchema>;
+
+/** GET query: messages strictly after `afterId` (0 = from the start). */
+export const PollReferralMessagesQuerySchema = z.object({
+  referralId: Id,
+  afterId: z.coerce.number().int().min(0).default(0),
+});
+export type PollReferralMessagesQuery = z.infer<typeof PollReferralMessagesQuerySchema>;
+
+export const PollReferralMessagesResponseSchema = z.object({ messages: z.array(ReferralMessageSchema) });
+export type PollReferralMessagesResponse = z.infer<typeof PollReferralMessagesResponseSchema>;
+
+export const SendReferralMessageRequestSchema = z.object({
+  referralId: Id,
+  body: z.string().trim().min(1).max(2000),
+});
+export type SendReferralMessageRequest = z.infer<typeof SendReferralMessageRequestSchema>;
+
+export const SendReferralMessageResponseSchema = z.object({ message: ReferralMessageSchema });
+export type SendReferralMessageResponse = z.infer<typeof SendReferralMessageResponseSchema>;
 
 // ---------------------------------------------------------------------------
 // Community stories — zero identity
