@@ -16,7 +16,11 @@ export async function POST(request: Request) {
   const { handle } = parsed.data;
 
   const session = await auth.api.getSession({ headers: request.headers });
-  if (session) {
+  // A staff login in this browser (e.g. testing the consoles on the same phone) is not her
+  // space: start a fresh anonymous survivor session instead, without the staff cookies, so
+  // nothing links to the staff account. It replaces the staff login in this browser.
+  const staffSession = session !== null && session.user.role !== "survivor";
+  if (session && !staffSession) {
     if (!session.user.isAnonymous) {
       return spaceOk({ handle: session.user.username ?? handle, kept: true });
     }
@@ -29,7 +33,7 @@ export async function POST(request: Request) {
   if (!(await allow("space-start", clientAddress(request.headers), 10, "1 m"))) {
     return spaceError("rate_limited", 429);
   }
-  const res = await forwardToAuth(request, "/sign-in/anonymous", {});
+  const res = await forwardToAuth(request, "/sign-in/anonymous", {}, { withoutCookies: staffSession });
   const userId = (res.json as { user?: { id?: string } } | null)?.user?.id;
   if (!res.ok || !userId) return spaceError("server_error", 502);
   await db.update(user).set({ displayUsername: handle }).where(eq(user.id, userId));

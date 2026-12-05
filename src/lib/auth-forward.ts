@@ -5,10 +5,11 @@ import { auth } from "@/lib/auth";
  * cookies and Better Auth's own rate limits all apply), carrying her cookies along.
  * Returns the parsed JSON and the Set-Cookie headers to pass back to her browser.
  */
-export async function forwardToAuth(request: Request, path: string, body: unknown) {
+export async function forwardToAuth(request: Request, path: string, body: unknown, options: { withoutCookies?: boolean } = {}) {
   const url = new URL(`/api/auth${path}`, request.url);
   const headers = new Headers({ "content-type": "application/json" });
-  for (const name of ["cookie", "origin", "x-forwarded-for", "x-real-ip", "user-agent"]) {
+  const names = ["cookie", "origin", "x-forwarded-for", "x-real-ip", "user-agent"].filter((n) => !(options.withoutCookies && n === "cookie"));
+  for (const name of names) {
     const value = request.headers.get(name);
     if (value) headers.set(name, value);
   }
