@@ -1,5 +1,6 @@
 "use client";
 
+import { OfflineNotice } from "@/components/safety";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useTranslations } from "next-intl";
 import { useEffect, useState, type FormEvent } from "react";
@@ -37,6 +38,7 @@ export function StoryScreen({ id }: { id: string }) {
   return (
     <ScreenColumn>
       <BackLink href="/kitchen/notes" label={common("back")} />
+      <OfflineNotice />
       {query.isPending ? (
         <p role="status" className="mt-6 text-base text-muted">
           {t("story.loading")}

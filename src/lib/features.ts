@@ -31,7 +31,7 @@ export const FEATURES: readonly Feature[] = [
   { id: "multilingual", name: "Multilingual (am, om, en)", status: "real", note: "Locale stored in a cookie." },
   { id: "equb-fund", name: "Equb safety fund tracker", status: "real", note: "On her phone." },
   { id: "financial-link", name: "Enat Bank / financial support link, equb group payouts", status: "simulated", note: "No bank is contacted." },
-  { id: "ussd", name: "USSD menu", status: "simulated", note: "See /demo/ussd." },
+  { id: "ussd", name: "USSD menu", status: "simulated", note: "Phone-shaped simulator at /demo/ussd: learn, find help, call 7711. No operator or network is contacted." },
   { id: "checkin-alerts", name: "Check-in timer alert, code-word alert", status: "simulated", note: "No SMS is sent." },
   { id: "partner-verification", name: "Partner verification (identity level 3)", status: "simulated", note: "" },
   { id: "service-capacity", name: "Service availability / capacity", status: "simulated", note: "Example capacity labels. No live availability is read or promised." },

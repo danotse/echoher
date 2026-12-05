@@ -1,1 +1,44 @@
-{}
+{
+  "status": {
+    "title": "Haala amaloota",
+    "feature": "Amala",
+    "status": "Haala",
+    "note": "Yaadannoo",
+    "real": "Dhugaa",
+    "simulated": "Fakkeessa",
+    "intro": "Amaloota agarsiisa keessa jiran hunda fi dhugaa ykn fakkeessa ta'uu isaanii. Qaamni fakkeessaa hundi mallattoo Demo qaba.",
+    "counts": "{real} dhugaa · {simulated} fakkeessa"
+  },
+  "ussd": {
+    "title": "Fakkeessaa USSD",
+    "intro": "Bilbila salphaa interneetii hin qabne irratti baafannaan akkamitti akka hojjetu. Homtuu hin ergamu; operaatara ykn neetworkii wajjin hin quunnamu.",
+    "phone": "Bilbila salphaa fakkeessaa",
+    "dialLabel": "Koodii bilbilamu",
+    "dial": "Bilbili",
+    "reply": "Deebii",
+    "send": "Ergi",
+    "cancel": "Haqi",
+    "invalid": "Tarree keessaa lakkoofsa filadhu.",
+    "home": {
+      "title": "Ken",
+      "learn": "Baradhu",
+      "help": "Gargaarsa barbaadi",
+      "call": "7711 bilbili (bilisa)",
+      "exit": "Ba'i"
+    },
+    "lessons": "Baradhu:",
+    "back": "Deebi'i",
+    "home0": "Baafata ijoo",
+    "areas": "Gargaarsa naannoo:",
+    "services": "Naannoo {area}:",
+    "free": "bilisa",
+    "call": {
+      "body": "7711 sarara bilbilaa biyyaalessaa miidhaa saala irratti hundaa'eeti. Bilisa, 24/7, gorsitoota dubartootaa.",
+      "now": "Amma bilbili"
+    },
+    "ended": "Yeroon xumurameera.",
+    "dialing": "7711 bilbilaa jira…",
+    "realCall": "Meeshaa kana irraa 7711 bilbili",
+    "again": "Irra deebi'ii bilbili"
+  }
+}

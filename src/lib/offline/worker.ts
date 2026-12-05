@@ -1,10 +1,12 @@
 /// <reference lib="webworker" />
-import { RangeRequestsPlugin, Serwist, type PrecacheEntry } from "serwist";
+import { NetworkOnly, RangeRequestsPlugin, Serwist, type PrecacheEntry } from "serwist";
 
 declare const self: ServiceWorkerGlobalScope;
 declare const PRECACHE_ENTRIES: PrecacheEntry[];
 declare const OFFLINE_PAGES: string[];
 declare const OFFLINE_REVISION: string;
+/** The crisis screen: shown for any survivor page that is not cached when she is offline. */
+declare const OFFLINE_FALLBACK: string;
 
 const cachePrefix = "ken-pages-";
 const pageCache = cachePrefix + OFFLINE_REVISION;
@@ -48,6 +50,9 @@ self.addEventListener("activate", (event) => {
   )));
 });
 
+// Never cache chats, referrals, stories or anything else from the API (CLAUDE.md §11).
+serwist.registerCapture(({ sameOrigin, url }) => sameOrigin && url.pathname.startsWith("/api/"), new NetworkOnly());
+
 serwist.registerCapture(
   ({ sameOrigin, request, url }) => sameOrigin && pages.has(url.pathname) &&
     (request.mode === "navigate" || request.headers.get("RSC") === "1"),
@@ -58,6 +63,21 @@ serwist.registerCapture(
       const cache = await caches.open(pageCache);
       const key = request.mode === "navigate" ? url.pathname : flightKey(url.pathname);
       return (await cache.match(key, { ignoreVary: true })) ?? Response.error();
+    }
+  },
+);
+
+// A survivor or helper page that was never cached (a story, a lesson added later): offline,
+// open the crisis screen instead of the browser's error page.
+serwist.registerCapture(
+  ({ sameOrigin, request, url }) => sameOrigin && request.mode === "navigate" && !pages.has(url.pathname) &&
+    (url.pathname.startsWith("/kitchen/") || url.pathname.startsWith("/helper/")),
+  async ({ request }) => {
+    try {
+      return await fetch(request);
+    } catch {
+      const cache = await caches.open(pageCache);
+      return (await cache.match(OFFLINE_FALLBACK, { ignoreVary: true })) ?? Response.error();
     }
   },
 );

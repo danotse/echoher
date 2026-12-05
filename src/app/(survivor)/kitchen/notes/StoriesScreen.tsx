@@ -1,5 +1,6 @@
 "use client";
 
+import { OfflineNotice } from "@/components/safety";
 import { useQuery } from "@tanstack/react-query";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
@@ -34,6 +35,7 @@ export function StoriesScreen() {
         <Eyebrow className="mt-8">{t("eyebrow")}</Eyebrow>
         <h1 className="mt-1.5 font-serif text-[36px] leading-none text-fg">{t("heading")}</h1>
       </Card>
+      <OfflineNotice />
 
       {query.isPending ? (
         <p role="status" className="px-2 text-[15px] text-muted">

@@ -1,5 +1,6 @@
 "use client";
 
+import { OfflineNotice } from "@/components/safety";
 import { useTranslations } from "next-intl";
 import { useState, type FormEvent } from "react";
 import { Button, Card, Eyebrow, ScreenColumn, ScreenFooter } from "@/components/ui";
@@ -47,6 +48,7 @@ export function ReturnForm({ onBack, onReturned }: { onBack: () => void; onRetur
         <h1 className="mt-3 font-serif text-[32px] leading-[1.1] text-fg">{t("return.heading")}</h1>
         <p className="mt-4 text-base leading-relaxed text-muted">{t("return.body")}</p>
       </Card>
+      <OfflineNotice />
 
       <form id="return-form" onSubmit={submit} className="contents">
         <Card glow="green">
