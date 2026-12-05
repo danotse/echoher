@@ -1,5 +1,6 @@
 "use client";
 
+import { OfflineNotice } from "@/components/safety";
 import { useTranslations } from "next-intl";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useState } from "react";
@@ -64,6 +65,7 @@ export function ConsentDial() {
           <p className="mx-auto mt-3 max-w-[290px] text-base leading-snug text-muted">{t(`levels.${level}.body`)}</p>
         </div>
       </Card>
+      <OfflineNotice />
 
       <div role="group" aria-label={t("levelsLabel")} className="grid grid-cols-2 gap-2.5">
         {LEVELS.map((id, i) => {

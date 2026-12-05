@@ -1,5 +1,6 @@
 "use client";
 
+import { OfflineNotice } from "@/components/safety";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
 import { useEffect, useRef, useState, type ReactNode } from "react";
@@ -79,6 +80,7 @@ export function ShareStory() {
         <Eyebrow>{t("eyebrow")}</Eyebrow>
         <h1 className="font-serif text-[36px] leading-[1.1] text-fg">{t("heading")}</h1>
       </div>
+      <OfflineNotice />
 
       {reviewing ? (
         <>

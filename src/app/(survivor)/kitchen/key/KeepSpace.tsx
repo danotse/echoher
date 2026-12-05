@@ -1,5 +1,6 @@
 "use client";
 
+import { OfflineNotice } from "@/components/safety";
 import { useLocale, useTranslations } from "next-intl";
 import { useState } from "react";
 import { BackLink, Button, Card, CheckCircle, Eyebrow, Rings, Row, ScreenColumn, ScreenFooter } from "@/components/ui";
@@ -119,6 +120,7 @@ function IntroView({
         <h1 className="mt-5 font-serif text-[32px] leading-[1.1] text-fg">{t("intro.heading")}</h1>
         <p className="mt-4 text-base leading-relaxed text-muted">{t("intro.body")}</p>
       </Card>
+      <OfflineNotice />
 
       <NameCard handle={handle} />
 

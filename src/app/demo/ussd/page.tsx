@@ -1,5 +1,5 @@
-import { Screen } from "@/components/Screen";
+import { UssdSimulator } from "./UssdSimulator";
 
 export default function Page() {
-  return <Screen ns="demo" titleKey="ussd.title" backHref="/demo/status" />;
+  return <UssdSimulator />;
 }

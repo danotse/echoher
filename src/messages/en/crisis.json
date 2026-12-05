@@ -21,5 +21,10 @@
     },
     "chatPerson": "Chat with a person",
     "safeBack": "I'm safe, go back"
+  },
+  "offline": {
+    "eyebrow": "You're offline",
+    "heading": "This part needs the internet.",
+    "body": "Lessons, guides and your private tools still work. These numbers work without it."
   }
 }

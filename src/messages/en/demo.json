@@ -5,9 +5,40 @@
     "status": "Status",
     "note": "Note",
     "real": "Real",
-    "simulated": "Simulated"
+    "simulated": "Simulated",
+    "intro": "Every feature in the demo and whether it is real or simulated. Each simulated element in the app carries the Demo label.",
+    "counts": "{real} real · {simulated} simulated"
   },
   "ussd": {
-    "title": "USSD simulator"
+    "title": "USSD simulator",
+    "intro": "How the menu would work on a basic phone with no internet. Nothing is sent: no operator or network is contacted.",
+    "phone": "Simulated basic phone",
+    "dialLabel": "Code to dial",
+    "dial": "Dial",
+    "reply": "Reply",
+    "send": "Send",
+    "cancel": "Cancel",
+    "invalid": "Choose a number from the list.",
+    "home": {
+      "title": "Ken",
+      "learn": "Learn",
+      "help": "Find help",
+      "call": "Call 7711 (free)",
+      "exit": "Exit"
+    },
+    "lessons": "Learn:",
+    "back": "Back",
+    "home0": "Main menu",
+    "areas": "Find help near:",
+    "services": "Near {area}:",
+    "free": "free",
+    "call": {
+      "body": "7711 is the national GBV helpline. Free, 24/7, women counselors.",
+      "now": "Call now"
+    },
+    "ended": "Session ended.",
+    "dialing": "Calling 7711…",
+    "realCall": "Call 7711 from this device",
+    "again": "Dial again"
   }
 }

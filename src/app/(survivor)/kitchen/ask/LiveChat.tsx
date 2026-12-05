@@ -4,7 +4,7 @@ import { useQuery } from "@tanstack/react-query";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import { FailsafeScreen } from "@/components/safety";
+import { FailsafeScreen, OfflineNotice } from "@/components/safety";
 import { BackLink, Card, Eyebrow } from "@/components/ui";
 import { checkFailsafe } from "@/lib/ai/failsafe";
 import { pollMessages, sendToCounselor } from "@/lib/chat/client";
@@ -141,6 +141,7 @@ export function LiveChat({
       </header>
 
       <main className="flex flex-1 flex-col gap-3.5 px-4 pb-4 pt-5">
+        <OfflineNotice />
         <Card glow="accent">
           <Eyebrow>{t("sharedEyebrow")}</Eyebrow>
           {sharedChips.length > 0 ? (
