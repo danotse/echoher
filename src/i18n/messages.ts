@@ -1,6 +1,12 @@
 import { fallbackChain, messageFeatures, type Locale, type MessageFeature } from "./config";
 
-type Messages = { [key: string]: string | Messages };
+type MessageValue = string | string[] | Messages;
+type Messages = { [key: string]: MessageValue };
+
+// Only plain objects are merged key by key. Arrays (weekday and month names, word lists)
+// are leaf values: a language either has the whole list or falls back to the whole list.
+const isNested = (value: unknown): value is Messages =>
+  typeof value === "object" && value !== null && !Array.isArray(value);
 
 async function loadFeature(locale: Locale, feature: MessageFeature): Promise<Messages> {
   try {
@@ -11,12 +17,11 @@ async function loadFeature(locale: Locale, feature: MessageFeature): Promise<Mes
   }
 }
 
-function merge(base: Messages, override: Messages): Messages {
+export function mergeMessages(base: Messages, override: Messages): Messages {
   const out: Messages = { ...base };
   for (const [key, value] of Object.entries(override)) {
     const prev = out[key];
-    out[key] =
-      typeof value === "object" && typeof prev === "object" ? merge(prev, value) : value;
+    out[key] = isNested(value) && isNested(prev) ? mergeMessages(prev, value) : value;
   }
   return out;
 }
@@ -26,7 +31,7 @@ function missingKeys(reference: Messages, actual: Messages, prefix = ""): string
     const path = prefix ? `${prefix}.${key}` : key;
     const other = actual[key];
     if (other === undefined) return [path];
-    if (typeof value === "object" && typeof other === "object") {
+    if (isNested(value) && isNested(other)) {
       return missingKeys(value, other, path);
     }
     return [];
@@ -41,7 +46,7 @@ export async function loadMessages(locale: Locale): Promise<Messages> {
   for (const feature of messageFeatures) {
     const layers = await Promise.all(chain.map((l) => loadFeature(l, feature)));
     // Lowest priority first: en, then am, then om.
-    const merged = layers.reduceRight<Messages>((acc, layer) => merge(acc, layer), {});
+    const merged = layers.reduceRight<Messages>((acc, layer) => mergeMessages(acc, layer), {});
     if (process.env.NODE_ENV === "development" && chain.length > 1) {
       for (const key of missingKeys(merged, layers[0])) {
         const id = `${locale}:${feature}.${key}`;
