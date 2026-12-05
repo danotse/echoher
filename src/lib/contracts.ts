@@ -338,8 +338,8 @@ export const CreateStoryRequestSchema = z.object({
   /** The cleaned text she approved after AI de-identification. */
   body: z.string().trim().min(20).max(5000),
   locale: LocaleSchema,
-  /** Optional delay so posting time can't be matched to her (hours). */
-  delayHours: z.number().int().min(0).max(72).default(0),
+  /** "Let counselors reply". */
+  counselorReplies: z.boolean(),
 });
 export type CreateStoryRequest = z.infer<typeof CreateStoryRequestSchema>;
 
@@ -351,50 +351,78 @@ export const CreateStoryResponseSchema = z.object({
 });
 export type CreateStoryResponse = z.infer<typeof CreateStoryResponseSchema>;
 
-export const ListStoriesQuerySchema = z.object({
-  locale: LocaleSchema.optional(),
-  cursor: z.string().max(64).optional(),
-  limit: z.coerce.number().int().min(1).max(50).default(20),
-});
-export type ListStoriesQuery = z.infer<typeof ListStoriesQuerySchema>;
-
+/**
+ * A story as the community sees it. No author, no handle, no place smaller than a region
+ * (none is stored at all). `sample` marks the synthetic stories shipped as content.
+ */
 export const StorySummarySchema = z.object({
   id: Id,
-  body: z.string(),
+  title: z.string(),
+  excerpt: z.string(),
   locale: LocaleSchema,
-  createdAt: z.iso.datetime(),
+  readMinutes: z.number().int().min(1),
   commentCount: z.number().int().min(0),
+  sample: z.boolean(),
+  createdAt: z.iso.datetime(),
 });
 export type StorySummary = z.infer<typeof StorySummarySchema>;
 
-export const ListStoriesResponseSchema = z.object({
-  stories: z.array(StorySummarySchema),
-  nextCursor: z.string().nullable(),
-});
+export const ListStoriesResponseSchema = z.object({ stories: z.array(StorySummarySchema) });
 export type ListStoriesResponse = z.infer<typeof ListStoriesResponseSchema>;
-
-export const CreateCommentRequestSchema = z.object({
-  storyId: Id,
-  body: z.string().trim().min(1).max(1000),
-});
-export type CreateCommentRequest = z.infer<typeof CreateCommentRequestSchema>;
 
 export const CommentSchema = z.object({
   id: Id,
   body: z.string(),
   /** "counselor" replies are labelled as such; community comments carry no identity. */
   authorRole: z.enum(["community", "counselor"]),
+  /** Counselors only: first letter of their name ("Counselor M."). */
+  counselorInitial: z.string().max(2).nullable(),
   createdAt: z.iso.datetime(),
 });
 export type Comment = z.infer<typeof CommentSchema>;
 
+export const StoryDetailSchema = StorySummarySchema.extend({
+  /** The text after the title sentence (the whole story if it has one sentence). */
+  body: z.string(),
+  counselorReplies: z.boolean(),
+  comments: z.array(CommentSchema),
+});
+export type StoryDetail = z.infer<typeof StoryDetailSchema>;
+
+export const CreateCommentRequestSchema = z.object({
+  storyId: Id,
+  body: z.string().trim().min(1).max(1000),
+  locale: LocaleSchema,
+});
+export type CreateCommentRequest = z.infer<typeof CreateCommentRequestSchema>;
+
 export const CreateCommentResponseSchema = z.object({
-  /** Blocked comments are never stored as published; `reason` is shown to her. */
+  /** Blocked comments are never stored; `reason` is shown to her. */
   result: z.enum(["published", "blocked"]),
   comment: CommentSchema.nullable(),
   reason: z.string().nullable(),
 });
 export type CreateCommentResponse = z.infer<typeof CreateCommentResponseSchema>;
+
+/** Her own stories, proven only by the delete tokens on her phone (nothing links them to her). */
+const OwnedStory = z.object({ storyId: Id, deleteToken: z.string().min(20).max(100) });
+export const OwnStoriesRequestSchema = z.object({ stories: z.array(OwnedStory).max(20) });
+export type OwnStoriesRequest = z.infer<typeof OwnStoriesRequestSchema>;
+
+export const OwnStoriesResponseSchema = z.object({
+  stories: z.array(
+    z.object({
+      storyId: Id,
+      title: z.string(),
+      /** in_review until publishAfter passes; gone if deleted or the token doesn't match. */
+      status: z.enum(["in_review", "published", "rejected", "gone"]),
+    }),
+  ),
+});
+export type OwnStoriesResponse = z.infer<typeof OwnStoriesResponseSchema>;
+
+export const DeleteStoryRequestSchema = OwnedStory;
+export type DeleteStoryRequest = z.infer<typeof DeleteStoryRequestSchema>;
 
 // ---------------------------------------------------------------------------
 // Errors

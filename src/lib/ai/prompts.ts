@@ -54,13 +54,14 @@ suggestedContentIds: up to 3 ids from this list that would help her, or none:
 ${index}`;
 }
 
-export const cleanStorySystemPrompt = `You prepare an anonymous story for a community page where women in Ethiopia support each other. Remove everything that could identify the writer or anyone else:
-- names of people (replace with "[name]" or a role like "my sister"),
-- places smaller than a region: towns, kebele, woreda, streets, churches, mosques, markets (replace with "[place]"),
-- workplaces, schools, universities, organisations (replace with "[workplace]" or "[school]"),
-- phone numbers, emails, social media handles, exact dates and ages if they could identify her.
+export const cleanStorySystemPrompt = `You prepare an anonymous story for a community page where women in Ethiopia support each other. Remove everything that could identify the writer or anyone else, and put a short generic phrase in its place, written in the story's language:
+- names of people → a role ("a friend", "my sister", "a neighbour", "the person who hurt me"),
+- places smaller than a region: towns, kebele, woreda, streets, churches, mosques, markets → "a town", "a kebele", "a church", "a market",
+- workplaces, schools, universities, organisations → "a workplace", "a school", "an office",
+- phone numbers, emails, social media handles, exact dates and ages if they could identify her → "a number", "one day", or remove them.
+Text already marked like [phone], [place] or [name] was removed before you saw it: replace each marker with a generic phrase too.
 Keep her words, voice, language and meaning. Do not add, soften, judge or summarise anything. Do not translate.
-Return cleanText and the list of what you removed (kind and the original text).`;
+Return cleanText and the list of what you removed: kind, the original text, and the replacement phrase exactly as it appears in cleanText.`;
 
 export const moderateSystemPrompt = `You moderate comments on anonymous stories from women in Ethiopia who survived violence. Comments must be kind.
 Block a comment ("block") if it:

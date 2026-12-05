@@ -9,6 +9,8 @@ export const RemovedItemSchema = z.object({
   kind: z.enum(["name", "place", "phone", "date", "workplace_or_school", "other"]),
   /** What was taken out, shown only to her so she can check before publishing. */
   text: z.string().max(120),
+  /** The short generic phrase put in its place, in her language ("a friend", "a church"). */
+  replacement: z.string().max(40),
 });
 
 export const CleanStorySchema = z.object({
