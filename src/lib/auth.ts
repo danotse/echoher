@@ -1,3 +1,4 @@
+import { eq } from "drizzle-orm";
 import { betterAuth } from "better-auth";
 import { drizzleAdapter } from "better-auth/adapters/drizzle";
 import { admin, anonymous, username } from "better-auth/plugins";
@@ -53,6 +54,15 @@ export const auth = betterAuth({
       // A random, non-routable address so the required email column holds nothing personal.
       generateRandomEmail: () => `${crypto.randomUUID()}@anon.invalid`,
       generateName: () => "anon",
+      // "Keep my space" / "come back with my phrase": the anonymous user is deleted after
+      // linking, so move her conversations and referrals to the kept account first.
+      onLinkAccount: async ({ anonymousUser, newUser }) => {
+        const from = anonymousUser.user.id;
+        const to = newUser.user.id;
+        if (from === to) return;
+        await db.update(schema.conversation).set({ survivorUserId: to }).where(eq(schema.conversation.survivorUserId, from));
+        await db.update(schema.referral).set({ survivorUserId: to }).where(eq(schema.referral.survivorUserId, from));
+      },
     }),
     username({
       minUsernameLength: 6,

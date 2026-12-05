@@ -290,3 +290,36 @@ export const ApiErrorSchema = z.object({
   showCrisisCard: z.boolean().default(false),
 });
 export type ApiError = z.infer<typeof ApiErrorSchema>;
+
+// ---------------------------------------------------------------------------
+// Her space on the server (CLAUDE.md §7) — a handle and a phrase, never email or phone
+// ---------------------------------------------------------------------------
+
+export const HandleSchema = z.string().regex(/^her-[0-9a-f]{4}$/);
+
+/** Exactly 4 words, already normalized by the client (lib/auth-phrase.ts). */
+export const PhraseSchema = z
+  .string()
+  .max(200)
+  .refine((v) => v.split(" ").filter(Boolean).length === 4 && v === v.trim(), "four words");
+
+export const StartSpaceRequestSchema = z.object({ handle: HandleSchema });
+export type StartSpaceRequest = z.infer<typeof StartSpaceRequestSchema>;
+
+export const KeepSpaceRequestSchema = z.object({ handle: HandleSchema, phrase: PhraseSchema });
+export type KeepSpaceRequest = z.infer<typeof KeepSpaceRequestSchema>;
+
+export const ReturnSpaceRequestSchema = z.object({ handle: HandleSchema, phrase: PhraseSchema });
+export type ReturnSpaceRequest = z.infer<typeof ReturnSpaceRequestSchema>;
+
+export const SpaceResponseSchema = z.object({
+  handle: z.string(),
+  /** True once she has a recovery phrase ("Keep my space"). */
+  kept: z.boolean(),
+});
+export type SpaceResponse = z.infer<typeof SpaceResponseSchema>;
+
+export const SpaceErrorSchema = z.object({
+  error: z.enum(["bad_request", "rate_limited", "handle_taken", "no_match", "not_anonymous", "server_error"]),
+});
+export type SpaceError = z.infer<typeof SpaceErrorSchema>;

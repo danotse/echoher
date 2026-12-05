@@ -52,7 +52,7 @@ export function PrivacyScreen() {
 
       <Card className="py-1">
         <Row muted label={t("savedHere")} value={<span className="text-green">{t("encrypted")}</span>} />
-        <Row muted label={t("account")} value={t("none")} />
+        <Row muted label={t("account")} value={settings.kept ? t("kept", { handle: settings.handle }) : t("none")} />
         <Row muted label={t("phoneName")} value={t("neverAsked")} />
         <Row
           muted

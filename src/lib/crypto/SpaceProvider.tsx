@@ -28,6 +28,8 @@ export type SpaceSettings = {
   /** Simulated "also alert my sister": stored only here, nothing is ever sent. */
   alertContact: boolean;
   trustedContact: TrustedContact | null;
+  /** True once she has a recovery phrase ("Keep my space"). */
+  kept: boolean;
   /** When the space was last locked (ms since epoch). */
   lockedAt: number | null;
 };
@@ -41,7 +43,7 @@ type SpaceContextValue = {
   hasDuressPin: boolean;
   /** AES-GCM data key for on-device encryption (owner B: vault, plan, savings, progress). */
   key: CryptoKey | null;
-  create: (input: { pin: string; handle: string; adult: boolean }) => Promise<void>;
+  create: (input: { pin: string; handle: string; adult: boolean; kept?: boolean }) => Promise<void>;
   unlock: (pin: string) => Promise<UnlockResult>;
   lock: () => void;
   updateSettings: (patch: Partial<SpaceSettings>) => Promise<void>;
@@ -173,9 +175,16 @@ export function SpaceProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const create = useCallback<SpaceContextValue["create"]>(
-    async ({ pin, handle, adult }) => {
+    async ({ pin, handle, adult, kept = false }) => {
       const dataKey = await generateDataKey();
-      const initial: SpaceSettings = { handle, adult, alertContact: false, trustedContact: null, lockedAt: null };
+      const initial: SpaceSettings = {
+        handle,
+        adult,
+        kept,
+        alertContact: false,
+        trustedContact: null,
+        lockedAt: null,
+      };
       await kvSet(KEY_PIN, await wrapDataKey(dataKey, pin));
       await kvSet(KEY_SPACE, await seal(dataKey, initial));
       await kvDelete(KEY_DURESS);
@@ -200,7 +209,8 @@ export function SpaceProvider({ children }: { children: ReactNode }) {
       if (dataKey) {
         const sealed = await kvGet<Sealed>(KEY_SPACE);
         if (!sealed) return "wrong";
-        await openWith(dataKey, await open<SpaceSettings>(dataKey, sealed));
+        const stored = await open<SpaceSettings>(dataKey, sealed);
+        await openWith(dataKey, { ...stored, kept: stored.kept ?? false });
         return "open";
       }
       if (isDuress) {

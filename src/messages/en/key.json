@@ -1,3 +1,57 @@
 {
-  "title": "Keep my space"
+  "title": "Keep my space",
+  "status": "private",
+  "intro": {
+    "heading": "Keep your space.",
+    "body": "Get 4 words. With your name and the words you can come back to your chats on another phone. No email. No phone number. Ever."
+  },
+  "nameLabel": "Your anonymous name",
+  "whatComesBack": "With your name and words",
+  "chats": "Chats with Echo and counselors",
+  "referrals": "Referrals you sent",
+  "comesBack": "Come back",
+  "onPhone": "Vault, notes, plan and savings",
+  "staysHere": "Stay on this phone",
+  "keep": "Keep my space",
+  "keeping": "Making your words…",
+  "haveWords": "I already have my words",
+  "phrase": {
+    "eyebrow": "Your 4 words",
+    "heading": "Write these down now.",
+    "body": "We show them only once. We can't see them or send them again. If you lose them, you start fresh. That keeps you safe."
+  },
+  "hide": {
+    "eyebrow": "Hide them in plain sight",
+    "list": "As a shopping list",
+    "listTitle": "To buy",
+    "dates": "Or as plans on dates",
+    "name": "Write {code} on the same paper, like a price. Your name is her-{code}."
+  },
+  "wroteDown": "I wrote down the 4 words and {code}",
+  "done": "Done",
+  "kept": {
+    "eyebrow": "Your space is kept",
+    "heading": "You can come back on any phone.",
+    "body": "Use your name and your 4 words. If you lose the words, you start fresh. We can't recover them, by design.",
+    "welcomeBack": "Welcome back. Your chats are here again."
+  },
+  "return": {
+    "eyebrow": "Come back",
+    "heading": "Come back with your words.",
+    "body": "Your chats and referrals come back. Your vault, notes, plan and savings stayed on the other phone.",
+    "nameLabel": "Your name",
+    "wordsLabel": "Your 4 words",
+    "word": "Word {n}",
+    "submit": "Come back",
+    "checking": "Checking…"
+  },
+  "errors": {
+    "no_match": "That name and those words don't match.",
+    "rate_limited": "Too many tries. Wait 15 minutes and try again.",
+    "offline": "You're offline. Connect to the internet and try again.",
+    "handle_taken": "Something went wrong. Try again.",
+    "not_anonymous": "This phone is already signed in to a kept space.",
+    "bad_request": "Check the name (4 letters or numbers) and the 4 words.",
+    "server_error": "Something went wrong. Try again."
+  }
 }

@@ -28,5 +28,6 @@
     "confirmTitle": "Type it once more.",
     "mismatch": "Those didn't match. Try again.",
     "saving": "Locking your space…"
-  }
+  },
+  "haveWords": "I already have my 4 words"
 }

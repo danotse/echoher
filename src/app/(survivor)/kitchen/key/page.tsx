@@ -1,5 +1,5 @@
-import { Screen } from "@/components/Screen";
+import { KeepSpace } from "./KeepSpace";
 
 export default function Page() {
-  return <Screen ns="key" backHref="/kitchen" />;
+  return <KeepSpace />;
 }

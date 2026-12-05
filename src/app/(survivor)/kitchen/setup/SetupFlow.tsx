@@ -11,8 +11,9 @@ import { useSpace } from "@/lib/crypto";
 import { generateHandle } from "@/lib/crypto/handle";
 import { ethiopianDayOf } from "@/lib/ethiopian-date";
 import { cn } from "@/lib/utils";
+import { ReturnForm } from "../key/ReturnForm";
 
-type Step = "choose" | "age" | "pin" | "confirm";
+type Step = "choose" | "return" | "age" | "pin" | "confirm";
 
 export function SetupFlow() {
   const t = useTranslations("setup");
@@ -23,6 +24,8 @@ export function SetupFlow() {
   const [disguise, setDisguise] = useState<DisguiseId>("calendar");
   const [handle, setHandle] = useState<string | null>(null);
   const [adult, setAdult] = useState(true);
+  // True when she came back with her 4 words instead of starting fresh.
+  const [kept, setKept] = useState(false);
   const [firstPin, setFirstPin] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
@@ -50,6 +53,20 @@ export function SetupFlow() {
         handle={handle}
         onNewHandle={() => setHandle(generateHandle())}
         onContinue={() => setStep("age")}
+        onHaveWords={() => setStep("return")}
+      />
+    );
+  }
+
+  if (step === "return") {
+    return (
+      <ReturnForm
+        onBack={() => setStep("choose")}
+        onReturned={(returned) => {
+          setHandle(returned);
+          setKept(true);
+          setStep("age");
+        }}
       />
     );
   }
@@ -101,7 +118,7 @@ export function SetupFlow() {
       return;
     }
     setSaving(true);
-    await create({ pin, handle: handle ?? generateHandle(), adult });
+    await create({ pin, handle: handle ?? generateHandle(), adult, kept });
     writeDisguise(disguise);
     router.replace("/kitchen");
   }
@@ -148,6 +165,7 @@ function ChooseStep(props: {
   handle: string | null;
   onNewHandle: () => void;
   onContinue: () => void;
+  onHaveWords: () => void;
 }) {
   const t = useTranslations("setup");
   const common = useTranslations("common");
@@ -260,6 +278,9 @@ function ChooseStep(props: {
 
       <ScreenFooter>
         <Button onClick={props.onContinue}>{t("continue")}</Button>
+        <button type="button" onClick={props.onHaveWords} className="min-h-11 text-base text-muted">
+          {t("haveWords")}
+        </button>
       </ScreenFooter>
     </ScreenColumn>
   );

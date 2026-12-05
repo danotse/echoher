@@ -26,5 +26,6 @@
   "confirmYes": "Yes, wipe everything",
   "wiping": "Wiping…",
   "serverFailed": "This phone is wiped. We couldn't reach our server, so chats saved there were not deleted.",
-  "close": "Close"
+  "close": "Close",
+  "kept": "Name only: {handle}"
 }
