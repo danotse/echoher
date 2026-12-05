@@ -26,7 +26,7 @@ export const FEATURES: readonly Feature[] = [
   { id: "consent-referral", name: "Consent dial, referral card, provider console", status: "real", note: "Nothing is shared without her explicit action." },
   { id: "community", name: "Community stories + AI cleaning + moderation", status: "real", note: "No identity stored on stories or comments." },
   { id: "on-device-stores", name: "Vault, safety plan, savings tracker", status: "real", note: "Encrypted on her phone only." },
-  { id: "counselor-approval", name: "Counselor apply → admin approve", status: "real", note: "" },
+  { id: "counselor-approval", name: "Staff application and admin review", status: "real", note: "Staff sign in with email and password after an administrator approves counselor or provider access." },
   { id: "helper-mode", name: "Helper mode", status: "real", note: "Works fully offline." },
   { id: "multilingual", name: "Multilingual (am, om, en)", status: "real", note: "Locale stored in a cookie." },
   { id: "equb-fund", name: "Equb safety fund tracker", status: "real", note: "On her phone." },
