@@ -1,1 +1,57 @@
-{}
+{
+  "login": {
+    "title": "Seensa hojjettootaa",
+    "submit": "Seeni",
+    "busy": "Seenaa jira…",
+    "errors": {
+      "invalid": "Imeelii hojii fi jecha iccitii sirrii galchi.",
+      "denied": "Seenuun hin danda’amne. Odeeffannoo seensaa fi hayyama hojii kee mirkaneessi.",
+      "unavailable": "Amma seenuun hin danda’amu. Yeroo muraasa booda yaali.",
+      "rateLimited": "Yaalii baay’ee gooteetta. Daqiiqaa tokko booda deebi’ii yaali."
+    }
+  },
+  "apply": {
+    "title": "Gorsaa ta’uuf iyyadhu",
+    "fullName": "Maqaa guutuu",
+    "organization": "Dhaabbata",
+    "passwordHint": "Arfii 8 ykn isaa ol fayyadami.",
+    "languages": "Afaanota ittiin hojjechuu dandeessu",
+    "credentials": "Ragaa ogummaa",
+    "submit": "Iyyannoo galchi",
+    "busy": "Galchaa jira…",
+    "pending": "Gamaaggama eeggata",
+    "receipt": "Bulchaan hayyama kennuu dura iyyannoo ilaala. Erga ragga’ee booda imeelii hojii fi jecha iccitii keetiin seeni.",
+    "errors": {
+      "invalid": "Odeeffannoo ilaaliitii yoo xiqqaate afaan tokko filadhu.",
+      "unavailable": "Iyyannoo galchuun hin danda’amne. Yeroo muraasa booda yaali.",
+      "rateLimited": "Iyyannoon baay’een galeera. Daqiiqaa muraasa booda yaali."
+    }
+  },
+  "admin": {
+    "title": "Iyyannoowwan gamaaggami",
+    "pending": "Iyyannoowwan eegaa jiran",
+    "empty": "Iyyannoon gamaaggama eeggatu hin jiru.",
+    "received": "Guyyaa {date} gale",
+    "review": "Iyyannoo gamaaggami",
+    "counselor": "Gorsaa ta’uuf raggaasi",
+    "provider": "Tajaajila kennuuf raggaasi",
+    "reject": "Didii",
+    "errors": {
+      "invalid": "Murtii sirrii filadhu.",
+      "denied": "Iyyannoo gamaaggamuu kan danda’an bulchitoota qofa.",
+      "changed": "Iyyannoon kun gamaaggameera ykn gamaaggama hin eegu.",
+      "unavailable": "Murtii kuusuun hin danda’amne. Yeroo muraasa booda yaali."
+    }
+  },
+  "counselor": {
+    "title": "Gabatee gorsaa"
+  },
+  "provider": {
+    "title": "Gabatee tajaajila kennaa"
+  },
+  "brand": "EchoHer",
+  "workspace": "Bakka hojii hojjettootaa",
+  "email": "Imeelii hojii",
+  "password": "Jecha iccitii",
+  "signOut": "Ba’i"
+}

@@ -1,17 +1,57 @@
 {
   "login": {
-    "title": "Staff sign in"
+    "title": "Staff sign in",
+    "submit": "Sign in",
+    "busy": "Signing in…",
+    "errors": {
+      "invalid": "Enter a valid staff email and password.",
+      "denied": "We couldn’t sign you in. Check your credentials and confirm your account has staff access.",
+      "unavailable": "Sign-in is unavailable. Try again shortly.",
+      "rateLimited": "Too many attempts. Wait a minute and try again."
+    }
   },
   "apply": {
-    "title": "Apply as a counselor"
+    "title": "Apply as a counselor",
+    "fullName": "Full name",
+    "organization": "Organisation",
+    "passwordHint": "Use 8 or more characters.",
+    "languages": "Languages you can work in",
+    "credentials": "Professional credentials",
+    "submit": "Submit application",
+    "busy": "Submitting…",
+    "pending": "Pending review",
+    "receipt": "An administrator reviews applications before granting access. Once approved, use your staff email and password to sign in.",
+    "errors": {
+      "invalid": "Check the fields and select at least one language.",
+      "unavailable": "We couldn’t submit your application. Try again shortly.",
+      "rateLimited": "Too many applications were submitted. Try again in a few minutes."
+    }
   },
   "admin": {
-    "title": "Admin"
+    "title": "Review staff applications",
+    "pending": "Pending applications",
+    "empty": "There are no pending applications.",
+    "received": "Received {date}",
+    "review": "Review application",
+    "counselor": "Approve as counselor",
+    "provider": "Approve as provider",
+    "reject": "Reject",
+    "errors": {
+      "invalid": "Choose a valid review decision.",
+      "denied": "Only administrators can review applications.",
+      "changed": "This application has already been reviewed or is no longer pending.",
+      "unavailable": "We couldn’t save the decision. Try again shortly."
+    }
   },
   "counselor": {
     "title": "Counselor dashboard"
   },
   "provider": {
     "title": "Provider console"
-  }
+  },
+  "brand": "EchoHer",
+  "workspace": "Staff workspace",
+  "email": "Staff email",
+  "password": "Password",
+  "signOut": "Sign out"
 }
