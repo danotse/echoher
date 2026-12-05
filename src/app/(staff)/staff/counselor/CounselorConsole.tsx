@@ -118,11 +118,11 @@ export function CounselorConsole() {
           {queue.isSuccess && !shown.length ? <Card>{t("empty")}</Card> : null}
           {shown.map((item) => (
             <Card key={item.conversationId} className={cn("flex flex-wrap items-center gap-3 rounded-tile",
-              item.duressAlertAt && "border-2 border-accent-ink", item.conversationId === opened?.conversationId && !item.duressAlertAt && "border-2 border-accent")}>
+              item.duressAlertAt && "border-2 border-red-700", item.conversationId === opened?.conversationId && !item.duressAlertAt && "border-2 border-accent")}>
               <span className={cn("rounded-full px-3 py-1 text-xs font-semibold", tone[item.riskLevel])}>{t(`risk.${item.riskLevel}`)}</span>
               <div className="min-w-24 flex-1">
                 <p className="font-semibold">{item.handle}</p>
-                {item.duressAlertAt ? <p className="text-sm font-semibold text-accent-ink">{t("duress")}</p> : null}
+                {item.duressAlertAt ? <p className="text-sm font-semibold text-red-800">{t("duress")}</p> : null}
                 <p className="text-sm text-muted">
                   {item.abuseTypes.length ? item.abuseTypes.map((type) => report(`abuseTypes.${type}`)).join(" · ") : t("noCategories")}
                 </p>

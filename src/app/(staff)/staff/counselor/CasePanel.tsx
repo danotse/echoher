@@ -58,8 +58,8 @@ export function CasePanel({ data, organizations, pending, run, close }: {
           {convo.transcriptShared ? <p className="mt-2 text-sm">{t("transcript")}</p> : null}
         </div>
         {convo.duressAlertAt ? (
-          <div className="rounded-tile border-2 border-accent-ink bg-accent-soft p-3">
-            <p className="font-semibold text-accent-ink">{t("duress")}</p>
+          <div className="rounded-tile border-2 border-red-700 bg-red-50 p-3">
+            <p className="font-semibold text-red-800">{t("duress")}</p>
             <button type="button" className={cn(rowButton, "mt-2 bg-surface")} disabled={pending} onClick={() => {
               void run({ conversationId, action: "checkIn" }).then(() => setFeedback("checkInSent")).catch(() => {});
             }}>{t("checkIn")}</button>

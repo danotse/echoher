@@ -1,8 +1,9 @@
 import { z } from "zod";
-import { getTranslations } from "next-intl/server";
+import { createTranslator } from "next-intl";
 import { getStaffIdentity } from "@/app/(staff)/staff/_lib/session";
 import { stripIdentifiers } from "@/lib/ai/strip";
 import { isLocale } from "@/i18n/config";
+import { loadMessages } from "@/i18n/messages";
 import { counselorActionSchema, counselorIdSchema } from "@/lib/counselor/contracts";
 import {
   assignedCase, caseLocale, claimCase, loadQueue, loadThread, logCase, markCase,
@@ -63,7 +64,8 @@ export async function POST(request: Request) {
   else if (action === "note") changed = await saveHandoffNote(row.id, staff.id, stripIdentifiers(input.body));
   else if (action === "refer") changed = await proposeReport(row, staff.id, input.organizationId);
   else {
-    const t = await getTranslations({ locale: caseLocale(row) ?? "am", namespace: "staff.counselor.console" });
+    const locale = caseLocale(row) ?? "am";
+    const t = createTranslator({ locale, messages: await loadMessages(locale), namespace: "staff.counselor.console" });
     changed = await sendCaseMessage(row, staff.id, t("neutralMessage"), true);
   }
   return changed ? success({ ok: true }) : conflict();
