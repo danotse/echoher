@@ -3,7 +3,9 @@ import { createTranslator } from "next-intl";
 import { getStaffIdentity } from "@/app/(staff)/staff/_lib/session";
 import { stripIdentifiers } from "@/lib/ai/strip";
 import { isLocale } from "@/i18n/config";
-import { loadMessages } from "@/i18n/messages";
+import am from "@/messages/am/staff.json";
+import en from "@/messages/en/staff.json";
+import om from "@/messages/om/staff.json";
 import { counselorActionSchema, counselorIdSchema } from "@/lib/counselor/contracts";
 import {
   assignedCase, caseLocale, claimCase, loadQueue, loadThread, logCase, markCase,
@@ -17,6 +19,7 @@ const requestLocale = (url: URL) => {
   return isLocale(value) ? value : "en";
 };
 const success = (body: unknown) => Response.json(body, { headers: privateHeaders });
+const staffMessages = { am, en, om };
 const threadQuery = z.object({ conversationId: counselorIdSchema, openId: counselorIdSchema });
 
 export async function GET(request: Request) {
@@ -65,7 +68,7 @@ export async function POST(request: Request) {
   else if (action === "refer") changed = await proposeReport(row, staff.id, input.organizationId);
   else {
     const locale = caseLocale(row) ?? "am";
-    const t = createTranslator({ locale, messages: await loadMessages(locale), namespace: "staff.counselor.console" });
+    const t = createTranslator({ locale, messages: staffMessages[locale].counselor.console });
     changed = await sendCaseMessage(row, staff.id, t("neutralMessage"), true);
   }
   return changed ? success({ ok: true }) : conflict();
