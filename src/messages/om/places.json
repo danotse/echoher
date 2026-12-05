@@ -1,1 +1,39 @@
-{}
+{
+  "eyebrow": "Galmee tajaajilaa",
+  "headline": "Naannoodhaan deeggarsa barbaadi.",
+  "search": "Tajaajila barbaadi",
+  "chooseArea": "Magaalaa ykn naannoo",
+  "allAreas": "Naannoo hunda",
+  "all": "Hunda",
+  "empty": "Tajaajilli wal simu hin jiru.",
+  "distance": "{area} irraa tilmaamaan km {distance}",
+  "checked": "✓ Guyyaa mirkanaa’e {date}",
+  "unchecked": "Guyyaan mirkanaa’e hin jiru",
+  "demoNote": "Bakki, fageenyi, guyyaan mirkanaa’ee fi tajaajilli argamu odeeffannoo fakkeenyaa dha. Deeggarsa dhugaaf 7711 bilbili.",
+  "hotline": "Sarara gargaarsa biyyaalessaa",
+  "national": "Bilisaa · biyyaalessaa",
+  "exampleAvailable": "Fakkeenya: gaaffii ni fudhata",
+  "exampleWait": "Fakkeenya: bakki jiraachuu gaafadhu",
+  "area": "Naannoo",
+  "childHint": "Daa’immanii fi dargaggootaaf",
+  "showAll": "Haala hunda agarsiisi",
+  "title": "Galmee tajaajilaa",
+  "categories": {
+    "hotline": "Sarara gargaarsaa",
+    "legal": "Seera",
+    "health": "Fayyaa",
+    "shelter": "Bakka qubannaa",
+    "support": "Gorsa",
+    "office": "Dhimma dubartootaa",
+    "migrant": "Deebi’anii fi godaantota",
+    "disability": "Dhaabbata qaama miidhamtootaa",
+    "child": "Eegumsa daa’immanii",
+    "police": "Poolisii",
+    "work": "Hojii fi barnoota",
+    "digital": "Nageenya interneetii"
+  },
+  "areas": {
+    "adama": "Adaamaa",
+    "addis": "Finfinnee"
+  }
+}

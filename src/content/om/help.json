@@ -1,0 +1,20 @@
+{
+  "hotline": {
+    "label": "Sarara gargaarsa biyyaalessaa bilisaa",
+    "languages": "Amaara · Afaan Oromoo · Tigiree"
+  },
+  "featured": [
+    {
+      "serviceId": "demo-legal",
+      "label": "Gargaarsa seeraa"
+    },
+    {
+      "serviceId": "demo-family-support",
+      "label": "Deeggarsa"
+    },
+    {
+      "serviceId": "demo-health",
+      "label": "Kunuunsa"
+    }
+  ]
+}

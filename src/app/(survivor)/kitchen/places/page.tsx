@@ -1,5 +1,6 @@
-import { Screen } from "@/components/Screen";
+import { DirectoryScreen } from "./DirectoryScreen";
 
+// TODO(design): Directory.dc.html is absent. Use the checked-in Verified directory PNG.
 export default function Page() {
-  return <Screen ns="places" backHref="/kitchen" />;
+  return <DirectoryScreen />;
 }

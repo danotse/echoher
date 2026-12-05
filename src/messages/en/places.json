@@ -1,3 +1,39 @@
 {
-  "title": "Verified services"
+  "title": "Verified services",
+  "eyebrow": "Service directory",
+  "headline": "Find support by area.",
+  "search": "Search services",
+  "chooseArea": "City or area",
+  "allAreas": "All areas",
+  "all": "All",
+  "empty": "No matching services.",
+  "distance": "About {distance} km from {area}",
+  "checked": "✓ Checked {date}",
+  "unchecked": "Check date unavailable",
+  "demoNote": "Locations, distances, check dates and availability are demo data. For real support, call 7711.",
+  "hotline": "National hotline",
+  "national": "Toll-free · national",
+  "exampleAvailable": "Example: accepting requests",
+  "exampleWait": "Example: check for space",
+  "area": "Area",
+  "childHint": "For children and teenagers",
+  "showAll": "Show all situations",
+  "categories": {
+    "hotline": "Hotline",
+    "legal": "Legal",
+    "health": "Health",
+    "shelter": "Shelter",
+    "support": "Counseling",
+    "office": "Women’s affairs",
+    "migrant": "Returnees and migrants",
+    "disability": "Disability organisations",
+    "child": "Child protection",
+    "police": "Police",
+    "work": "Work and school",
+    "digital": "Online safety"
+  },
+  "areas": {
+    "adama": "Adama",
+    "addis": "Addis Ababa"
+  }
 }

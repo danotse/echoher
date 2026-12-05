@@ -1,1 +1,32 @@
-{}
+{
+  "eyebrow": "Karaa kee",
+  "tabs": "Karaa filadhu",
+  "here": "As irra jirta",
+  "done": "Xumurame",
+  "upcoming": "Kan itti aanu",
+  "review": "Kaardii dabarsaa koo ilaali",
+  "find": "Tajaajila barbaadi",
+  "updated": "Yeroo dhumaaf haaromfame {date}",
+  "unavailable": "Haalli dabarsaa hin argamne. Tarkaanfiiwwan dubbisuu dandeessa.",
+  "stale": "Haala dhuma irratti beekame · {date}",
+  "accepted": "Dabarsi fudhatame",
+  "sent": "Deebii eegaa jira",
+  "meeting_booked": "Beellamni qabame",
+  "completed": "Dabarsi xumurame",
+  "declined": "Dabarsi didame",
+  "withdrawn": "Dabarsi haqame",
+  "proposed": "Hayyama kee eegaa jira",
+  "disclaimer": "Odeeffannoo dha, gorsa seeraa miti.",
+  "showAll": "Qajeelfama haala hundaaf",
+  "emergency": "Amma gargaarsa argadhu",
+  "title": "Tarkaanfiiwwan",
+  "paths": {
+    "legal": "Seera",
+    "health": "Fayyaa",
+    "safety": "Nagaan ba’uu",
+    "police": "Poolisii",
+    "work": "Hojii ykn mana barumsaa",
+    "office": "Waajjira dhimma dubartootaa",
+    "digital": "Miidhaa interneetii"
+  }
+}

@@ -1,1 +1,323 @@
-[{"id":"find-support","situations":["partner","family","trusted_person","workplace_school","domestic_work_trafficking","stranger_public","online","marriage_practices","conflict"],"title":"ድጋፍን በደረጃ መፈለግ","steps":[{"title":"ደህንነት የሚሰማዎትን ይምረጡ","whatMayHappen":"መረጃን በግል ማንበብ ወይም የሚያምኑትን ሰው ማነጋገር ይችላሉ።","choices":["መረጃ አንብብ","ከሰው ጋር ተነጋገር"]},{"title":"ስለ አማራጮች ይጠይቁ","whatMayHappen":"አገልግሎት ከመወሰንዎ በፊት ሂደቱን ሊያብራራ ይችላል።","choices":["ጥያቄ ጠይቅ","ለጊዜው አቁም"]},{"title":"ምን እንደሚጋሩ ይወስኑ","whatMayHappen":"መረጃን ለአገልግሎት ማጋራት የእርስዎን ምርጫ ይፈልጋል።","choices":["የመረጡትን አጋራ","አሁን አታጋራ"]}],"review":{"reviewer":"EchoHer content team","reviewedAt":"2026-12-05"}}]
+[
+  {
+    "id": "find-support",
+    "situations": [
+      "partner",
+      "family",
+      "trusted_person",
+      "workplace_school",
+      "domestic_work_trafficking",
+      "stranger_public",
+      "online",
+      "marriage_practices",
+      "conflict"
+    ],
+    "title": "ድጋፍን በደረጃ መፈለግ",
+    "steps": [
+      {
+        "title": "ደህንነት የሚሰማዎትን ይምረጡ",
+        "whatMayHappen": "መረጃን በግል ማንበብ ወይም የሚያምኑትን ሰው ማነጋገር ይችላሉ።",
+        "choices": [
+          "መረጃ አንብብ",
+          "ከሰው ጋር ተነጋገር"
+        ]
+      },
+      {
+        "title": "ስለ አማራጮች ይጠይቁ",
+        "whatMayHappen": "አገልግሎት ከመወሰንዎ በፊት ሂደቱን ሊያብራራ ይችላል።",
+        "choices": [
+          "ጥያቄ ጠይቅ",
+          "ለጊዜው አቁም"
+        ]
+      },
+      {
+        "title": "ምን እንደሚጋሩ ይወስኑ",
+        "whatMayHappen": "መረጃን ለአገልግሎት ማጋራት የእርስዎን ምርጫ ይፈልጋል።",
+        "choices": [
+          "የመረጡትን አጋራ",
+          "አሁን አታጋራ"
+        ]
+      }
+    ],
+    "review": {
+      "reviewer": "EchoHer content team",
+      "reviewedAt": "2026-12-05"
+    }
+  },
+  {
+    "id": "legal",
+    "situations": [
+      "partner",
+      "family",
+      "trusted_person",
+      "workplace_school",
+      "domestic_work_trafficking",
+      "stranger_public",
+      "online",
+      "marriage_practices",
+      "conflict"
+    ],
+    "title": "የሕግ እርዳታን በደረጃ ማግኘት።",
+    "steps": [
+      {
+        "title": "ስለ ሕግ እርዳታ ይጠይቁ",
+        "whatMayHappen": "የሕግ አማካሪ ቀጣይ አማራጮችን ሊያብራራ ይችላል። ደህንነቱ ከተጠበቀ፣ ምን መረጃ በምስጢር እንደሚቀመጥ መጀመሪያ ይጠይቁ።",
+        "choices": []
+      },
+      {
+        "title": "የሪፈራል ካርድዎን ይመልከቱ",
+        "whatMayHappen": "አገልግሎቱ ምን እንደሚያይ የሚመርጡት እርስዎ ነዎት። ማጋራት ከፈለጉ ብቻ ካርዱን ይላኩ።",
+        "choices": []
+      },
+      {
+        "title": "የሕግ ድጋፍ ሰጪውን ምላሽ ይጠብቁ",
+        "whatMayHappen": "የመጀመሪያው ውይይት ስለምን እንደሚሆን እና ሰነድ ማምጣት አስፈላጊ መሆኑን ይጠይቁ።",
+        "choices": []
+      },
+      {
+        "title": "ለቀጣዩ ግንኙነት ይዘጋጁ",
+        "whatMayHappen": "አገልግሎቱ ምላሽ ከሰጠ ቀጣዩ ግንኙነት ምን እንደሚያካትት ይጠይቁና ይወስኑ።",
+        "choices": []
+      },
+      {
+        "title": "ሪፈራሉን ይዝጉ",
+        "whatMayHappen": "ሪፈራሉ ካለቀ በኋላ ምን ድጋፍ እንደሚቀጥል መጠየቅ ይችላሉ።",
+        "choices": []
+      }
+    ],
+    "review": null
+  },
+  {
+    "id": "health",
+    "situations": [
+      "partner",
+      "family",
+      "trusted_person",
+      "stranger_public",
+      "marriage_practices",
+      "conflict"
+    ],
+    "title": "ከጉዳት በኋላ ሕክምና ማግኘት።",
+    "steps": [
+      {
+        "title": "ስለ ሕክምና ይጠይቁ",
+        "whatMayHappen": "ጤና ጣቢያ ወይም ሁሉን አቀፍ ማዕከል ሊረዳ ይችላል። አስቸኳይ ሕክምና ካስፈለገ ደህንነትዎ እንደፈቀደ ያግኙ። ይህን መመሪያ ያለሪፈራል መጠቀም ይችላሉ።",
+        "choices": []
+      },
+      {
+        "title": "የሪፈራል ካርድዎን ይመልከቱ",
+        "whatMayHappen": "አገልግሎቱ ምን እንደሚያይ የሚመርጡት እርስዎ ነዎት። ማጋራት ከፈለጉ ብቻ ካርዱን ይላኩ።",
+        "choices": []
+      },
+      {
+        "title": "የጤና አገልግሎቱን ምላሽ ይጠብቁ",
+        "whatMayHappen": "ያለው ሕክምናና የምርመራውን ሂደት ይጠይቁ። ዝርዝር ከማጋራትዎ በፊት ሠራተኞቹ ምን መረጃ ለሌላ ማሳወቅ ሊጠበቅባቸው እንደሚችል ይጠይቁ።",
+        "choices": []
+      },
+      {
+        "title": "ለቀጣዩ ግንኙነት ይዘጋጁ",
+        "whatMayHappen": "አገልግሎቱ ምላሽ ከሰጠ ቀጣዩ ግንኙነት ምን እንደሚያካትት ይጠይቁና ይወስኑ።",
+        "choices": []
+      },
+      {
+        "title": "ሪፈራሉን ይዝጉ",
+        "whatMayHappen": "ሪፈራሉ ካለቀ በኋላ ምን ድጋፍ እንደሚቀጥል መጠየቅ ይችላሉ።",
+        "choices": []
+      }
+    ],
+    "review": null
+  },
+  {
+    "id": "safety",
+    "situations": [
+      "partner",
+      "family",
+      "trusted_person",
+      "domestic_work_trafficking",
+      "marriage_practices",
+      "conflict"
+    ],
+    "title": "በደህና ስለመውጣት እያሰቡ ከሆነ።",
+    "steps": [
+      {
+        "title": "ደህንነት የሚሰማዎትን ያስቡ",
+        "whatMayHappen": "ለመውጣት ባይወስኑም የማረፊያ ቦታና ድጋፍ የሚያገኙበትን መንገድ ማሰስ ይችላሉ።",
+        "choices": []
+      },
+      {
+        "title": "የሪፈራል ካርድዎን ይመልከቱ",
+        "whatMayHappen": "አገልግሎቱ ምን እንደሚያይ የሚመርጡት እርስዎ ነዎት። ማጋራት ከፈለጉ ብቻ ካርዱን ይላኩ።",
+        "choices": []
+      },
+      {
+        "title": "የድጋፍ አገልግሎቱን ምላሽ ይጠብቁ",
+        "whatMayHappen": "ስለ ምስጢራዊነት፣ አብሮዎት ሊመጣ ስለሚችል ሰው፣ ተደራሽነትና ቦታ መኖሩን ይጠይቁ። የመጠለያ ቦታ በምስጢር ሊያዝ ይችላል።",
+        "choices": []
+      },
+      {
+        "title": "ለቀጣዩ ግንኙነት ይዘጋጁ",
+        "whatMayHappen": "አገልግሎቱ ምላሽ ከሰጠ ቀጣዩ ግንኙነት ምን እንደሚያካትት ይጠይቁና ይወስኑ።",
+        "choices": []
+      },
+      {
+        "title": "ሪፈራሉን ይዝጉ",
+        "whatMayHappen": "ሪፈራሉ ካለቀ በኋላ ምን ድጋፍ እንደሚቀጥል መጠየቅ ይችላሉ።",
+        "choices": []
+      }
+    ],
+    "review": null
+  },
+  {
+    "id": "police",
+    "situations": [
+      "partner",
+      "family",
+      "trusted_person",
+      "stranger_public",
+      "marriage_practices",
+      "conflict"
+    ],
+    "title": "ወደ ፖሊስ ሪፖርት ስለማድረግ እያሰቡ ከሆነ።",
+    "steps": [
+      {
+        "title": "ሪፖርት ማድረግ ምን እንደሚያካትት ይጠይቁ",
+        "whatMayHappen": "ደህንነት ከተሰማዎት ፖሊስ ምን ሊመዘግብ እንደሚችል፣ ማን እንደሚያየውና ሰው አብሮዎት ሊሄድ እንደሚችል ይጠይቁ።",
+        "choices": []
+      },
+      {
+        "title": "የሪፈራል ካርድዎን ይመልከቱ",
+        "whatMayHappen": "አገልግሎቱ ምን እንደሚያይ የሚመርጡት እርስዎ ነዎት። ማጋራት ከፈለጉ ብቻ ካርዱን ይላኩ።",
+        "choices": []
+      },
+      {
+        "title": "የተቀባዩን ምላሽ ይጠብቁ",
+        "whatMayHappen": "እንዴት መከታተል እንደሚችሉና ማን እንደሚያነጋግርዎት ይጠይቁ። መተግበሪያው የፖሊስ ሪፖርት አያስገባም።",
+        "choices": []
+      },
+      {
+        "title": "ለቀጣዩ ግንኙነት ይዘጋጁ",
+        "whatMayHappen": "አገልግሎቱ ምላሽ ከሰጠ ቀጣዩ ግንኙነት ምን እንደሚያካትት ይጠይቁና ይወስኑ።",
+        "choices": []
+      },
+      {
+        "title": "ሪፈራሉን ይዝጉ",
+        "whatMayHappen": "ሪፈራሉ ካለቀ በኋላ ምን ድጋፍ እንደሚቀጥል መጠየቅ ይችላሉ።",
+        "choices": []
+      }
+    ],
+    "review": null
+  },
+  {
+    "id": "work",
+    "situations": [
+      "workplace_school",
+      "domestic_work_trafficking"
+    ],
+    "title": "በሥራ ወይም በትምህርት ቦታ ድጋፍ ማግኘት።",
+    "steps": [
+      {
+        "title": "ድጋፍ የሚጠይቁበትን መንገድ ያግኙ",
+        "whatMayHappen": "በተለይ ጉዳቱን ያደረሰው ሰው በቦታው ሥልጣን ካለው፣ ከሥራ ወይም ትምህርት ቦታዎ ውጭ ሊረዳዎት የሚችል ሰው ስለመኖሩ አማካሪን መጠየቅ ይችላሉ።",
+        "choices": []
+      },
+      {
+        "title": "የሪፈራል ካርድዎን ይመልከቱ",
+        "whatMayHappen": "አገልግሎቱ ምን እንደሚያይ የሚመርጡት እርስዎ ነዎት። ማጋራት ከፈለጉ ብቻ ካርዱን ይላኩ።",
+        "choices": []
+      },
+      {
+        "title": "የድጋፍ ዴስኩን ምላሽ ይጠብቁ",
+        "whatMayHappen": "ቅሬታ ከማቅረብዎ በፊት ስለ ምስጢራዊነት፣ የሂደቱ ደረጃዎችና የበቀል እርምጃ ከሰጉ ምን ማድረግ እንደሚችሉ ይጠይቁ።",
+        "choices": []
+      },
+      {
+        "title": "ለቀጣዩ ግንኙነት ይዘጋጁ",
+        "whatMayHappen": "አገልግሎቱ ምላሽ ከሰጠ ቀጣዩ ግንኙነት ምን እንደሚያካትት ይጠይቁና ይወስኑ።",
+        "choices": []
+      },
+      {
+        "title": "ሪፈራሉን ይዝጉ",
+        "whatMayHappen": "ሪፈራሉ ካለቀ በኋላ ምን ድጋፍ እንደሚቀጥል መጠየቅ ይችላሉ።",
+        "choices": []
+      }
+    ],
+    "review": null
+  },
+  {
+    "id": "office",
+    "situations": [
+      "partner",
+      "family",
+      "trusted_person",
+      "marriage_practices",
+      "domestic_work_trafficking",
+      "conflict"
+    ],
+    "title": "ወደ ሴቶች ጉዳይ ጽሕፈት ቤት መሄድ።",
+    "steps": [
+      {
+        "title": "ማን ሊረዳ እንደሚችል ይጠይቁ",
+        "whatMayHappen": "የአካባቢው ጽሕፈት ቤት ከድጋፍ ጋር ሊያገናኝዎ ይችላል። በግል መነጋገሪያ ቦታ፣ የሕፃናት ጥበቃ ወይም ተደራሽ አገልግሎት ስለመኖሩ ይጠይቁ።",
+        "choices": []
+      },
+      {
+        "title": "የሪፈራል ካርድዎን ይመልከቱ",
+        "whatMayHappen": "አገልግሎቱ ምን እንደሚያይ የሚመርጡት እርስዎ ነዎት። ማጋራት ከፈለጉ ብቻ ካርዱን ይላኩ።",
+        "choices": []
+      },
+      {
+        "title": "የጽሕፈት ቤቱን ምላሽ ይጠብቁ",
+        "whatMayHappen": "የሚሳተፉት ሠራተኞች ወይም ድርጅቶች እነማን እንደሆኑና ምን መረጃ እንደሚያዩ መጠየቅ ይችላሉ።",
+        "choices": []
+      },
+      {
+        "title": "ለቀጣዩ ግንኙነት ይዘጋጁ",
+        "whatMayHappen": "አገልግሎቱ ምላሽ ከሰጠ ቀጣዩ ግንኙነት ምን እንደሚያካትት ይጠይቁና ይወስኑ።",
+        "choices": []
+      },
+      {
+        "title": "ሪፈራሉን ይዝጉ",
+        "whatMayHappen": "ሪፈራሉ ካለቀ በኋላ ምን ድጋፍ እንደሚቀጥል መጠየቅ ይችላሉ።",
+        "choices": []
+      }
+    ],
+    "review": null
+  },
+  {
+    "id": "digital",
+    "situations": [
+      "online",
+      "workplace_school",
+      "partner"
+    ],
+    "title": "ለመስመር ላይ ጥቃት ድጋፍ ማግኘት።",
+    "steps": [
+      {
+        "title": "ደህንነት የሚሰማዎትን ድጋፍ የመጠየቂያ መንገድ ይምረጡ",
+        "whatMayHappen": "መሣሪያዎ የሚከታተል ከመሰለዎት፣ ሌላ መሣሪያ መጠቀም ወይም በአካል መነጋገር ይበልጥ ደህንነት ይሰጥዎት እንደሆነ ያስቡ።",
+        "choices": []
+      },
+      {
+        "title": "የሪፈራል ካርድዎን ይመልከቱ",
+        "whatMayHappen": "አገልግሎቱ ምን እንደሚያይ የሚመርጡት እርስዎ ነዎት። ማጋራት ከፈለጉ ብቻ ካርዱን ይላኩ።",
+        "choices": []
+      },
+      {
+        "title": "የዲጂታል ድጋፍ ምላሽ ይጠብቁ",
+        "whatMayHappen": "ስለ ድረ ገጹ ወይም መተግበሪያው የሪፖርት መንገድና ሌሎች አማራጮች ይጠይቁ። ቅንብሮችን ወይም መልዕክቶችን ከመንካትዎ በፊት አማካሪ ሊረዳዎ ይችላል።",
+        "choices": []
+      },
+      {
+        "title": "ለቀጣዩ ግንኙነት ይዘጋጁ",
+        "whatMayHappen": "አገልግሎቱ ምላሽ ከሰጠ ቀጣዩ ግንኙነት ምን እንደሚያካትት ይጠይቁና ይወስኑ።",
+        "choices": []
+      },
+      {
+        "title": "ሪፈራሉን ይዝጉ",
+        "whatMayHappen": "ሪፈራሉ ካለቀ በኋላ ምን ድጋፍ እንደሚቀጥል መጠየቅ ይችላሉ።",
+        "choices": []
+      }
+    ],
+    "review": null
+  }
+]

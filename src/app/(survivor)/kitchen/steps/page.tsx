@@ -1,5 +1,6 @@
-import { Screen } from "@/components/Screen";
+import { JourneyScreen } from "./JourneyScreen";
 
+// TODO(design): Journey.dc.html is absent. Use the checked-in Journey map PNG.
 export default function Page() {
-  return <Screen ns="steps" backHref="/kitchen" />;
+  return <JourneyScreen />;
 }

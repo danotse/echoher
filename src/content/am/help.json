@@ -1,0 +1,20 @@
+{
+  "hotline": {
+    "label": "ከክፍያ ነፃ ብሔራዊ የእርዳታ መስመር",
+    "languages": "አማርኛ · አፋን ኦሮሞ · ትግርኛ"
+  },
+  "featured": [
+    {
+      "serviceId": "demo-legal",
+      "label": "የሕግ እርዳታ"
+    },
+    {
+      "serviceId": "demo-family-support",
+      "label": "ድጋፍ"
+    },
+    {
+      "serviceId": "demo-health",
+      "label": "እንክብካቤ"
+    }
+  ]
+}

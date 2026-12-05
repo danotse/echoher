@@ -4,18 +4,18 @@ import Dexie, { liveQuery, type Table } from "dexie";
 import { useEffect, useState } from "react";
 import { z } from "zod";
 import { registerSensitiveState } from "@/components/safety/quick-exit";
-import { situationSchema, type Situation } from "@/content/schema";
+import { situationSchema } from "@/content/schema";
 import { useEncryption, type Sealed } from "@/lib/crypto";
 
 type Encryption = NonNullable<ReturnType<typeof useEncryption>>;
-type Slot = "a" | "b";
+type Slot = "a" | "b" | "c";
 const db = new Dexie("ken-local") as Dexie & { state: Table<Sealed, Slot> };
 db.version(1).stores({ state: "" });
 
 const progressSchema = z.record(z.string(), z.enum(["started", "done"]));
 type Progress = z.infer<typeof progressSchema>;
 
-function usePrivateValue<T>(slot: Slot, schema: z.ZodType<T>) {
+export function usePrivateValue<T>(slot: Slot, schema: z.ZodType<T>) {
   const encryption = useEncryption();
   const [snapshot, setSnapshot] = useState<{ key: CryptoKey; value: T } | null>(null);
 
@@ -56,19 +56,20 @@ function usePrivateValue<T>(slot: Slot, schema: z.ZodType<T>) {
   return {
     encryption,
     value: snapshot && snapshot.key === encryption?.key ? snapshot.value : undefined,
+    async write(value: T) {
+      if (!encryption) throw new Error("Space is locked");
+      await db.state.put(await encryption.seal(schema.parse(value)), slot);
+    },
   };
 }
 
 const selectedSituationSchema = situationSchema.nullable();
 
 export function useLearningSituation() {
-  const { encryption, value } = usePrivateValue("a", selectedSituationSchema);
+  const { value, write } = usePrivateValue("a", selectedSituationSchema);
   return {
     situation: value ?? null,
-    async selectSituation(situation: Situation | null) {
-      if (!encryption) throw new Error("Space is locked");
-      await db.state.put(await encryption.seal(selectedSituationSchema.parse(situation)), "a");
-    },
+    selectSituation: write,
   };
 }
 

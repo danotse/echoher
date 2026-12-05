@@ -1,1 +1,323 @@
-[{"id":"find-support","situations":["partner","family","trusted_person","workplace_school","domestic_work_trafficking","stranger_public","online","marriage_practices","conflict"],"title":"Deeggarsa suuta suuta barbaaduu","steps":[{"title":"Waan nageenya qabu filadhu","whatMayHappen":"Odeeffannoo dhuunfaan dubbisuu ykn nama amanattu haasofsiisuu dandeessa.","choices":["Odeeffannoo dubbisi","Nama haasofsiisi"]},{"title":"Filannoowwan gaafadhu","whatMayHappen":"Tajaajilli tokko murteessuu kee dura adeemsa isaa ibsuu danda'a.","choices":["Gaaffii gaafadhu","Ammaaf dhaabi"]},{"title":"Waan qoodu murteessi","whatMayHappen":"Odeeffannoo tajaajila waliin qooduun filannoo kee barbaada.","choices":["Odeeffannoo muraasa qoodi","Amma hin qoodin"]}],"review":{"reviewer":"EchoHer content team","reviewedAt":"2026-12-05"}}]
+[
+  {
+    "id": "find-support",
+    "situations": [
+      "partner",
+      "family",
+      "trusted_person",
+      "workplace_school",
+      "domestic_work_trafficking",
+      "stranger_public",
+      "online",
+      "marriage_practices",
+      "conflict"
+    ],
+    "title": "Deeggarsa suuta suuta barbaaduu",
+    "steps": [
+      {
+        "title": "Waan nageenya qabu filadhu",
+        "whatMayHappen": "Odeeffannoo dhuunfaan dubbisuu ykn nama amanattu haasofsiisuu dandeessa.",
+        "choices": [
+          "Odeeffannoo dubbisi",
+          "Nama haasofsiisi"
+        ]
+      },
+      {
+        "title": "Filannoowwan gaafadhu",
+        "whatMayHappen": "Tajaajilli tokko murteessuu kee dura adeemsa isaa ibsuu danda'a.",
+        "choices": [
+          "Gaaffii gaafadhu",
+          "Ammaaf dhaabi"
+        ]
+      },
+      {
+        "title": "Waan qoodu murteessi",
+        "whatMayHappen": "Odeeffannoo tajaajila waliin qooduun filannoo kee barbaada.",
+        "choices": [
+          "Odeeffannoo muraasa qoodi",
+          "Amma hin qoodin"
+        ]
+      }
+    ],
+    "review": {
+      "reviewer": "EchoHer content team",
+      "reviewedAt": "2026-12-05"
+    }
+  },
+  {
+    "id": "legal",
+    "situations": [
+      "partner",
+      "family",
+      "trusted_person",
+      "workplace_school",
+      "domestic_work_trafficking",
+      "stranger_public",
+      "online",
+      "marriage_practices",
+      "conflict"
+    ],
+    "title": "Gargaarsa seeraa tarkaanfiidhaan argachuu.",
+    "steps": [
+      {
+        "title": "Waa’ee gargaarsa seeraa gaafadhu",
+        "whatMayHappen": "Gorsaan seeraa tarkaanfii itti aanu ibsuu danda’a. Yoo nagaan isa bira geesse, dursa maal akka iccitiin eegamu gaafadhu.",
+        "choices": []
+      },
+      {
+        "title": "Kaardii dabarsaa ilaali",
+        "whatMayHappen": "Odeeffannoo tajaajilichi argu ati filatta. Qooduu yoo barbaadde qofa kaardii ergi.",
+        "choices": []
+      },
+      {
+        "title": "Deebii tajaajila seeraa eegi",
+        "whatMayHappen": "Mariin jalqabaa maal akka ilaallatuu fi sanada fiduun barbaachisaa ta’uu isaa gaafadhu.",
+        "choices": []
+      },
+      {
+        "title": "Qunnamtii itti aanu qopheessi",
+        "whatMayHappen": "Yoo tajaajilichi deebii kenne, qunnamtiin itti aanu maal akka ta’u gaafadhuutii murteessi.",
+        "choices": []
+      },
+      {
+        "title": "Dabarsa cufi",
+        "whatMayHappen": "Dabarsi erga xumuramee booda deeggarsi maal akka jiru gaafachuu dandeessa.",
+        "choices": []
+      }
+    ],
+    "review": null
+  },
+  {
+    "id": "health",
+    "situations": [
+      "partner",
+      "family",
+      "trusted_person",
+      "stranger_public",
+      "marriage_practices",
+      "conflict"
+    ],
+    "title": "Miidhaa booda kunuunsa fayyaa argachuu.",
+    "steps": [
+      {
+        "title": "Waa’ee kunuunsaa gaafadhu",
+        "whatMayHappen": "Kiliniikni ykn giddugalli deeggarsa bakka tokkoo si gargaaruu danda’a. Yoo kunuunsi ariifachiisaa ta’e, yeroo nagaan dandeessutti barbaadi. Dabarsa jalqabuu malee qajeelfama kana fayyadamuu dandeessa.",
+        "choices": []
+      },
+      {
+        "title": "Kaardii dabarsaa ilaali",
+        "whatMayHappen": "Odeeffannoo tajaajilichi argu ati filatta. Qooduu yoo barbaadde qofa kaardii ergi.",
+        "choices": []
+      },
+      {
+        "title": "Deebii tajaajila fayyaa eegi",
+        "whatMayHappen": "Kunuunsa jiruu fi qorannoon maal akka of keessaa qabu gaafadhu. Bal’inaan himuu dura hojjetaan odeeffannoo akkamii qooduun dirqama akka ta’u gaafadhu.",
+        "choices": []
+      },
+      {
+        "title": "Qunnamtii itti aanu qopheessi",
+        "whatMayHappen": "Yoo tajaajilichi deebii kenne, qunnamtiin itti aanu maal akka ta’u gaafadhuutii murteessi.",
+        "choices": []
+      },
+      {
+        "title": "Dabarsa cufi",
+        "whatMayHappen": "Dabarsi erga xumuramee booda deeggarsi maal akka jiru gaafachuu dandeessa.",
+        "choices": []
+      }
+    ],
+    "review": null
+  },
+  {
+    "id": "safety",
+    "situations": [
+      "partner",
+      "family",
+      "trusted_person",
+      "domestic_work_trafficking",
+      "marriage_practices",
+      "conflict"
+    ],
+    "title": "Yoo nagaan ba’uu yaadaa jirta ta’e.",
+    "steps": [
+      {
+        "title": "Waan nageenya sitti dhageessisu yaadi",
+        "whatMayHappen": "Ba’uu kee irratti murteessuu baattus bakka itti turtuu fi karaa deeggarsa itti argattu ilaaluu dandeessa.",
+        "choices": []
+      },
+      {
+        "title": "Kaardii dabarsaa ilaali",
+        "whatMayHappen": "Odeeffannoo tajaajilichi argu ati filatta. Qooduu yoo barbaadde qofa kaardii ergi.",
+        "choices": []
+      },
+      {
+        "title": "Deebii tajaajila deeggarsaa eegi",
+        "whatMayHappen": "Waa’ee iccitii, nama si wajjin dhufuu danda’u, tajaajila dhaqqabamaa fi bakka duwwaa gaafadhu. Bakki qubannaa iccitiin eegamuu danda’a.",
+        "choices": []
+      },
+      {
+        "title": "Qunnamtii itti aanu qopheessi",
+        "whatMayHappen": "Yoo tajaajilichi deebii kenne, qunnamtiin itti aanu maal akka ta’u gaafadhuutii murteessi.",
+        "choices": []
+      },
+      {
+        "title": "Dabarsa cufi",
+        "whatMayHappen": "Dabarsi erga xumuramee booda deeggarsi maal akka jiru gaafachuu dandeessa.",
+        "choices": []
+      }
+    ],
+    "review": null
+  },
+  {
+    "id": "police",
+    "situations": [
+      "partner",
+      "family",
+      "trusted_person",
+      "stranger_public",
+      "marriage_practices",
+      "conflict"
+    ],
+    "title": "Yoo poolisiitti gabaasuu yaadaa jirta ta’e.",
+    "steps": [
+      {
+        "title": "Gabaasni maal akka of keessaa qabu gaafadhu",
+        "whatMayHappen": "Yoo nageenya sitti dhaga’ame, poolisiin maal akka galmeessu, eenyu akka ilaalu fi namni si wajjin deemuu akka danda’u gaafadhu.",
+        "choices": []
+      },
+      {
+        "title": "Kaardii dabarsaa ilaali",
+        "whatMayHappen": "Odeeffannoo tajaajilichi argu ati filatta. Qooduu yoo barbaadde qofa kaardii ergi.",
+        "choices": []
+      },
+      {
+        "title": "Deebii tajaajila fudhatuu eegi",
+        "whatMayHappen": "Akkamitti hordofuu akka dandeessuu fi eenyutu si qunnama gaafadhu. Appiin kun gabaasa poolisii hin galmeessu.",
+        "choices": []
+      },
+      {
+        "title": "Qunnamtii itti aanu qopheessi",
+        "whatMayHappen": "Yoo tajaajilichi deebii kenne, qunnamtiin itti aanu maal akka ta’u gaafadhuutii murteessi.",
+        "choices": []
+      },
+      {
+        "title": "Dabarsa cufi",
+        "whatMayHappen": "Dabarsi erga xumuramee booda deeggarsi maal akka jiru gaafachuu dandeessa.",
+        "choices": []
+      }
+    ],
+    "review": null
+  },
+  {
+    "id": "work",
+    "situations": [
+      "workplace_school",
+      "domestic_work_trafficking"
+    ],
+    "title": "Bakka hojii ykn mana barumsaa keessatti deeggarsa argachuu.",
+    "steps": [
+      {
+        "title": "Karaa deeggarsa itti gaafattu barbaadi",
+        "whatMayHappen": "Keessattuu namni miidhaa geessise aangoo yoo qabaate, nama bakka hojii ykn barumsaa sanaan ala si gargaaru jiraachuu isaa gorsaa gaafachuu dandeessa.",
+        "choices": []
+      },
+      {
+        "title": "Kaardii dabarsaa ilaali",
+        "whatMayHappen": "Odeeffannoo tajaajilichi argu ati filatta. Qooduu yoo barbaadde qofa kaardii ergi.",
+        "choices": []
+      },
+      {
+        "title": "Deebii waajjira deeggarsaa eegi",
+        "whatMayHappen": "Komii dhiheessuu dura iccitii, adeemsaa fi yoo haaloo sodaattu maal gochuu akka dandeessu gaafadhu.",
+        "choices": []
+      },
+      {
+        "title": "Qunnamtii itti aanu qopheessi",
+        "whatMayHappen": "Yoo tajaajilichi deebii kenne, qunnamtiin itti aanu maal akka ta’u gaafadhuutii murteessi.",
+        "choices": []
+      },
+      {
+        "title": "Dabarsa cufi",
+        "whatMayHappen": "Dabarsi erga xumuramee booda deeggarsi maal akka jiru gaafachuu dandeessa.",
+        "choices": []
+      }
+    ],
+    "review": null
+  },
+  {
+    "id": "office",
+    "situations": [
+      "partner",
+      "family",
+      "trusted_person",
+      "marriage_practices",
+      "domestic_work_trafficking",
+      "conflict"
+    ],
+    "title": "Waajjira dhimma dubartootaa daawwachuu.",
+    "steps": [
+      {
+        "title": "Eenyu akka gargaaru gaafadhu",
+        "whatMayHappen": "Waajjirri naannoo deeggarsa waliin si qunnamsiisuu danda’a. Bakki dhuunfaan haasa’uu, eegumsi daa’immanii ykn tajaajilli dhaqqabamaan jiraachuu isaa gaafadhu.",
+        "choices": []
+      },
+      {
+        "title": "Kaardii dabarsaa ilaali",
+        "whatMayHappen": "Odeeffannoo tajaajilichi argu ati filatta. Qooduu yoo barbaadde qofa kaardii ergi.",
+        "choices": []
+      },
+      {
+        "title": "Deebii waajjirichaa eegi",
+        "whatMayHappen": "Hojjettoonni ykn dhaabbileen kam akka hirmaatanii fi odeeffannoo maal akka argan gaafachuu dandeessa.",
+        "choices": []
+      },
+      {
+        "title": "Qunnamtii itti aanu qopheessi",
+        "whatMayHappen": "Yoo tajaajilichi deebii kenne, qunnamtiin itti aanu maal akka ta’u gaafadhuutii murteessi.",
+        "choices": []
+      },
+      {
+        "title": "Dabarsa cufi",
+        "whatMayHappen": "Dabarsi erga xumuramee booda deeggarsi maal akka jiru gaafachuu dandeessa.",
+        "choices": []
+      }
+    ],
+    "review": null
+  },
+  {
+    "id": "digital",
+    "situations": [
+      "online",
+      "workplace_school",
+      "partner"
+    ],
+    "title": "Miidhaa toora interneetiif deeggarsa argachuu.",
+    "steps": [
+      {
+        "title": "Karaa nageenyaan gargaarsa itti gaafattu filadhu",
+        "whatMayHappen": "Meeshaan kee hordofamaa jira jettee yoo yaadde, meeshaa biraa fayyadamuun ykn qaamaan haasa’uun nageenya caalu qabaachuu isaa yaadi.",
+        "choices": []
+      },
+      {
+        "title": "Kaardii dabarsaa ilaali",
+        "whatMayHappen": "Odeeffannoo tajaajilichi argu ati filatta. Qooduu yoo barbaadde qofa kaardii ergi.",
+        "choices": []
+      },
+      {
+        "title": "Deebii deeggarsa dijitaalaa eegi",
+        "whatMayHappen": "Waa’ee gabaasa waltajjii interneetii fi filannoo kaanii gaafadhu. Qindaa’ina jijjiiruu ykn ergaa kuusuu dura gorsaan karaa nageenya qabu yaaduuf si gargaaruu danda’a.",
+        "choices": []
+      },
+      {
+        "title": "Qunnamtii itti aanu qopheessi",
+        "whatMayHappen": "Yoo tajaajilichi deebii kenne, qunnamtiin itti aanu maal akka ta’u gaafadhuutii murteessi.",
+        "choices": []
+      },
+      {
+        "title": "Dabarsa cufi",
+        "whatMayHappen": "Dabarsi erga xumuramee booda deeggarsi maal akka jiru gaafachuu dandeessa.",
+        "choices": []
+      }
+    ],
+    "review": null
+  }
+]

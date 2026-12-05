@@ -1,1 +1,323 @@
-[{"id":"find-support","situations":["partner","family","trusted_person","workplace_school","domestic_work_trafficking","stranger_public","online","marriage_practices","conflict"],"title":"Finding support, one step at a time","steps":[{"title":"Choose what feels safe","whatMayHappen":"You can read privately or speak with a trusted person.","choices":["Read information","Talk to someone"]},{"title":"Ask about options","whatMayHappen":"A service can explain its process before you decide.","choices":["Ask a question","Pause for now"]},{"title":"Decide what to share","whatMayHappen":"Sharing information with a service requires your choice.","choices":["Share selected details","Do not share yet"]}],"review":{"reviewer":"EchoHer content team","reviewedAt":"2026-12-05"}}]
+[
+  {
+    "id": "find-support",
+    "situations": [
+      "partner",
+      "family",
+      "trusted_person",
+      "workplace_school",
+      "domestic_work_trafficking",
+      "stranger_public",
+      "online",
+      "marriage_practices",
+      "conflict"
+    ],
+    "title": "Finding support, one step at a time",
+    "steps": [
+      {
+        "title": "Choose what feels safe",
+        "whatMayHappen": "You can read privately or speak with a trusted person.",
+        "choices": [
+          "Read information",
+          "Talk to someone"
+        ]
+      },
+      {
+        "title": "Ask about options",
+        "whatMayHappen": "A service can explain its process before you decide.",
+        "choices": [
+          "Ask a question",
+          "Pause for now"
+        ]
+      },
+      {
+        "title": "Decide what to share",
+        "whatMayHappen": "Sharing information with a service requires your choice.",
+        "choices": [
+          "Share selected details",
+          "Do not share yet"
+        ]
+      }
+    ],
+    "review": {
+      "reviewer": "EchoHer content team",
+      "reviewedAt": "2026-12-05"
+    }
+  },
+  {
+    "id": "legal",
+    "situations": [
+      "partner",
+      "family",
+      "trusted_person",
+      "workplace_school",
+      "domestic_work_trafficking",
+      "stranger_public",
+      "online",
+      "marriage_practices",
+      "conflict"
+    ],
+    "title": "Getting legal help, step by step.",
+    "steps": [
+      {
+        "title": "Ask about legal support",
+        "whatMayHappen": "A legal adviser can explain possible next steps. If you can reach an adviser safely, you can first ask what they keep private.",
+        "choices": []
+      },
+      {
+        "title": "Review your referral card",
+        "whatMayHappen": "You choose what the service sees. Send the card only if you want to share it.",
+        "choices": []
+      },
+      {
+        "title": "Wait for the legal service",
+        "whatMayHappen": "Ask what a first conversation may cover and whether bringing documents is necessary.",
+        "choices": []
+      },
+      {
+        "title": "Arrange the next contact",
+        "whatMayHappen": "If the service replies, ask what the next contact would involve and decide if you want it.",
+        "choices": []
+      },
+      {
+        "title": "Close the referral",
+        "whatMayHappen": "You can ask what support remains available after this referral ends.",
+        "choices": []
+      }
+    ],
+    "review": null
+  },
+  {
+    "id": "health",
+    "situations": [
+      "partner",
+      "family",
+      "trusted_person",
+      "stranger_public",
+      "marriage_practices",
+      "conflict"
+    ],
+    "title": "Getting health care after harm.",
+    "steps": [
+      {
+        "title": "Ask about care",
+        "whatMayHappen": "A clinic or one-stop centre may help. If care is urgent, seek it as soon as you safely can. You can use this guide without starting a referral.",
+        "choices": []
+      },
+      {
+        "title": "Review your referral card",
+        "whatMayHappen": "You choose what the service sees. Send the card only if you want to share it.",
+        "choices": []
+      },
+      {
+        "title": "Wait for the health service",
+        "whatMayHappen": "Ask what care is available and what an exam involves. Ask what information staff may have to share before you give details.",
+        "choices": []
+      },
+      {
+        "title": "Arrange the next contact",
+        "whatMayHappen": "If the service replies, ask what the next contact would involve and decide if you want it.",
+        "choices": []
+      },
+      {
+        "title": "Close the referral",
+        "whatMayHappen": "You can ask what support remains available after this referral ends.",
+        "choices": []
+      }
+    ],
+    "review": null
+  },
+  {
+    "id": "safety",
+    "situations": [
+      "partner",
+      "family",
+      "trusted_person",
+      "domestic_work_trafficking",
+      "marriage_practices",
+      "conflict"
+    ],
+    "title": "If you’re thinking about leaving safely.",
+    "steps": [
+      {
+        "title": "Think about what feels safe",
+        "whatMayHappen": "You can explore a place to stay and ways to reach support even if you are unsure about leaving.",
+        "choices": []
+      },
+      {
+        "title": "Review your referral card",
+        "whatMayHappen": "You choose what the service sees. Send the card only if you want to share it.",
+        "choices": []
+      },
+      {
+        "title": "Wait for the support service",
+        "whatMayHappen": "Ask about privacy, who can come with you, access needs and whether a place is available. Refuge locations may be kept private.",
+        "choices": []
+      },
+      {
+        "title": "Arrange the next contact",
+        "whatMayHappen": "If the service replies, ask what the next contact would involve and decide if you want it.",
+        "choices": []
+      },
+      {
+        "title": "Close the referral",
+        "whatMayHappen": "You can ask what support remains available after this referral ends.",
+        "choices": []
+      }
+    ],
+    "review": null
+  },
+  {
+    "id": "police",
+    "situations": [
+      "partner",
+      "family",
+      "trusted_person",
+      "stranger_public",
+      "marriage_practices",
+      "conflict"
+    ],
+    "title": "If you’re considering a police report.",
+    "steps": [
+      {
+        "title": "Ask what reporting may involve",
+        "whatMayHappen": "If it feels safe, ask what the police may record, who can see it and whether someone can go with you.",
+        "choices": []
+      },
+      {
+        "title": "Review your referral card",
+        "whatMayHappen": "You choose what the service sees. Send the card only if you want to share it.",
+        "choices": []
+      },
+      {
+        "title": "Wait for the receiving service",
+        "whatMayHappen": "Ask how to follow up and who would contact you. This app does not file a police report.",
+        "choices": []
+      },
+      {
+        "title": "Arrange the next contact",
+        "whatMayHappen": "If the service replies, ask what the next contact would involve and decide if you want it.",
+        "choices": []
+      },
+      {
+        "title": "Close the referral",
+        "whatMayHappen": "You can ask what support remains available after this referral ends.",
+        "choices": []
+      }
+    ],
+    "review": null
+  },
+  {
+    "id": "work",
+    "situations": [
+      "workplace_school",
+      "domestic_work_trafficking"
+    ],
+    "title": "Getting support at work or school.",
+    "steps": [
+      {
+        "title": "Find a way to ask for support",
+        "whatMayHappen": "You can ask an adviser whether there is someone outside the immediate workplace or school who can help, especially if the person involved has authority there.",
+        "choices": []
+      },
+      {
+        "title": "Review your referral card",
+        "whatMayHappen": "You choose what the service sees. Send the card only if you want to share it.",
+        "choices": []
+      },
+      {
+        "title": "Wait for the support desk",
+        "whatMayHappen": "Before making a complaint, you can ask about confidentiality, the steps involved and what to do if you are worried about retaliation.",
+        "choices": []
+      },
+      {
+        "title": "Arrange the next contact",
+        "whatMayHappen": "If the service replies, ask what the next contact would involve and decide if you want it.",
+        "choices": []
+      },
+      {
+        "title": "Close the referral",
+        "whatMayHappen": "You can ask what support remains available after this referral ends.",
+        "choices": []
+      }
+    ],
+    "review": null
+  },
+  {
+    "id": "office",
+    "situations": [
+      "partner",
+      "family",
+      "trusted_person",
+      "marriage_practices",
+      "domestic_work_trafficking",
+      "conflict"
+    ],
+    "title": "Visiting the women’s affairs office.",
+    "steps": [
+      {
+        "title": "Ask who can help",
+        "whatMayHappen": "A local office may be able to connect you with support. Ask if there is a private place to talk and whether they offer child protection or accessible services.",
+        "choices": []
+      },
+      {
+        "title": "Review your referral card",
+        "whatMayHappen": "You choose what the service sees. Send the card only if you want to share it.",
+        "choices": []
+      },
+      {
+        "title": "Wait for the office",
+        "whatMayHappen": "You can ask which staff or organisations would be involved and what information they would see.",
+        "choices": []
+      },
+      {
+        "title": "Arrange the next contact",
+        "whatMayHappen": "If the service replies, ask what the next contact would involve and decide if you want it.",
+        "choices": []
+      },
+      {
+        "title": "Close the referral",
+        "whatMayHappen": "You can ask what support remains available after this referral ends.",
+        "choices": []
+      }
+    ],
+    "review": null
+  },
+  {
+    "id": "digital",
+    "situations": [
+      "online",
+      "workplace_school",
+      "partner"
+    ],
+    "title": "Getting support for online abuse.",
+    "steps": [
+      {
+        "title": "Choose a safe way to ask for help",
+        "whatMayHappen": "If you suspect your device is monitored, think about whether another device or an in-person conversation would feel safer.",
+        "choices": []
+      },
+      {
+        "title": "Review your referral card",
+        "whatMayHappen": "You choose what the service sees. Send the card only if you want to share it.",
+        "choices": []
+      },
+      {
+        "title": "Wait for digital support",
+        "whatMayHappen": "Ask about platform reports and other options. An adviser can help you consider what feels safe before changing settings or keeping messages.",
+        "choices": []
+      },
+      {
+        "title": "Arrange the next contact",
+        "whatMayHappen": "If the service replies, ask what the next contact would involve and decide if you want it.",
+        "choices": []
+      },
+      {
+        "title": "Close the referral",
+        "whatMayHappen": "You can ask what support remains available after this referral ends.",
+        "choices": []
+      }
+    ],
+    "review": null
+  }
+]
