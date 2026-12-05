@@ -20,5 +20,13 @@
       "ነሐሴ",
       "ጳጉሜ"
     ]
-  }
+  },
+  "languages": {
+    "am": "አማርኛ",
+    "om": "Afaan Oromoo",
+    "en": "English"
+  },
+  "deleteDigit": "አጥፊ",
+  "pinDots": "የገቡ የፒን አሃዞች",
+  "cancel": "ተይው"
 }

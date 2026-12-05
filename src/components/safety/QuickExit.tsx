@@ -12,7 +12,10 @@ function isEditable(target: EventTarget | null): boolean {
   return target.isContentEditable || target.closest("input, textarea, select") !== null;
 }
 
-/** Visible exit control + Esc key + triple tap anywhere. Render once per survivor layout. */
+/**
+ * Visible "Exit" pill + Esc key + triple tap anywhere. Render once per survivor layout.
+ * Sits where the designs put Exit: top-right of the hero card.
+ */
 export function QuickExit() {
   const t = useTranslations("common");
 
@@ -37,14 +40,15 @@ export function QuickExit() {
     };
   }, []);
 
-  // TODO(design): match the exit control from the survivor screens in docs/design/.
   return (
-    <button
-      type="button"
-      onClick={quickExit}
-      className="fixed right-4 top-4 z-50 min-h-11 min-w-11 rounded-full border border-border bg-surface px-4 text-fg"
-    >
-      {t("exit")}
-    </button>
+    <div className="pointer-events-none fixed inset-x-0 top-10 z-50 mx-auto flex max-w-[430px] justify-end px-9">
+      <button
+        type="button"
+        onClick={quickExit}
+        className="pointer-events-auto flex h-10 items-center rounded-full bg-surface px-4 text-base font-semibold text-accent-ink"
+      >
+        {t("exit")}
+      </button>
+    </div>
   );
 }

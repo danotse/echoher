@@ -20,5 +20,13 @@
       "Nehase",
       "Pagume"
     ]
-  }
+  },
+  "languages": {
+    "am": "አማርኛ",
+    "om": "Afaan Oromoo",
+    "en": "English"
+  },
+  "deleteDigit": "Delete",
+  "pinDots": "PIN digits entered",
+  "cancel": "Cancel"
 }

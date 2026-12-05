@@ -1,3 +1,32 @@
 {
-  "title": "Setup"
+  "title": "First, choose how EchoHer hides.",
+  "status": "private · first time",
+  "step": "{current} of {total}",
+  "body": "Anyone who opens your phone will only see this app.",
+  "calendar": "Calendar",
+  "calendarSub": "Ethiopian dates",
+  "recipes": "Recipes",
+  "recipesSub": "Shiro, doro wat, injera",
+  "recipesPreview": "ሽሮ",
+  "recipesPreviewSub": "Shiro wat · 40 min",
+  "language": "Language",
+  "nameLabel": "Your anonymous name",
+  "newName": "new name",
+  "nameNote": "No phone number. No real name. Ever.",
+  "continue": "Continue",
+  "age": {
+    "eyebrow": "Before we start",
+    "title": "Are you 18 or older?",
+    "body": "We ask so we can show you the right help. Your answer stays on this phone.",
+    "yes": "Yes, 18 or older",
+    "no": "No, I'm under 18"
+  },
+  "pin": {
+    "eyebrow": "Your PIN",
+    "title": "Choose a 4-digit PIN.",
+    "body": "It opens EchoHer. If you forget it, what you saved on this phone can't be recovered.",
+    "confirmTitle": "Type it once more.",
+    "mismatch": "Those didn't match. Try again.",
+    "saving": "Locking your space…"
+  }
 }

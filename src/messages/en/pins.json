@@ -1,3 +1,30 @@
 {
-  "title": "PIN codes"
+  "title": "PIN codes",
+  "eyebrow": "Duress PIN",
+  "heading": "A second PIN, in case someone makes you open it.",
+  "yourPin": "Your PIN",
+  "yourPinSub": "Opens EchoHer",
+  "duressPin": "Duress PIN",
+  "duressPinSub": "Opens an empty calendar",
+  "notSet": "Not set",
+  "whenUsed": "When the duress PIN is used",
+  "seeCalendar": "They see only a normal calendar",
+  "silentAlert": "A silent alert goes to your counselor",
+  "silentAlertSub": "If you have an open chat",
+  "alertSister": "Also alert my sister",
+  "alertSisterSub": "Add a trusted contact",
+  "contactName": "Name",
+  "contactPhone": "Phone number",
+  "simulatedNote": "No message is sent in this demo. The contact is saved only on this phone.",
+  "save": "Save PINs",
+  "saving": "Saving…",
+  "saved": "Saved.",
+  "edit": {
+    "newPin": "Choose a new PIN.",
+    "newDuress": "Choose a duress PIN.",
+    "confirm": "Type it once more.",
+    "mismatch": "Those didn't match. Try again.",
+    "sameAsPin": "The duress PIN must be different from your PIN.",
+    "remove": "Remove duress PIN"
+  }
 }

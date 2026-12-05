@@ -1,5 +1,5 @@
-import { Screen } from "@/components/Screen";
+import { SetupFlow } from "./SetupFlow";
 
 export default function Page() {
-  return <Screen ns="setup" backHref="/kitchen" />;
+  return <SetupFlow />;
 }

@@ -1,5 +1,5 @@
-import { Screen } from "@/components/Screen";
+import { UnlockScreen } from "./UnlockScreen";
 
 export default function Page() {
-  return <Screen ns="unlock" backHref="/kitchen" />;
+  return <UnlockScreen />;
 }

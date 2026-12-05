@@ -1,4 +1,52 @@
 {
   "title": "ቀን",
-  "today": "ዛሬ"
+  "today": "ዛሬ",
+  "appLabel": "ቀን · ቀን መቁጠሪያ",
+  "prevMonth": "ያለፈው ወር",
+  "nextMonth": "የሚቀጥለው ወር",
+  "weekdays": [
+    "ሰኞ",
+    "ማክ",
+    "ረቡ",
+    "ሐሙ",
+    "ዓር",
+    "ቅዳ",
+    "እሑ"
+  ],
+  "subtitle": "{ethMonth} · {gregMonth} {gregYear}",
+  "comingUp": "የሚመጡ",
+  "tomorrow": "ነገ",
+  "inDays": "በ{count} ቀን ውስጥ",
+  "eventWhen": "{when} · {month} {day}",
+  "nothingComingUp": "በዚህ ወር ምንም የለም",
+  "events": {
+    "enkutatash": "እንቁጣጣሽ",
+    "meskel": "መስቀል",
+    "mikael": "ኅዳር ሚካኤል",
+    "hidarTsion": "ኅዳር ጽዮን",
+    "genna": "ገና",
+    "timket": "ጥምቀት",
+    "adwa": "የዓድዋ ድል በዓል"
+  },
+  "recipes": {
+    "appLabel": "የምግብ አሰራር",
+    "today": "ዛሬ · {month} {day}",
+    "minutes": "{count} ደቂቃ",
+    "ingredients": "ግብዓቶች"
+  },
+  "monthsGeez": [
+    "መስከረም",
+    "ጥቅምት",
+    "ኅዳር",
+    "ታኅሣሥ",
+    "ጥር",
+    "የካቲት",
+    "መጋቢት",
+    "ሚያዝያ",
+    "ግንቦት",
+    "ሰኔ",
+    "ሐምሌ",
+    "ነሐሴ",
+    "ጳጉሜ"
+  ]
 }

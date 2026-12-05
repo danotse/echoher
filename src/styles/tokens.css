@@ -1,19 +1,55 @@
 /*
- * Design tokens — port BY HAND from docs/design/ds/echomind/colors_and_type.css (CLAUDE.md §3).
+ * Design tokens.
  *
- * TODO(design): docs/design/ is not in the repo yet. Until it is, every token below points at a
- * CSS system color so no colors are invented. Replace the values (and add any missing tokens)
- * with the exact ones from colors_and_type.css, then mirror the names in tailwind.config.ts.
+ * TODO(design): sampled from the PNG exports in docs/design/EchoHer-png/ because
+ * docs/design/ds/echomind/colors_and_type.css is not in the repo yet. When it lands,
+ * replace these values with the exact ones from that file (names may change too;
+ * mirror any rename in tailwind.config.ts).
  */
 :root {
-  --color-bg: Canvas;
-  --color-fg: CanvasText;
-  --color-muted: GrayText;
-  --color-surface: Canvas;
-  --color-border: GrayText;
-  --color-accent: LinkText;
-  --color-danger: CanvasText;
+  /* surfaces */
+  --color-bg: #f2f0ec; /* page */
+  --color-hero: #faf8f4; /* top card on each screen */
+  --color-surface: #ffffff; /* cards, round buttons */
+  --color-sunken: #f2f0ec; /* tiles inside cards, pills, code blocks */
 
+  /* ink */
+  --color-fg: #2d2a26;
+  --color-muted: #77706a;
+  --color-muted-strong: #6e6862;
+  --color-line: #f0ebe4; /* dividers inside cards */
+  --color-border: #e2dbd2; /* chip outlines */
+  --color-border-soft: #d9d1c7; /* empty radio */
+
+  /* accents */
+  --color-accent: #d95a2b; /* selection, dots, checks */
+  --color-accent-ink: #c9531f; /* orange text, outline buttons */
+  --color-accent-eyebrow: #b3502c;
+  --color-accent-from: #eb783d; /* primary button gradient */
+  --color-accent-to: #da5b2c;
+  --color-accent-soft: #fbe3d8;
+  --color-ring-1: #fbeae2;
+  --color-ring-2: #f7d9cb;
+  --color-purple: #7a5c9e;
+  --color-purple-soft: #eee8f6;
+  --color-green: #4f7a40;
+  --color-green-dot: #6e9b5a;
+  --color-green-soft: #e4efe0;
+  --color-slate: #4d6676;
+  --color-slate-soft: #e6ecf0;
+  --color-honey: #fbefd0;
+  --color-honey-ink: #8a6a12;
+  --color-on-accent: #ffffff;
+
+  /* shape */
+  --radius-card: 28px;
+  --radius-tile: 20px;
+
+  /* type */
   --font-serif: var(--font-newsreader), var(--font-noto-serif-ethiopic), serif;
   --font-ethiopic: var(--font-noto-serif-ethiopic), var(--font-newsreader), serif;
+  /* TODO(design): the designs use a sans-serif for body text; confirm the family in
+     colors_and_type.css. Until then the platform sans is used (no extra font loaded). */
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, var(--font-noto-serif-ethiopic), sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, monospace;
 }

@@ -24,6 +24,7 @@ export const metadata: Metadata = {
   title: disguise.title,
   applicationName: disguise.title,
   icons: { icon: disguise.icon },
+  manifest: disguise.manifest,
   robots: { index: false, follow: false },
   referrer: "no-referrer",
 };

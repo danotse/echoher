@@ -1,4 +1,52 @@
 {
   "title": "Ken",
-  "today": "Today"
+  "today": "Today",
+  "appLabel": "Ken · calendar",
+  "prevMonth": "Previous month",
+  "nextMonth": "Next month",
+  "weekdays": [
+    "ሰኞ",
+    "ማክ",
+    "ረቡ",
+    "ሐሙ",
+    "ዓር",
+    "ቅዳ",
+    "እሑ"
+  ],
+  "subtitle": "{ethMonth} · {gregMonth} {gregYear}",
+  "comingUp": "Coming up",
+  "tomorrow": "Tomorrow",
+  "inDays": "In {count} days",
+  "eventWhen": "{when} · {month} {day}",
+  "nothingComingUp": "Nothing this month",
+  "events": {
+    "enkutatash": "Enkutatash",
+    "meskel": "Meskel",
+    "mikael": "Hidar Mikael",
+    "hidarTsion": "Hidar Tsion",
+    "genna": "Genna",
+    "timket": "Timket",
+    "adwa": "Adwa Victory Day"
+  },
+  "recipes": {
+    "appLabel": "Recipes",
+    "today": "Today · {month} {day}",
+    "minutes": "{count} min",
+    "ingredients": "Ingredients"
+  },
+  "monthsGeez": [
+    "መስከረም",
+    "ጥቅምት",
+    "ኅዳር",
+    "ታኅሣሥ",
+    "ጥር",
+    "የካቲት",
+    "መጋቢት",
+    "ሚያዝያ",
+    "ግንቦት",
+    "ሰኔ",
+    "ሐምሌ",
+    "ነሐሴ",
+    "ጳጉሜ"
+  ]
 }

@@ -1,0 +1,5 @@
+[
+  { "id": "shiro", "geez": "ሽሮ", "name": "Shiro wat", "minutes": 40, "ingredients": ["2 red onions, finely chopped", "1/3 cup oil", "2 garlic cloves", "1 cup shiro powder", "3 cups water", "1 green chilli", "Salt"] },
+  { "id": "misir", "geez": "ምስር", "name": "Misir wat", "minutes": 45, "ingredients": ["1 cup red lentils", "2 red onions, finely chopped", "2 tbsp berbere", "1/4 cup oil", "2 garlic cloves", "Salt"] },
+  { "id": "gomen", "geez": "ጎመን", "name": "Gomen", "minutes": 35, "ingredients": ["1 bunch collard greens", "1 onion", "2 garlic cloves", "1 small piece ginger", "2 green chillies", "3 tbsp oil", "Salt"] }
+]

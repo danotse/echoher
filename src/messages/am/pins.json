@@ -1,3 +1,30 @@
 {
-  "title": "የፒን ኮዶች"
+  "title": "የፒን ኮዶች",
+  "eyebrow": "የአደጋ ፒን",
+  "heading": "ሁለተኛ ፒን፣ አንድ ሰው እንድትከፍቺ ቢያስገድድሽ።",
+  "yourPin": "ፒንሽ",
+  "yourPinSub": "EchoHerን ይከፍታል",
+  "duressPin": "የአደጋ ፒን",
+  "duressPinSub": "ባዶ ቀን መቁጠሪያ ይከፍታል",
+  "notSet": "አልተዘጋጀም",
+  "whenUsed": "የአደጋ ፒኑ ሲገባ",
+  "seeCalendar": "የሚያዩት ተራ ቀን መቁጠሪያ ብቻ ነው",
+  "silentAlert": "ለአማካሪሽ ጸጥ ያለ ማስጠንቀቂያ ይሄዳል",
+  "silentAlertSub": "ክፍት ውይይት ካለሽ",
+  "alertSister": "እህቴንም አሳውቅ",
+  "alertSisterSub": "የምታምኚውን ሰው ጨምሪ",
+  "contactName": "ስም",
+  "contactPhone": "ስልክ ቁጥር",
+  "simulatedNote": "በዚህ ማሳያ ምንም መልዕክት አይላክም። ሰውየው በዚህ ስልክ ላይ ብቻ ይቀመጣል።",
+  "save": "ፒኖቹን አስቀምጪ",
+  "saving": "እያስቀመጥን ነው…",
+  "saved": "ተቀምጧል።",
+  "edit": {
+    "newPin": "አዲስ ፒን ምረጪ።",
+    "newDuress": "የአደጋ ፒን ምረጪ።",
+    "confirm": "እንደገና አስገቢው።",
+    "mismatch": "አልተመሳሰሉም። እንደገና ሞክሪ።",
+    "sameAsPin": "የአደጋ ፒኑ ከፒንሽ የተለየ መሆን አለበት።",
+    "remove": "የአደጋ ፒኑን አስወግጂ"
+  }
 }

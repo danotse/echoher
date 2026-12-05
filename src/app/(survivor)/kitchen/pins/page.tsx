@@ -1,5 +1,5 @@
-import { Screen } from "@/components/Screen";
+import { DuressSettings } from "./DuressSettings";
 
 export default function Page() {
-  return <Screen ns="pins" backHref="/kitchen" />;
+  return <DuressSettings />;
 }

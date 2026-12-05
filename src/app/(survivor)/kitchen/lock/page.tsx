@@ -1,5 +1,5 @@
-import { Screen } from "@/components/Screen";
+import { PrivacyScreen } from "./PrivacyScreen";
 
 export default function Page() {
-  return <Screen ns="lock" backHref="/kitchen" />;
+  return <PrivacyScreen />;
 }
