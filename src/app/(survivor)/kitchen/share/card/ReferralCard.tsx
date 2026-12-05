@@ -3,7 +3,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { useLocale, useTranslations } from "next-intl";
 import { useRouter, useSearchParams } from "next/navigation";
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { CrisisCard } from "@/components/safety";
 import { BackLink, Button, Eyebrow, Row, ScreenColumn, ScreenFooter, Switch } from "@/components/ui";
 import { services } from "@/content";
@@ -18,6 +18,7 @@ import { SentCode } from "./SentCode";
 
 type Area = Service["area"];
 type Stage = "idle" | "sending" | "failed" | "offline";
+type FieldKey = "summary" | "children" | "area" | "phone";
 
 /**
  * Referral card (Referral.dc.html): she switches on exactly what the service sees, then the
@@ -28,6 +29,7 @@ export function ReferralCard() {
   const t = useTranslations("share.card");
   const common = useTranslations("common");
   const tPlaces = useTranslations("places");
+  const tMine = useTranslations("share.mine");
   const appLocale = useLocale();
   const locale = isLocale(appLocale) ? appLocale : "am";
   const router = useRouter();
@@ -55,6 +57,16 @@ export function ReferralCard() {
   const [on, setOn] = useState({ summary: true, children: true, area: true, phone: false });
   const [stage, setStage] = useState<Stage>("idle");
   const [sent, setSent] = useState<string | null>(null);
+  // The one field she is typing in; the others show their value as in the design.
+  const [editing, setEditing] = useState<FieldKey | null>(null);
+
+  // No hero card here, so the Exit pill lines up with the back button (as on the chat screens).
+  useEffect(() => {
+    document.documentElement.style.setProperty("--exit-top", "22px");
+    return () => {
+      document.documentElement.style.removeProperty("--exit-top");
+    };
+  }, []);
 
   // Summary: the counselor's proposal, else the facts she already chose to share in the chat.
   useEffect(() => {
@@ -85,7 +97,9 @@ export function ReferralCard() {
     return (
       <ScreenColumn>
         <BackLink href={backHref} label={common("back")} />
-        {loading ? null : <p className="mt-6 text-base text-fg">{t("notFound")}</p>}
+        <p role="status" className="mt-6 text-base text-muted">
+          {loading ? tMine("loading") : t("notFound")}
+        </p>
       </ScreenColumn>
     );
   }
@@ -111,61 +125,77 @@ export function ReferralCard() {
     setSent(result.code);
   }
 
-  const toggle = (key: keyof typeof on) => (value: boolean) => setOn((o) => ({ ...o, [key]: value }));
+  const toggle = (key: FieldKey) => (value: boolean) => {
+    setOn((o) => ({ ...o, [key]: value }));
+    setEditing(value ? key : null);
+  };
+  // Tap a value to change it; a switched-off field shows its plain sub-line.
+  const editable = (key: FieldKey, text: string, label: string) =>
+    on[key] ? (
+      <button type="button" onClick={() => setEditing(key)} aria-label={`${label}: ${text}`} className="text-left">
+        {text}
+      </button>
+    ) : (
+      text
+    );
 
   return (
     <ScreenColumn>
       <BackLink href={backHref} label={common("back")} />
-      <Eyebrow tone="purple" className="mt-8">
-        {t("eyebrow")}
-      </Eyebrow>
-      <h1 className="font-serif text-[34px] leading-[1.15] text-fg">{t("heading")}</h1>
+      <div className="mt-2 flex flex-col gap-1">
+        <Eyebrow tone="purple">{t("eyebrow")}</Eyebrow>
+        <h1 className="font-serif text-[34px] leading-[1.05] text-fg">{t("heading")}</h1>
+      </div>
 
       <section aria-label={t("title")} className="mt-2 overflow-hidden rounded-card bg-surface">
-        <header className="flex items-end justify-between gap-4 bg-danger-gradient px-5 pb-5 pt-6 text-on-accent">
+        <header className="flex items-end justify-between gap-4 bg-danger-gradient px-5 pb-4 pt-5 text-on-accent">
           <div className="min-w-0">
-            <p className="text-xs font-semibold uppercase tracking-[0.14em]">{t("to")}</p>
+            <Eyebrow tone="on-accent">{t("to")}</Eyebrow>
             <p className="truncate font-serif text-[28px] leading-tight">{service.name[locale]}</p>
           </div>
           <div className="shrink-0 text-right">
-            <p className="text-xs font-semibold uppercase tracking-[0.14em]">{t("from")}</p>
+            <Eyebrow tone="on-accent">{t("from")}</Eyebrow>
             <p className="text-lg font-semibold">{handle}</p>
           </div>
         </header>
         <div className="px-5 py-1">
           <Field
             label={t("summary")}
-            sub={hint(summary, t("summaryEmpty"), on.summary && !proposalId)}
+            sub={proposalId ? summary : editable("summary", summary || t("summaryEmpty"), t("summary"))}
             checked={on.summary}
             onChange={toggle("summary")}
           >
-            {on.summary && !proposalId ? (
-              <TextInput value={summary} onChange={setSummary} placeholder={t("summaryPlaceholder")} max={800} />
+            {on.summary && !proposalId && editing === "summary" ? (
+              <TextInput label={t("summary")} value={summary} onChange={setSummary} onDone={() => setEditing(null)} placeholder={t("summaryPlaceholder")} max={800} />
             ) : null}
           </Field>
           <Field
             label={t("children")}
-            sub={hint(children, t("childrenEmpty"), on.children)}
+            sub={editable("children", children || t("childrenEmpty"), t("children"))}
             checked={on.children}
             onChange={toggle("children")}
           >
-            {on.children ? (
-              <TextInput value={children} onChange={setChildren} placeholder={t("childrenPlaceholder")} max={200} />
+            {on.children && editing === "children" ? (
+              <TextInput label={t("children")} value={children} onChange={setChildren} onDone={() => setEditing(null)} placeholder={t("childrenPlaceholder")} max={200} />
             ) : null}
           </Field>
           <Field
             label={t("area")}
-            sub={chosenArea ? t("areaSub", { area: tPlaces(`areas.${chosenArea}`) }) : ""}
+            sub={chosenArea ? editable("area", t("areaSub", { area: tPlaces(`areas.${chosenArea}`) }), t("area")) : ""}
             checked={on.area}
             onChange={toggle("area")}
           >
-            {on.area ? (
+            {on.area && editing === "area" ? (
               // City only, picked by her; never GPS (safety rule 13).
               <select
                 aria-label={t("areaChoose")}
                 value={chosenArea ?? ""}
-                onChange={(e) => setArea(areaSchema.safeParse(e.target.value).data ?? null)}
-                className="mb-4 h-12 w-full rounded-tile bg-sunken px-4 text-base text-fg"
+                onChange={(e) => {
+                  setArea(areaSchema.safeParse(e.target.value).data ?? null);
+                  setEditing(null);
+                }}
+                onBlur={() => setEditing(null)}
+                className="mb-3 h-12 w-full rounded-tile bg-sunken px-4 text-base text-fg"
               >
                 {areaIds.map((id) => (
                   <option key={id} value={id}>
@@ -177,12 +207,12 @@ export function ReferralCard() {
           </Field>
           <Field
             label={t("phone")}
-            sub={on.phone ? hint(phone, t("phoneOnEmpty"), true) : t("phoneOff")}
+            sub={on.phone ? editable("phone", phone || t("phoneOnEmpty"), t("phone")) : t("phoneOff")}
             checked={on.phone}
             onChange={toggle("phone")}
           >
-            {on.phone ? (
-              <TextInput value={phone} onChange={setPhone} placeholder={t("phonePlaceholder")} max={32} tel />
+            {on.phone && editing === "phone" ? (
+              <TextInput label={t("phone")} value={phone} onChange={setPhone} onDone={() => setEditing(null)} placeholder={t("phonePlaceholder")} max={32} tel />
             ) : null}
           </Field>
           {/* Her name is never a field on the card: the switch is locked off. */}
@@ -190,12 +220,13 @@ export function ReferralCard() {
         </div>
       </section>
 
-      <p className="px-1 text-[15px] text-muted">{t("expires")}</p>
-      <p className="px-1 text-[15px] text-muted">{t("encrypted")}</p>
+      <p className="px-2 text-[15px] text-muted">{t("expires")}</p>
+      {/* Not in the design: says exactly what is encrypted and where (safety rule 11). */}
+      <p className="px-2 text-[15px] text-muted">{t("encrypted")}</p>
 
       {stage === "failed" || stage === "offline" ? (
         <div className="flex flex-col gap-3">
-          <p role="alert" className="px-1 text-base text-fg">
+          <p role="alert" className="px-2 text-base text-accent-ink">
             {t(stage)}
           </p>
           <CrisisCard />
@@ -203,7 +234,7 @@ export function ReferralCard() {
       ) : null}
 
       <ScreenFooter>
-        <div className="flex w-full gap-3">
+        <div className="flex w-full gap-2.5">
           <button
             type="button"
             onClick={() => router.push(backHref)}
@@ -220,12 +251,6 @@ export function ReferralCard() {
   );
 }
 
-/** Row sub-label: while the input is open it shows only the hint (the value is in the input). */
-function hint(value: string, empty: string, editing: boolean): string {
-  if (!value) return empty;
-  return editing ? "" : value;
-}
-
 function Field({
   label,
   sub,
@@ -235,7 +260,7 @@ function Field({
   children,
 }: {
   label: string;
-  sub: string;
+  sub: ReactNode;
   checked: boolean;
   onChange?: (value: boolean) => void;
   disabled?: boolean;
@@ -244,7 +269,7 @@ function Field({
   return (
     <div className="border-b border-line last:border-b-0">
       <Row
-        className="border-b-0"
+        className="border-b-0 py-3"
         label={<span className="font-medium">{label}</span>}
         sub={sub || undefined}
         value={<Switch checked={checked} onChange={onChange} label={label} disabled={disabled} />}
@@ -255,29 +280,38 @@ function Field({
 }
 
 function TextInput({
+  label,
   value,
   onChange,
+  onDone,
   placeholder,
   max,
   tel = false,
 }: {
+  label: string;
   value: string;
   onChange: (value: string) => void;
+  onDone: () => void;
   placeholder: string;
   max: number;
   tel?: boolean;
 }) {
+  const ref = useRef<HTMLInputElement>(null);
+  useEffect(() => ref.current?.focus(), []);
   // TODO(design): no frame for entering a field's value; uses the Duress contact input style.
   return (
     <input
+      ref={ref}
       value={value}
       onChange={(e) => onChange(e.target.value)}
+      onBlur={onDone}
+      onKeyDown={(e) => e.key === "Enter" && onDone()}
       placeholder={placeholder}
-      aria-label={placeholder}
+      aria-label={label}
       maxLength={max}
       inputMode={tel ? "tel" : undefined}
       autoComplete="off"
-      className="mb-4 h-12 w-full rounded-tile bg-sunken px-4 text-base text-fg placeholder:text-muted"
+      className="mb-3 h-12 w-full rounded-tile bg-sunken px-4 text-base text-fg placeholder:text-muted"
     />
   );
 }

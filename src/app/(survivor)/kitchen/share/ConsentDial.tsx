@@ -53,27 +53,26 @@ export function ConsentDial() {
 
   return (
     <ScreenColumn>
-      <Card tone="hero" className="pb-9">
+      <Card tone="hero" className="pb-6">
         <BackLink href="/kitchen" label={common("back")} />
-        <div className="mt-2">
+        <div className="mt-4">
           <ConsentRings level={level} />
         </div>
-        <div className="mt-6 text-center" aria-live="polite">
+        <div className="mt-3.5 text-center" aria-live="polite">
           <Eyebrow tone="muted">{t("eyebrow")}</Eyebrow>
-          <h1 className="mt-2 font-serif text-[44px] leading-[1.1] text-fg">{t(`levels.${level}.name`)}</h1>
-          <p className="mx-auto mt-3 max-w-[290px] text-base leading-relaxed text-muted">{t(`levels.${level}.body`)}</p>
+          <h1 className="mt-2 font-serif text-[40px] leading-[1.1] text-fg">{t(`levels.${level}.name`)}</h1>
+          <p className="mx-auto mt-3 max-w-[290px] text-base leading-snug text-muted">{t(`levels.${level}.body`)}</p>
         </div>
       </Card>
 
-      <div role="radiogroup" aria-label={t("levelsLabel")} className="grid grid-cols-2 gap-2.5">
+      <div role="group" aria-label={t("levelsLabel")} className="grid grid-cols-2 gap-2.5">
         {LEVELS.map((id, i) => {
           const selected = id === level;
           return (
             <button
               key={id}
               type="button"
-              role="radio"
-              aria-checked={selected}
+              aria-pressed={selected}
               onClick={() => choose(id)}
               className={cn(
                 "flex min-h-[50px] items-center gap-3 rounded-full px-5 text-left text-base",

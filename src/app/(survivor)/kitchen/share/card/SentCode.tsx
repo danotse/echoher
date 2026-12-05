@@ -2,6 +2,7 @@
 
 import { useTranslations } from "next-intl";
 import Link from "next/link";
+import { useEffect, useRef } from "react";
 import { Card, Eyebrow, ScreenColumn, ScreenFooter } from "@/components/ui";
 
 /**
@@ -10,16 +11,18 @@ import { Card, Eyebrow, ScreenColumn, ScreenFooter } from "@/components/ui";
  */
 export function SentCode({ code, serviceName }: { code: string; serviceName: string }) {
   const t = useTranslations("share.card.sent");
+  const titleRef = useRef<HTMLHeadingElement>(null);
+  // The screen changes on success: move focus to the new heading for screen readers.
+  useEffect(() => titleRef.current?.focus(), []);
   return (
     <ScreenColumn>
       <Card tone="hero" className="mt-14 pb-8">
         <Eyebrow tone="green">{t("eyebrow")}</Eyebrow>
-        <h1 className="mt-3 font-serif text-[34px] leading-[1.15] text-fg">{t("title", { service: serviceName })}</h1>
-        <p
-          aria-label={code.split("").join(" ")}
-          className="mt-6 rounded-tile bg-surface px-4 py-5 text-center font-mono text-[32px] tracking-[0.14em] text-fg"
-        >
-          {code}
+        <h1 ref={titleRef} tabIndex={-1} className="mt-3 focus:outline-none font-serif text-[34px] leading-[1.15] text-fg">{t("title", { service: serviceName })}</h1>
+        <p className="mt-6 rounded-tile bg-surface px-4 py-5 text-center font-mono text-[32px] tracking-[0.14em] text-fg">
+          <span aria-hidden>{code}</span>
+          {/* Read one character at a time. */}
+          <span className="sr-only">{code.split("").join(" ")}</span>
         </p>
         <p className="mt-4 text-base leading-relaxed text-muted">{t("body")}</p>
       </Card>

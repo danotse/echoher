@@ -3,11 +3,10 @@ import { LEVELS, type Level } from "./levels";
 
 // The rings mark on the consent dial (Consent.dc.html): the core is always her, and each
 // wider ring fills in as she lets one more circle of people see what she shared.
-// The disc colour in the design (#f2c1a9) matches the on-ink-eyebrow token exactly.
 const RINGS = [
   { size: "size-[250px]", fill: "bg-ring-1" },
   { size: "size-[190px]", fill: "bg-ring-2" },
-  { size: "size-[130px]", fill: "bg-on-ink-eyebrow" },
+  { size: "size-[130px]", fill: "bg-ring-3" },
 ] as const;
 
 export function ConsentRings({ level }: { level: Level }) {
