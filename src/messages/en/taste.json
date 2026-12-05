@@ -1,3 +1,12 @@
 {
-  "title": "Is this okay?"
+  "title": "Is this okay?",
+  "step": "Situation {current} of {total}",
+  "listen": "Listen in {language}",
+  "thisHasAName": "This has a name",
+  "talk": "Talk to Echo",
+  "help": "Find support",
+  "next": "Next situation",
+  "finish": "Back to lessons",
+  "noAudio": "Audio is unavailable.",
+  "backScenario": "Previous situation"
 }

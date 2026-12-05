@@ -2,5 +2,41 @@
   "title": "ትምህርቶች",
   "lesson": {
     "title": "ትምህርት"
-  }
+  },
+  "eyebrow": "መማር · {count} ትምህርቶች",
+  "headline": "በራስዎ ፍጥነት በ{language} ይማሩ።",
+  "offline": "ያለ ኢንተርኔት ይሠራል",
+  "checkLabel": "ከዚህ ይጀምሩ · {count} ሁኔታዎች",
+  "checkTitle": "ይህ ትክክል ነው? መፈተሻ",
+  "done": "ተጠናቋል ✓",
+  "continue": "ቀጥል",
+  "read": "ትምህርቱን ያንብቡ",
+  "upNext": "ቀጣይ",
+  "language": "የትምህርቱ ቋንቋ",
+  "play": "ድምፁን አጫውት",
+  "pause": "ድምፁን አቁም",
+  "rewind": "10 ሰከንድ ወደ ኋላ",
+  "speed": "የድምፅ ፍጥነት፦ {rate}×",
+  "seek": "የድምፅ አቀማመጥ",
+  "noAudio": "ድምፁ አልተገኘም። ከታች ያለውን ጽሑፍ ማንበብ ይችላሉ።",
+  "question": "አንድ የመጨረሻ ጥያቄ",
+  "saveError": "ሂደትዎን በዚህ መሣሪያ ማስቀመጥ አልተቻለም።",
+  "disclaimer": "መረጃ እንጂ የሕግ ምክር አይደለም።",
+  "reviewPending": "የይዘት ግምገማ በመጠባበቅ ላይ",
+  "reviewed": "የገመገመው፦ {reviewer} · {date}",
+  "situationPrompt": "ምን እየተከሰተ ነው?",
+  "allSituations": "ሁሉም ሁኔታዎች",
+  "finish": "ወደ ትምህርቶች ተመለስ",
+  "situations": {
+    "partner": "የአሁን ወይም የቀድሞ አጋር",
+    "family": "ቤተሰብ",
+    "trusted_person": "የሚያምኑት ሰው",
+    "workplace_school": "ሥራ ወይም ትምህርት",
+    "domestic_work_trafficking": "የቤት ሥራ ወይም ሕገወጥ የሰዎች ዝውውር",
+    "stranger_public": "እንግዳ ወይም የሕዝብ ቦታ",
+    "online": "በመስመር ላይ",
+    "marriage_practices": "የግዳጅ ጋብቻ፣ ጠለፋ ወይም ግርዛት",
+    "conflict": "ግጭት ወይም መፈናቀል"
+  },
+  "lessonCount": "ትምህርት {current} ከ{total}"
 }
