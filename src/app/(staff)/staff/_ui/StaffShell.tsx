@@ -24,8 +24,8 @@ export async function StaffShell({ view, children, staff, title, eyebrow }: {
       ];
 
   return (
-    <div className="mx-auto grid w-full max-w-[1440px] flex-1 content-start gap-5 px-4 py-6 md:grid-cols-[220px_minmax(0,1fr)] md:px-6">
-      <Card as="div" tone="hero" className="self-start rounded-[30px] p-4">
+    <div className="mx-auto grid w-full max-w-[1440px] flex-1 content-start gap-5 px-4 py-6 md:grid-cols-[220px_minmax(0,1fr)] md:px-6 lg:gap-8 xl:max-w-[1680px] xl:px-8 md:[&_p]:max-w-[75ch]">
+      <Card as="div" tone="hero" className="self-start rounded-[30px] p-4 md:sticky md:top-6">
         <aside className="flex flex-col gap-5 md:min-h-[calc(100dvh-80px)]">
           <div className="flex items-center gap-3 px-2 pt-2">
             <Rings className="size-11 shrink-0 [&>span]:size-7 [&>span>span]:size-2.5" />

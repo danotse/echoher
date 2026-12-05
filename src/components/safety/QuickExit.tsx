@@ -43,7 +43,7 @@ export function QuickExit({ pill = true }: { pill?: boolean }) {
 
   if (!pill) return null;
   return (
-    <div className="pointer-events-none fixed inset-x-0 top-[var(--exit-top,40px)] z-50 mx-auto flex max-w-[430px] justify-end px-9">
+    <div className="pointer-events-none fixed inset-x-0 top-[var(--exit-top,40px)] z-50 mx-auto flex max-w-[430px] justify-end px-9 md:max-w-[720px] md:px-11">
       <button
         type="button"
         onClick={quickExit}

@@ -151,7 +151,7 @@ function Preview() {
   const date = `${months[today.month - 1]} ${today.day}, ${today.year}`;
 
   return (
-    <div className="mx-auto flex min-h-dvh w-full max-w-[430px] flex-col">
+    <div className="mx-auto flex min-h-dvh w-full max-w-[430px] flex-col md:max-w-[720px]">
       {/* Bot chat header, as Telegram shows it. The shared Exit pill stays at its usual place
           (top right) here: in the design it sits in the sheet, whose position depends on the bubble. */}
       <header className="flex items-center gap-2.5 bg-surface py-4 pl-2 pr-4">

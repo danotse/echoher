@@ -17,7 +17,7 @@ export async function Screen({ ns, titleKey = "title", backHref, children }: Pro
   const t = await getTranslations(ns);
   const common = await getTranslations("common");
   return (
-    <main className="mx-auto flex w-full max-w-xl flex-1 flex-col gap-6 px-4 pb-10 pt-20">
+    <main className="mx-auto flex w-full max-w-xl flex-1 flex-col gap-6 px-4 pb-10 pt-20 md:max-w-[720px] md:px-6">
       {backHref ? (
         <Link href={backHref} className="text-muted underline">
           {common("back")}

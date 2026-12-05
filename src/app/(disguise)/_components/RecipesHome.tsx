@@ -16,7 +16,7 @@ export function RecipesHome({ today, empty = false, onToday }: { today: Ethiopia
   const months = common.raw("calendar.months") as string[];
 
   return (
-    <main className="mx-auto flex w-full max-w-[430px] flex-1 flex-col gap-3.5 px-4 pb-6 pt-[30px]">
+    <main className="mx-auto flex w-full max-w-[430px] flex-1 flex-col gap-3.5 px-4 pb-6 pt-[30px] md:max-w-[720px] md:gap-5 md:px-6">
       <header className="flex items-center justify-between px-2">
         <p className="text-[15px] text-muted">{t("recipes.appLabel")}</p>
         <button

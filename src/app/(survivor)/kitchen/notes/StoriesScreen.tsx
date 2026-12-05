@@ -46,7 +46,7 @@ export function StoriesScreen() {
       ) : stories.length === 0 ? (
         <p className="px-2 text-[15px] text-muted">{t("empty")}</p>
       ) : (
-        <ul className="flex flex-col gap-3.5">
+        <ul className="flex flex-col gap-3.5 lg:grid lg:grid-cols-2 lg:items-start lg:gap-4">
           {stories.map((s, i) => {
             const glow = GLOWS[i % GLOWS.length];
             return (

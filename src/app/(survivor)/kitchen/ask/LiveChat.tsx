@@ -138,8 +138,8 @@ export function LiveChat({
   ];
 
   return (
-    <div className="mx-auto flex min-h-dvh w-full max-w-[430px] flex-col">
-      <header className="sticky top-0 z-40 flex h-20 items-center gap-3 border-b border-line-strong bg-bg px-[18px]">
+    <div className="mx-auto flex min-h-dvh w-full max-w-[430px] flex-col md:max-w-[720px]">
+      <header className="sticky top-0 z-40 flex h-20 items-center gap-3 border-b border-line-strong bg-bg px-[18px] md:px-6">
         <BackLink href="/kitchen" label={common("back")} />
         {joined ? (
           <span aria-hidden className="flex size-11 items-center justify-center rounded-full bg-green font-serif text-2xl text-on-accent">
@@ -224,7 +224,7 @@ export function LiveChat({
       </main>
 
       {status !== "closed" ? (
-        <footer className="sticky bottom-0 bg-bg px-4 pb-5 pt-2">
+        <footer className="sticky bottom-0 bg-bg px-4 pb-5 pt-2 md:px-6">
           <div className="mb-2.5 flex flex-wrap gap-2.5">
             <Link href="/kitchen/plan" className="flex min-h-11 items-center rounded-full border border-border bg-hero px-4 text-base text-fg">
               {t("safetyPlan")}
@@ -251,7 +251,7 @@ export function LiveChat({
               aria-label={joined ? t("placeholder") : t("placeholderWaiting")}
               maxLength={4000}
               autoComplete="off"
-              className="min-w-0 flex-1 bg-transparent text-base text-fg placeholder:text-muted focus:outline-none"
+              className="min-w-0 flex-1 bg-transparent text-base text-fg placeholder:text-muted focus:outline-none md:focus-visible:outline-2 md:focus-visible:outline-solid md:focus-visible:outline-offset-2 md:focus-visible:outline-accent-ink"
             />
             <button
               type="submit"

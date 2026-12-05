@@ -79,7 +79,7 @@ export function DirectoryScreen() {
           {areaIds.map((id) => <option key={id} value={id}>{t(`areas.${id}`)}</option>)}
         </select>
       </div>
-      <div className="flex gap-2 overflow-x-auto p-0.5">
+      <div className="flex gap-2 overflow-x-auto p-0.5 md:flex-wrap md:overflow-visible">
         <ChoicePill selected={category === "all"} onClick={() => setPicked("all")}>{t("all")}</ChoicePill>
         {serviceCategories.map((item) => (
           <ChoicePill key={item} selected={category === item} onClick={() => setPicked(item)}>{t(`categories.${item}`)}</ChoicePill>
@@ -89,7 +89,7 @@ export function DirectoryScreen() {
       {settings?.adult === false && <p className="px-2 text-sm text-muted">{t("childHint")}</p>}
       {situation && <ChoicePill selected={showAll} onClick={() => setShowAll(!showAll)}>{t("showAll")}</ChoicePill>}
       <Card className="p-[18px]">
-        <ul className="divide-y divide-line">
+        <ul className="divide-y divide-line lg:grid lg:grid-cols-2 lg:gap-x-6 lg:divide-y-0">
           {showHotline && <li>
             <a href={`tel:${helpline.tel}`} aria-label={crisis("call", { number: helpline.number })}
               className="flex min-h-[70px] items-center gap-3 py-2">

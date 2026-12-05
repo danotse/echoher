@@ -8,12 +8,12 @@ export default async function DemoStatus() {
   const t = await getTranslations("demo.status");
   const ussd = await getTranslations("demo.ussd");
   return (
-    <main className="mx-auto flex w-full max-w-4xl flex-1 flex-col gap-6 px-4 py-10">
+    <main className="mx-auto flex w-full max-w-4xl flex-1 flex-col gap-6 px-4 py-10 md:px-8 lg:max-w-7xl">
       <h1 className="text-3xl">{t("title")}</h1>
       <Link href="/demo/ussd" className="underline">
         {ussd("title")}
       </Link>
-      <table className="w-full border-collapse text-left">
+      <table className="w-full border-collapse text-left md:table-fixed md:[&_td]:wrap-anywhere">
         <thead>
           <tr className="border-b border-border">
             <th className="py-2 pr-4">{t("feature")}</th>

@@ -64,10 +64,10 @@ export function HomeScreen() {
         <p className="mt-4 text-[15px] leading-relaxed text-muted">{t(`situationNote.${choice ?? "none"}`)}</p>
       </Card>
 
-      <div className="grid grid-cols-2 gap-2.5">
+      <div className="grid grid-cols-2 gap-2.5 lg:gap-4">
         {TILES.map((tile) => (
           <Link key={tile.href} href={tile.href} className="block">
-            <Card glow={tile.glow} className="flex h-[111px] flex-col justify-between p-4" as="div">
+            <Card glow={tile.glow} className="flex h-[111px] flex-col justify-between p-4 md:h-auto md:min-h-32 md:p-5" as="div">
               <Eyebrow tone={tile.tone}>{t(`tiles.${tile.eyebrow}`)}</Eyebrow>
               <p className="mt-8 font-serif text-[22px] leading-tight text-fg">{t(`tiles.${tile.title}`)}</p>
             </Card>
