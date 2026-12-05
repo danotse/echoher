@@ -22,7 +22,8 @@ export function PinGate({ children }: { children: ReactNode }) {
   useEffect(() => {
     if (isOpenPath) return;
     if (status === "new") router.replace(SETUP_PATH);
-    else if (status === "locked") router.replace(UNLOCK_PATH);
+    // Locked: back to the calendar. Her door is today's date (calendar note), never a PIN screen.
+    else if (status === "locked") router.replace("/");
     else if (status === "duress") router.replace("/");
   }, [status, isOpenPath, router]);
 

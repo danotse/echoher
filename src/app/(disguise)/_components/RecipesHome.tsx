@@ -1,7 +1,6 @@
 "use client";
 
 import { useLocale, useTranslations } from "next-intl";
-import { useRouter } from "next/navigation";
 import am from "@/content/am/recipes.json";
 import en from "@/content/en/recipes.json";
 import { Card, Eyebrow } from "@/components/ui";
@@ -9,11 +8,10 @@ import type { EthiopianDate } from "@/lib/ethiopian-date";
 
 // TODO(design): no frame for the recipes disguise home; built from Card + the Setup recipe tile.
 // TODO(decide): secret entry mirrors the calendar: tap today's date.
-export function RecipesHome({ today, empty = false }: { today: EthiopianDate; empty?: boolean }) {
+export function RecipesHome({ today, empty = false, onToday }: { today: EthiopianDate; empty?: boolean; onToday?: () => void }) {
   const t = useTranslations("disguise");
   const common = useTranslations("common");
   const locale = useLocale();
-  const router = useRouter();
   const recipes = locale === "en" ? en : am;
   const months = common.raw("calendar.months") as string[];
 
@@ -23,7 +21,7 @@ export function RecipesHome({ today, empty = false }: { today: EthiopianDate; em
         <p className="text-[15px] text-muted">{t("recipes.appLabel")}</p>
         <button
           type="button"
-          onClick={empty ? undefined : () => router.push("/kitchen")}
+          onClick={empty ? undefined : onToday}
           className="flex h-10 items-center rounded-full bg-surface px-4 text-[15px] text-fg"
         >
           {t("recipes.today", { month: months[today.month - 1], day: today.day })}

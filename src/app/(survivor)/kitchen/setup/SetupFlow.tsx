@@ -40,7 +40,7 @@ export function SetupFlow() {
   useEffect(() => {
     if (saving) return;
     if (status === "open") router.replace("/kitchen");
-    else if (status === "locked") router.replace("/kitchen/unlock");
+    else if (status === "locked") router.replace("/");
     else if (status === "duress") router.replace("/");
   }, [status, saving, router]);
 

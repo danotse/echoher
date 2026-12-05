@@ -29,11 +29,12 @@ export function DisguiseHome() {
   if (status === "new") {
     return <KenCalendar today={today} onToday={() => router.replace("/kitchen/setup")} />;
   }
-  // Keep the existing disguise for devices that already chose Recipes.
-  if (disguise === "recipes") return <RecipesHome today={today} />;
+  // Devices that already chose Recipes keep it, with the same door (today → note sheet).
   return (
     <>
-      <KenCalendar today={today} onToday={() => setNoteDate(today)} />
+      {disguise === "recipes"
+        ? <RecipesHome today={today} onToday={() => setNoteDate(today)} />
+        : <KenCalendar today={today} onToday={() => setNoteDate(today)} />}
       {noteDate && <CalendarNote date={noteDate} onClose={() => setNoteDate(null)} />}
     </>
   );

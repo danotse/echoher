@@ -23,6 +23,12 @@ async function saveNote(id: string, text: string) {
   await kvSet(id, { key, sealed: await seal(key, text) } satisfies LocalNote);
 }
 
+// Silent brake on PIN guesses through the note sheet: after 5 misses, 4-digit entries are not
+// tried for 30 s (doubling each time). Nothing on screen changes; it just closes like a note.
+const FREE_TRIES = 5;
+let misses = 0;
+let waitUntil = 0;
+
 // TODO(design): no frame for this screen.
 export function CalendarNote({ date, onClose }: { date: EthiopianDate; onClose: () => void }) {
   const t = useTranslations("disguise");
@@ -58,12 +64,20 @@ export function CalendarNote({ date, onClose }: { date: EthiopianDate; onClose: 
     setBusy(true);
     try {
       if (/^\d{4}$/.test(value.data)) {
-        const result = await unlock(value.data);
-        if (result !== "wrong") {
-          onClose();
-          if (result === "open") router.replace("/kitchen");
-          return;
+        if (Date.now() >= waitUntil) {
+          const result = await unlock(value.data);
+          if (result !== "wrong") {
+            misses = 0;
+            onClose();
+            if (result === "open") router.replace("/kitchen");
+            return;
+          }
+          misses += 1;
+          if (misses >= FREE_TRIES) waitUntil = Date.now() + 30_000 * 2 ** (misses - FREE_TRIES);
         }
+        // A wrong 4-digit entry is never saved: a near-miss of her PIN must not sit in a note.
+        onClose();
+        return;
       }
       await saveNote(id, value.data);
       onClose();
