@@ -1,1 +1,28 @@
-{}
+{
+  "mine": {
+    "reviewProposal": "Yaada dabarsaa ilaali"
+  },
+  "abuseTypes": {
+    "physical": "Miidhaa qaamaa",
+    "sexual": "Miidhaa saalaa",
+    "emotional": "Miidhaa miiraa",
+    "economic": "Maallaqa fudhachuu ykn toʼachuu",
+    "monitoring_control": "Na hordofuu ykn na toʼachuu",
+    "harassment": "Jeequmsa",
+    "online": "Toora interneetii",
+    "forced_marriage": "Gaaʼila dirqamaa",
+    "fgm": "Dhaqna qabaa dubartootaa",
+    "exploitation_trafficking": "Saamicha ykn daldala namootaa",
+    "other": "Kan biraa"
+  },
+  "status": {
+    "proposed": "Yaadni dhihaateera",
+    "sent": "Ergameera",
+    "accepted": "Fudhatameera",
+    "in_progress": "Adeemsa irra jira",
+    "meeting_booked": "Beellamni qabameera",
+    "completed": "Xumurameera",
+    "declined": "Didameera",
+    "withdrawn": "Deebifameera"
+  }
+}

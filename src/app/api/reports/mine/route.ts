@@ -1,4 +1,4 @@
-import { and, desc, eq, inArray, notInArray } from "drizzle-orm";
+import { and, desc, eq, gt, inArray, ne, notInArray, or } from "drizzle-orm";
 import { NextResponse } from "next/server";
 import { db } from "@/db";
 import { organization, referral, referralMessage } from "@/db/schema";
@@ -25,7 +25,8 @@ export async function GET(request: Request) {
     .select({ report: referral, org: organization })
     .from(referral)
     .innerJoin(organization, eq(referral.recipientOrganizationId, organization.id))
-    .where(and(eq(referral.survivorUserId, session.user.id), eq(referral.kind, "report")))
+    .where(and(eq(referral.survivorUserId, session.user.id), eq(referral.kind, "report"),
+      or(ne(referral.status, "proposed"), gt(referral.expiresAt, new Date()))))
     .orderBy(desc(referral.createdAt))
     .limit(20);
   const ids = rows.map((r) => r.report.id);

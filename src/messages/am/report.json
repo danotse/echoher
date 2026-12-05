@@ -168,7 +168,8 @@
     "yesWithdraw": "አዎ፣ መልሰሽ ውሰጂ",
     "offline": "ኢንተርኔት የለም። ስትገናኚ ሪፖርቶችሽ ይታያሉ።",
     "tileEyebrow": "ተከታተዪ",
-    "tileTitle": "ሪፖርቶቼ"
+    "tileTitle": "ሪፖርቶቼ",
+    "reviewProposal": "የሪፈራል ሐሳብ ገምግሚ"
   },
   "status": {
     "proposed": "የቀረበ",

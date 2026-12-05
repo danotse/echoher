@@ -22,7 +22,7 @@ export const FEATURES: readonly Feature[] = [
   { id: "offline-learning", name: "Offline lessons, \"Is this okay?\" check, audio", status: "real", note: "Precached for offline use." },
   { id: "directory-journeys", name: "Directory + journey maps", status: "real", note: "Offline guides and area filters. Directory listings, distances and check dates are synthetic. Journey progress reflects actual referral status." },
   { id: "ai-listener", name: "AI listener, triage, fail-safe", status: "real", note: "Models via OpenRouter; keyword fail-safe runs first." },
-  { id: "live-counselor", name: "Live counselor chat + warm handoff", status: "real", note: "Polling every 2 s." },
+  { id: "live-counselor", name: "Live counselor chat + warm handoff", status: "real", note: "Counselor queue polls every 5 s and chats every 2 s. Partner proposals require survivor approval." },
   { id: "consent-referral", name: "Consent dial, referral card, provider console", status: "real", note: "Providers open cards with her code. The card decrypts in their browser and each opening is logged." },
   { id: "community", name: "Community stories + AI cleaning + moderation", status: "real", note: "No identity stored on stories or comments." },
   { id: "on-device-stores", name: "Vault, safety plan, savings tracker", status: "real", note: "Encrypted on her phone only, including notes, photos, and EWLA attachment drafts." },

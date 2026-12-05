@@ -59,14 +59,16 @@ function draftAnswers(draft: Draft): ReportAnswers | null {
   }
 }
 
-export function ReportFlow() {
+type Proposal = { proposalId: string; organizationId: string };
+
+export function ReportFlow({ proposal }: { proposal?: Proposal }) {
   // Her draft is encrypted on this phone only, never on the server until she sends.
   const draft = useSealedMap("rdraft");
   if (!draft.ready) return <div className="flex-1 bg-bg" />;
-  return <ReportSteps draft={draft} />;
+  return <ReportSteps key={proposal?.proposalId ?? "new"} draft={draft} proposal={proposal} />;
 }
 
-function ReportSteps({ draft }: { draft: Draft }) {
+function ReportSteps({ draft, proposal }: { draft: Draft; proposal?: Proposal }) {
   const t = useTranslations("report");
   const locale = useLocale() as Locale;
   const { settings } = useSpace();
@@ -112,6 +114,7 @@ function ReportSteps({ draft }: { draft: Draft }) {
   if (step === "recipient") {
     return (
       <Recipient
+        proposal={proposal}
         answers={answers}
         locale={locale}
         onBack={() => setStep("form")}
@@ -219,6 +222,7 @@ function ReportSteps({ draft }: { draft: Draft }) {
 }
 
 function Recipient({
+  proposal,
   answers,
   locale,
   onBack,
@@ -227,15 +231,16 @@ function Recipient({
 }: {
   answers: ReportAnswers;
   locale: Locale;
+  proposal?: Proposal;
   onBack: () => void;
   onSent: (code: string, organization: OrganizationSummary, reportId: string) => Promise<void>;
   ensureSession: () => Promise<void>;
 }) {
   const t = useTranslations("report");
   const [orgs, setOrgs] = useState<OrganizationSummary[] | null>(null);
-  const [chosen, setChosen] = useState<string | null>(null);
+  const [chosen, setChosen] = useState<string | null>(proposal?.organizationId ?? null);
   // Every field starts on except "in danger now" (she can switch any of them off).
-  const [shared, setShared] = useState<Set<ReportField>>(() => new Set(REPORT_FIELDS.filter((f) => f !== "dangerNow")));
+  const [shared, setShared] = useState<Set<ReportField>>(() => new Set(proposal ? [] : REPORT_FIELDS.filter((f) => f !== "dangerNow")));
   const [state, setState] = useState<"idle" | "sending" | "failed">("idle");
 
   useEffect(() => {
@@ -245,13 +250,13 @@ function Recipient({
       .then((json: { organizations?: unknown[] }) => {
         if (!active) return;
         const list = (json.organizations ?? []).map((o) => OrganizationSummarySchema.parse(o));
-        setOrgs(list);
+        setOrgs(proposal ? list.filter((org) => org.id === proposal.organizationId) : list);
       })
       .catch(() => active && setOrgs([]));
     return () => {
       active = false;
     };
-  }, [locale]);
+  }, [locale, proposal]);
 
   const value = (field: ReportField): string => {
     switch (field) {
@@ -274,7 +279,7 @@ function Recipient({
     const organization = orgs?.find((o) => o.id === chosen);
     if (!organization) return;
     setState("sending");
-    const body = JSON.stringify({ organizationId: organization.id, answers, shared: [...shared], locale });
+    const body = JSON.stringify({ organizationId: organization.id, answers, shared: [...shared], locale, proposalId: proposal?.proposalId });
     const post = () => fetch("/api/reports", { method: "POST", credentials: "same-origin", headers: { "content-type": "application/json" }, body });
     try {
       let res = await post();

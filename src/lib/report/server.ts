@@ -1,5 +1,5 @@
 import "server-only";
-import { and, asc, eq, inArray, sql } from "drizzle-orm";
+import { and, asc, eq, inArray, isNotNull, ne, or, sql } from "drizzle-orm";
 import { db } from "@/db";
 import { organization, providerAccessLog, referral, referralEvent, referralMessage, user } from "@/db/schema";
 import type {
@@ -135,11 +135,17 @@ export async function providerOrganization(staffId: string) {
 }
 
 /** An inbox item, only if it belongs to this organization. */
+// A report proposal has no code hash until she sends it, including if she withdraws it first.
+export const visibleInPartnerInbox = and(
+  ne(referral.status, "proposed"),
+  or(ne(referral.kind, "report"), isNotNull(referral.codeHash)),
+);
+
 export async function itemForOrganization(id: string, organizationId: string) {
   const [row] = await db
     .select()
     .from(referral)
-    .where(and(eq(referral.id, id), eq(referral.recipientOrganizationId, organizationId)))
+    .where(and(eq(referral.id, id), eq(referral.recipientOrganizationId, organizationId), visibleInPartnerInbox))
     .limit(1);
   return row ?? null;
 }

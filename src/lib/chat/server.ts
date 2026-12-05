@@ -1,8 +1,9 @@
 import "server-only";
-import { and, desc, eq, gt, gte, ne } from "drizzle-orm";
+import { and, desc, eq, gt, gte, ne, sql } from "drizzle-orm";
 import { db } from "@/db";
 import { conversation, message, user } from "@/db/schema";
 import { auth } from "@/lib/auth";
+import type { Locale } from "@/i18n/config";
 import {
   SharedFieldsSchema,
   type ChatMessage,
@@ -33,9 +34,12 @@ export async function openOrCreateConversation(userId: string, conversationId?: 
   return created;
 }
 
-export async function addMessage(conversationId: string, sender: ChatMessage["sender"], body: string) {
+export async function addMessage(conversationId: string, sender: ChatMessage["sender"], body: string, locale?: Locale) {
   const [row] = await db.insert(message).values({ conversationId, sender, body }).returning();
-  await db.update(conversation).set({ lastActivityAt: new Date() }).where(eq(conversation.id, conversationId));
+  await db.update(conversation).set({
+    lastActivityAt: new Date(),
+    ...(locale ? { sharedFields: sql`${conversation.sharedFields} || ${JSON.stringify({ _locale: locale })}::jsonb` } : {}),
+  }).where(eq(conversation.id, conversationId));
   return row;
 }
 

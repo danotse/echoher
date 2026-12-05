@@ -17,6 +17,7 @@ import {
   orgSummary,
   providerOrganization,
   timeline,
+  visibleInPartnerInbox,
 } from "@/lib/report/server";
 
 // Partner console inbox: a provider sees ONLY their own organization's reports and referrals.
@@ -55,7 +56,7 @@ export async function GET(request: Request) {
   const rows = await db
     .select()
     .from(referral)
-    .where(eq(referral.recipientOrganizationId, ctx.org.id))
+    .where(and(eq(referral.recipientOrganizationId, ctx.org.id), visibleInPartnerInbox))
     .orderBy(desc(referral.createdAt))
     .limit(100);
   const ids = rows.map((r) => r.id);

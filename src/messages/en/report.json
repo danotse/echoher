@@ -168,7 +168,8 @@
     "yesWithdraw": "Yes, withdraw",
     "offline": "You're offline. Your reports will show when you're back online.",
     "tileEyebrow": "Track",
-    "tileTitle": "My reports"
+    "tileTitle": "My reports",
+    "reviewProposal": "Review referral proposal"
   },
   "status": {
     "proposed": "Proposed",
