@@ -37,7 +37,8 @@
     "blockedFallback": "It couldn't be reviewed right now, so it wasn't posted. Try again later.",
     "failed": "Not posted. Try again.",
     "sampleClosed": "This is a sample story, so comments are closed.",
-    "notFound": "This story isn't available."
+    "notFound": "This story isn't available.",
+    "loading": "Loading the story…"
   },
   "new": {
     "title": "Share a story",

@@ -32,7 +32,7 @@ export function StoriesScreen() {
       <Card tone="hero" className="pb-8">
         <BackLink href="/kitchen" label={common("back")} />
         <Eyebrow className="mt-8">{t("eyebrow")}</Eyebrow>
-        <h1 className="mt-3 font-serif text-[40px] leading-[1.1] text-fg">{t("heading")}</h1>
+        <h1 className="mt-1.5 font-serif text-[36px] leading-none text-fg">{t("heading")}</h1>
       </Card>
 
       {query.isPending ? (
@@ -54,9 +54,9 @@ export function StoriesScreen() {
                 <Link href={`/kitchen/notes/${s.id}`} className="block rounded-card">
                   <Card as="div" glow={glow}>
                     <Eyebrow tone={glow}>{t("storyEyebrow")}</Eyebrow>
-                    <h2 className="mt-2 font-serif text-2xl leading-snug text-fg">{s.title}</h2>
-                    {s.excerpt ? <p className="mt-2 text-base leading-relaxed text-muted">&quot;{s.excerpt}&quot;</p> : null}
-                    <p className="mt-3 text-[15px] text-muted">
+                    <h2 className="mt-1 font-serif text-2xl leading-snug text-fg">{s.title}</h2>
+                    {s.excerpt ? <p className="mt-1.5 text-base leading-snug text-muted">&quot;{s.excerpt}&quot;</p> : null}
+                    <p className="mt-1.5 text-[15px] text-muted">
                       {t("anonymous")} · {t("minutes", { n: s.readMinutes })}
                     </p>
                   </Card>

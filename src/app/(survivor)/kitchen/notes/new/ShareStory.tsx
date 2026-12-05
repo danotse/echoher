@@ -75,7 +75,7 @@ export function ShareStory() {
   return (
     <ScreenColumn>
       <BackLink href="/kitchen/notes" label={common("back")} />
-      <div className="mt-2 flex flex-col gap-1">
+      <div className="mt-2 flex flex-col gap-1 px-1.5">
         <Eyebrow>{t("eyebrow")}</Eyebrow>
         <h1 className="font-serif text-[36px] leading-[1.1] text-fg">{t("heading")}</h1>
       </div>
@@ -83,7 +83,7 @@ export function ShareStory() {
       {reviewing ? (
         <>
           <Card>
-            <p className="font-serif text-xl leading-[1.7] text-fg">
+            <p className="font-serif text-xl leading-[1.55] text-fg">
               <Highlighted text={cleaned.cleanText} phrases={cleaned.removed.map((r) => r.replacement)} />
             </p>
             <button type="button" onClick={() => setStage("write")} className="mt-2 min-h-11 text-[15px] font-semibold text-accent-ink">
@@ -95,7 +95,7 @@ export function ShareStory() {
             {cleaned.removed.length ? (
               <ul className="mt-1">
                 {cleaned.removed.map((r, i) => (
-                  <li key={`${r.text}-${i}`} className="flex items-center justify-between gap-4 border-b border-line py-3 last:border-b-0">
+                  <li key={`${r.text}-${i}`} className="flex items-center justify-between gap-4 border-b border-line py-2 last:border-b-0">
                     <s className="min-w-0 truncate text-base text-muted">{originalLabel(r.text)}</s>
                     <span className="shrink-0 text-base font-semibold text-purple">→ {r.replacement}</span>
                   </li>
@@ -105,7 +105,7 @@ export function ShareStory() {
               <p className="mt-2 text-[15px] text-muted">{t("nothingRemoved")}</p>
             )}
           </Card>
-          <div className="flex min-h-14 items-center justify-between gap-4 px-2">
+          <div className="flex items-center justify-between gap-4 px-2">
             <span className="text-base text-fg">{t("replies")}</span>
             <Switch checked={replies} onChange={setReplies} label={t("replies")} />
           </div>
@@ -119,6 +119,7 @@ export function ShareStory() {
             aria-label={t("heading")}
             maxLength={5000}
             rows={8}
+            readOnly={stage === "checking"}
             className="w-full resize-none bg-transparent font-serif text-xl leading-[1.6] text-fg placeholder:text-muted focus:outline-none"
           />
         </Card>
@@ -152,7 +153,7 @@ function Highlighted({ text, phrases }: { text: string; phrases: string[] }) {
   const pattern = new RegExp(`(${unique.map((p) => p.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|")})`, "gu");
   const parts: ReactNode[] = text.split(pattern).map((part, i) =>
     unique.includes(part) ? (
-      <span key={i} className="mx-0.5 rounded-full bg-purple-soft px-2.5 py-0.5 font-sans text-[17px] font-semibold text-purple">
+      <span key={i} className="mx-0.5 rounded-full bg-purple-soft px-2.5 py-0.5 font-sans text-[15px] font-semibold text-purple">
         {part}
       </span>
     ) : (

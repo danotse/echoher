@@ -39,7 +39,7 @@ export function StoryScreen({ id }: { id: string }) {
       <BackLink href="/kitchen/notes" label={common("back")} />
       {query.isPending ? (
         <p role="status" className="mt-6 text-base text-muted">
-          {t("loading")}
+          {t("story.loading")}
         </p>
       ) : query.isError ? (
         <p role="status" className="mt-6 text-base text-muted">
@@ -58,15 +58,15 @@ function StoryBody({ story }: { story: StoryDetail }) {
   const t = useTranslations("notes");
   return (
     <>
-      <div className="mt-2 flex flex-col gap-1">
+      <div className="mt-2 flex flex-col gap-1 px-1.5">
         <Eyebrow>{story.sample ? `${t("storyEyebrow")} · ${t("sample")}` : t("storyEyebrow")}</Eyebrow>
-        <h1 className="font-serif text-[36px] leading-[1.1] text-fg">{story.title}</h1>
+        <h1 className="font-serif text-[34px] leading-[0.98] text-fg">{story.title}</h1>
       </div>
-      <p className="text-[15px] text-muted">
+      <p className="px-1.5 text-[15px] text-muted">
         {t("anonymous")} · {t("minutesRead", { n: story.readMinutes })}
       </p>
-      <p className="whitespace-pre-line font-serif text-xl leading-[1.6] text-fg">{story.body}</p>
-      <p className="flex w-fit items-center gap-2 rounded-full bg-purple-soft px-4 py-2 text-[15px] text-purple">
+      <p className="whitespace-pre-line px-1.5 font-serif text-xl leading-[1.45] text-fg">{story.body}</p>
+      <p className="mx-1.5 flex w-fit items-center gap-2 rounded-full bg-purple-soft px-3 py-1 text-[15px] text-purple">
         <LockIcon />
         {t("story.removedByAi")}
       </p>
@@ -115,8 +115,8 @@ function Comments({ story }: { story: StoryDetail }) {
     <>
       <section aria-labelledby="comments-title" className="rounded-card bg-surface px-5 py-4">
         <div className="flex items-baseline justify-between gap-3">
-          <h2 id="comments-title">
-            <Eyebrow tone="muted">{t("comments", { n: comments.length })}</Eyebrow>
+          <h2 id="comments-title" className="text-xs font-semibold uppercase tracking-[0.14em] text-muted">
+            {t("comments", { n: comments.length })}
           </h2>
           <p className="text-[15px] text-muted">{t("reviewed")}</p>
         </div>
@@ -142,7 +142,7 @@ function Comments({ story }: { story: StoryDetail }) {
                       <AnonymousName />
                     )}
                   </p>
-                  <p className="mt-1 text-base leading-relaxed text-fg">{c.body}</p>
+                  <p className="mt-1 text-base leading-snug text-fg">{c.body}</p>
                 </div>
               </li>
             ))}
@@ -151,10 +151,9 @@ function Comments({ story }: { story: StoryDetail }) {
       </section>
 
       <ScreenFooter>
-        {story.sample ? (
-          <p className="w-full px-2 text-[15px] text-muted">{t("sampleClosed")}</p>
-        ) : (
-          <div className="flex w-full flex-col gap-2">
+        {/* Sample stories live in content, not the database: the composer shows, disabled. */}
+        <div className="flex w-full flex-col gap-2">
+            {story.sample ? <p className="px-2 text-[15px] text-muted">{t("sampleClosed")}</p> : null}
             {notice ? (
               <p role="alert" className="px-2 text-[15px] text-accent-ink">
                 {notice}
@@ -167,19 +166,19 @@ function Comments({ story }: { story: StoryDetail }) {
                 placeholder={t("write")}
                 aria-label={t("write")}
                 maxLength={1000}
+                disabled={story.sample}
                 autoComplete="off"
                 className="min-w-0 flex-1 bg-transparent text-base text-fg placeholder:text-muted focus:outline-none"
               />
               <button
                 type="submit"
-                disabled={state === "posting" || !draft.trim()}
+                disabled={story.sample || state === "posting" || !draft.trim()}
                 className="h-11 shrink-0 rounded-full bg-accent-gradient px-5 text-base font-semibold text-on-accent disabled:opacity-60"
               >
                 {state === "posting" ? t("posting") : t("post")}
               </button>
             </form>
           </div>
-        )}
       </ScreenFooter>
     </>
   );
