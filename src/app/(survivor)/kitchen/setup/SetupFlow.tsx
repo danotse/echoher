@@ -1,19 +1,19 @@
 "use client";
 
-import { useLocale, useTranslations } from "next-intl";
+import { useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
-import { useEffect, useState, useTransition, type ReactNode } from "react";
-import { writeDisguise, type DisguiseId } from "@/components/safety/disguise";
-import { Button, Card, Chip, Eyebrow, PinPad, Rings, ScreenColumn, ScreenFooter } from "@/components/ui";
-import { setLocale } from "@/i18n/actions";
-import { locales, type Locale } from "@/i18n/config";
+import { useEffect, useState } from "react";
+import { writeDisguise } from "@/components/safety/disguise";
+import { registerSensitiveState } from "@/components/safety/quick-exit";
+import { Button, Card, Eyebrow, PinPad, Rings, ScreenColumn, ScreenFooter } from "@/components/ui";
 import { useSpace } from "@/lib/crypto";
 import { generateHandle } from "@/lib/crypto/handle";
 import { ethiopianDayOf } from "@/lib/ethiopian-date";
-import { cn } from "@/lib/utils";
+import { KenCalendar } from "../../../(disguise)/_components/KenCalendar";
+import { SetupLanguage } from "../../../(disguise)/_components/SetupLanguage";
 import { ReturnForm } from "../key/ReturnForm";
 
-type Step = "choose" | "return" | "age" | "pin" | "confirm";
+type Step = "choose" | "return" | "age" | "pin" | "confirm" | "practice" | "practiced";
 
 export function SetupFlow() {
   const t = useTranslations("setup");
@@ -21,7 +21,6 @@ export function SetupFlow() {
   const router = useRouter();
   const { status, create } = useSpace();
   const [step, setStep] = useState<Step>("choose");
-  const [disguise, setDisguise] = useState<DisguiseId>("calendar");
   const [handle, setHandle] = useState<string | null>(null);
   const [adult, setAdult] = useState(true);
   // True when she came back with her 4 words instead of starting fresh.
@@ -34,6 +33,8 @@ export function SetupFlow() {
   // Generated on her phone only; never sent anywhere during setup.
   // eslint-disable-next-line react-hooks/set-state-in-effect -- random value must be created client-side
   useEffect(() => setHandle(generateHandle()), []);
+
+  useEffect(() => registerSensitiveState(() => setFirstPin("")), []);
 
   // Already set up: this screen is not for her any more.
   useEffect(() => {
@@ -48,8 +49,6 @@ export function SetupFlow() {
   if (step === "choose") {
     return (
       <ChooseStep
-        disguise={disguise}
-        onDisguise={setDisguise}
         handle={handle}
         onNewHandle={() => setHandle(generateHandle())}
         onContinue={() => setStep("age")}
@@ -102,7 +101,7 @@ export function SetupFlow() {
 
   const confirming = step === "confirm";
 
-  async function onPin(pin: string) {
+  function onPin(pin: string) {
     if (!confirming) {
       setFirstPin(pin);
       setError(null);
@@ -117,10 +116,45 @@ export function SetupFlow() {
       setResetKey((k) => k + 1);
       return;
     }
+    setStep("practice");
+  }
+
+  async function finish() {
+    if (saving || !firstPin) return;
     setSaving(true);
-    await create({ pin, handle: handle ?? generateHandle(), adult, kept });
-    writeDisguise(disguise);
-    router.replace("/kitchen");
+    setError(null);
+    try {
+      await create({ pin: firstPin, handle: handle ?? generateHandle(), adult, kept });
+      setFirstPin("");
+      writeDisguise("calendar");
+      router.replace("/kitchen");
+    } catch {
+      setSaving(false);
+      setError(t("practice.retry"));
+    }
+  }
+
+  if (step === "practice" || step === "practiced") {
+    const practiced = step === "practiced";
+    // TODO(design): no frame for this screen. Reuse the calendar and setup card.
+    return (
+      <div className="flex flex-col">
+        <div className="mx-auto w-full max-w-[430px] px-4 pt-20">
+          <Card>
+            <p className="font-serif text-2xl" role="status">
+              {t(practiced ? "practice.done" : "practice.hint")}
+            </p>
+            {practiced && (
+              <Button type="button" className="mt-4" disabled={saving} onClick={() => void finish()}>
+                {t(saving ? "pin.saving" : "continue")}
+              </Button>
+            )}
+            {error && <p role="alert" className="mt-3 text-sm text-muted">{error}</p>}
+          </Card>
+        </div>
+        <KenCalendar today={ethiopianDayOf(new Date())} onToday={() => setStep("practiced")} />
+      </div>
+    );
   }
 
   return (
@@ -160,106 +194,21 @@ function StepStatus({ current }: { current: 1 | 2 }) {
 }
 
 function ChooseStep(props: {
-  disguise: DisguiseId;
-  onDisguise: (d: DisguiseId) => void;
   handle: string | null;
   onNewHandle: () => void;
   onContinue: () => void;
   onHaveWords: () => void;
 }) {
   const t = useTranslations("setup");
-  const common = useTranslations("common");
-  const disguiseT = useTranslations("disguise");
-  const locale = useLocale() as Locale;
-  const router = useRouter();
-  const [pending, startTransition] = useTransition();
-  const today = ethiopianDayOf(new Date());
-  const monthsGeez = disguiseT.raw("monthsGeez") as string[];
-  const months = common.raw("calendar.months") as string[];
-
-  function chooseLocale(next: Locale) {
-    startTransition(async () => {
-      await setLocale(next);
-      router.refresh();
-    });
-  }
-
-  const tiles: Array<{ id: DisguiseId; title: string; sub: string; preview: ReactNode; previewClass: string }> = [
-    {
-      id: "calendar",
-      title: t("calendar"),
-      sub: t("calendarSub"),
-      previewClass: "bg-sunken text-fg",
-      preview: (
-        <>
-          <span className="font-serif text-[30px] leading-none">
-            {monthsGeez[today.month - 1]} {today.day}
-          </span>
-          <span className="mt-2 text-[13px]">
-            {months[today.month - 1]} {today.year}
-          </span>
-        </>
-      ),
-    },
-    {
-      id: "recipes",
-      title: t("recipes"),
-      sub: t("recipesSub"),
-      previewClass: "bg-honey text-honey-ink",
-      preview: (
-        <>
-          <span className="font-serif text-[30px] leading-none">{t("recipesPreview")}</span>
-          <span className="mt-2 text-[13px]">{t("recipesPreviewSub")}</span>
-        </>
-      ),
-    },
-  ];
-
   return (
     <ScreenColumn>
       <Card tone="hero" className="pb-8">
         <StepStatus current={1} />
         <Rings className="mt-7" />
-        <h1 className="mt-5 font-serif text-[32px] leading-[1.1] text-fg">{t("title")}</h1>
-        <p className="mt-4 text-base leading-relaxed text-muted">{t("body")}</p>
+        <h1 className="mt-5 font-serif text-[32px] leading-[1.1] text-fg">{t("profileTitle")}</h1>
       </Card>
 
-      <div role="radiogroup" aria-label={t("title")} className="grid grid-cols-2 gap-2.5">
-        {tiles.map((tile) => {
-          const selected = props.disguise === tile.id;
-          return (
-            <button
-              key={tile.id}
-              type="button"
-              role="radio"
-              aria-checked={selected}
-              onClick={() => props.onDisguise(tile.id)}
-              className={cn(
-                "flex flex-col rounded-card border-2 bg-surface p-4 text-left",
-                selected ? "border-accent" : "border-transparent",
-              )}
-            >
-              <span className={cn("flex h-[92px] flex-col items-center justify-center rounded-tile", tile.previewClass)}>
-                {tile.preview}
-              </span>
-              <span className="mt-8 font-serif text-xl text-fg">{tile.title}</span>
-              <span className="mt-0.5 text-[13px] text-muted">{tile.sub}</span>
-            </button>
-          );
-        })}
-      </div>
-
-      {/* TODO(design): the PNG export shows no language control; built from Card + Chip. */}
-      <Card>
-        <Eyebrow tone="slate">{t("language")}</Eyebrow>
-        <div className="mt-3 flex flex-wrap gap-2">
-          {locales.map((l) => (
-            <Chip key={l} selected={l === locale} disabled={pending} onClick={() => chooseLocale(l)} lang={l}>
-              {common(`languages.${l}`)}
-            </Chip>
-          ))}
-        </div>
-      </Card>
+      <SetupLanguage />
 
       <Card glow="green">
         <Eyebrow tone="green">{t("nameLabel")}</Eyebrow>

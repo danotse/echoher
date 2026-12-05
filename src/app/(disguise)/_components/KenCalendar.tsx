@@ -1,7 +1,6 @@
 "use client";
 
 import { useLocale, useTranslations } from "next-intl";
-import { useRouter } from "next/navigation";
 import { useState } from "react";
 import events from "@/content/calendar-events.json";
 import { RoundButton } from "@/components/ui";
@@ -12,6 +11,7 @@ type Props = {
   today: EthiopianDate;
   /** Empty calendar for the duress PIN: no events, no secret entry. */
   empty?: boolean;
+  onToday?: () => void;
 };
 
 function utcDate(e: EthiopianDate): Date {
@@ -47,11 +47,10 @@ function nextEvent(today: EthiopianDate) {
 }
 
 /** Ken calendar disguise (Main.dc.html). Tapping today's date is the secret entry. */
-export function KenCalendar({ today, empty = false }: Props) {
+export function KenCalendar({ today, empty = false, onToday }: Props) {
   const t = useTranslations("disguise");
   const common = useTranslations("common");
   const locale = useLocale();
-  const router = useRouter();
   const [view, setView] = useState({ year: today.year, month: today.month });
 
   const monthsGeez = t.raw("monthsGeez") as string[];
@@ -120,7 +119,7 @@ export function KenCalendar({ today, empty = false }: Props) {
               <button
                 key={day}
                 type="button"
-                onClick={isToday && !empty ? () => router.push("/kitchen") : undefined}
+                onClick={isToday && !empty ? onToday : undefined}
                 aria-current={isToday ? "date" : undefined}
                 className="flex h-[52px] flex-col items-center justify-center"
               >
