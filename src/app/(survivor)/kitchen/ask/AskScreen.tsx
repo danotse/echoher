@@ -3,20 +3,36 @@
 import Link from "next/link";
 import { useLocale, useTranslations } from "next-intl";
 import { useCallback, useEffect, useRef, useState, type FormEvent } from "react";
-import { confidentialityNotice } from "@/content";
 import { CrisisCard, FailsafeScreen, type FailsafeScreenReason } from "@/components/safety";
 import { BackLink, Button, Card, Eyebrow, ScreenColumn } from "@/components/ui";
 import type { Locale } from "@/i18n/config";
 import { checkFailsafe } from "@/lib/ai/failsafe";
 import { startSpace } from "@/lib/auth-space";
-import { loadConversation, requestPerson, sendMessage, takePersonRequest, triage } from "@/lib/chat/client";
+import { loadConversation, sendMessage, takePersonRequest, triage } from "@/lib/chat/client";
+import type { ChatMessage, ConversationView, SharedChoices } from "@/lib/contracts";
 import { useSpace } from "@/lib/crypto";
-import { gregorianDayIn, toEthiopian } from "@/lib/ethiopian-date";
 import { cn } from "@/lib/utils";
+import { ConsentStep } from "./ConsentStep";
+import { LiveChat } from "./LiveChat";
 
 // AI guide + triage (Guide.dc.html).
 type Bubble = { key: string; sender: "survivor" | "ai" | "counselor"; body: string };
 type Phase = "loading" | "ready" | "offline" | "sessionLost";
+/** Echo, then (her choice) the consent step, then the live counselor chat. */
+type Mode = "ai" | "consent" | "live";
+type Live = { conversationId: string; shared: SharedChoices | null; sharedAt: string | null; messages: ChatMessage[] };
+
+function liveFrom(view: ConversationView): Live | null {
+  if (!view.conversationId || (view.status !== "waiting" && view.status !== "with_counselor")) return null;
+  return { conversationId: view.conversationId, shared: view.shared, sharedAt: view.shared?.sharedAt ?? null, messages: view.messages };
+}
+
+/** After a handoff, the server's view (its clock decides which messages are "after sharing"). */
+async function loadLive(conversationId: string, shared: SharedChoices): Promise<Live> {
+  const loaded = await loadConversation();
+  const live = loaded.ok ? liveFrom(loaded.view) : null;
+  return live ?? { conversationId, shared, sharedAt: null, messages: [] };
+}
 
 function greetingKey(): "morning" | "afternoon" | "evening" {
   const hour = Number(new Intl.DateTimeFormat("en-US", { hour: "numeric", hourCycle: "h23", timeZone: "Africa/Addis_Ababa" }).format(new Date()));
@@ -42,26 +58,19 @@ function Chat({ handle, kept }: { handle: string; kept: boolean }) {
   const [conversationId, setConversationId] = useState<string | null>(null);
   const [thinking, setThinking] = useState(false);
   const [urgent, setUrgent] = useState(false);
-  const [waiting, setWaiting] = useState(false);
+  const [mode, setMode] = useState<Mode>("ai");
+  const [live, setLive] = useState<Live | null>(null);
+  const [keyFacts, setKeyFacts] = useState<string[]>([]);
   const [failsafe, setFailsafe] = useState<FailsafeScreenReason | null>(null);
-  const [personBusy, setPersonBusy] = useState(false);
   const [notice, setNotice] = useState<string | null>(null);
   const [draft, setDraft] = useState("");
   const [greeting] = useState(greetingKey);
   const endRef = useRef<HTMLDivElement>(null);
 
-  const askForPerson = useCallback(async (id: string | null) => {
-    setPersonBusy(true);
-    const res = await requestPerson(id);
-    setPersonBusy(false);
-    if (!res) {
-      setFailsafe("ai_error");
-      return;
-    }
-    setConversationId(res.conversationId);
-    setWaiting(true);
-    setUrgent(false);
+  // "Request a person" always goes through her choices first (rules 7–8).
+  const openConsent = useCallback(() => {
     setFailsafe(null);
+    setMode("consent");
   }, []);
 
   useEffect(() => {
@@ -78,19 +87,24 @@ function Chat({ handle, kept }: { handle: string; kept: boolean }) {
       const { view } = loaded;
       setConversationId(view.conversationId);
       setBubbles(view.messages.map((m) => ({ key: `m${m.id}`, sender: m.sender, body: m.body })));
-      setWaiting(view.status === "waiting" || view.status === "with_counselor");
       setUrgent(view.riskLevel === "urgent" && view.status === "ai");
       setPhase("ready");
-      if (takePersonRequest()) void askForPerson(view.conversationId);
+      const current = liveFrom(view);
+      if (current) {
+        setLive(current);
+        setMode("live");
+      } else if (takePersonRequest()) {
+        openConsent();
+      }
     })();
     return () => {
       cancelled = true;
     };
-  }, [handle, kept, askForPerson]);
+  }, [handle, kept, openConsent]);
 
   useEffect(() => {
     endRef.current?.scrollIntoView({ block: "end", behavior: "smooth" });
-  }, [bubbles, urgent, waiting]);
+  }, [bubbles, urgent]);
 
   // The fail-safe always opens at the top, with the numbers in view.
   useEffect(() => {
@@ -99,12 +113,12 @@ function Chat({ handle, kept }: { handle: string; kept: boolean }) {
 
   // Guide.dc.html puts Exit inside the 80px chat header, higher than on card screens.
   useEffect(() => {
-    if (failsafe) return;
+    if (failsafe || mode !== "ai") return;
     document.documentElement.style.setProperty("--exit-top", "20px");
     return () => {
       document.documentElement.style.removeProperty("--exit-top");
     };
-  }, [failsafe]);
+  }, [failsafe, mode]);
 
   async function send(body: string, quick?: "safe" | "not_safe") {
     const text = body.trim();
@@ -136,20 +150,54 @@ function Chat({ handle, kept }: { handle: string; kept: boolean }) {
       setUrgent(true);
       return;
     }
-    if (outcome.kind === "handoff") return setWaiting(true);
+    if (outcome.kind === "handoff") {
+      setLive(await loadLive(outcome.conversationId, { facts: [], summary: false, transcript: false }));
+      return setMode("live");
+    }
 
     const result = await triage(outcome.conversationId);
+    if (result) setKeyFacts(result.keyFacts);
     // If triage failed, offer a person rather than guess (CLAUDE.md §9).
     if (!result || result.needsHuman) setUrgent(true);
+  }
+
+  if (mode === "consent") {
+    return (
+      <ConsentStep
+        conversationId={conversationId}
+        knownFacts={keyFacts}
+        onCancel={() => setMode("ai")}
+        onShared={async (id, shared) => {
+          setConversationId(id);
+          setUrgent(false);
+          setLive(await loadLive(id, shared));
+          setMode("live");
+        }}
+      />
+    );
+  }
+
+  if (mode === "live" && live) {
+    return (
+      <LiveChat
+        {...live}
+        onEnded={() => {
+          setLive(null);
+          setConversationId(null);
+          setBubbles([]);
+          setKeyFacts([]);
+          setMode("ai");
+        }}
+      />
+    );
   }
 
   if (failsafe) {
     return (
       <FailsafeScreen
         reason={failsafe}
-        personBusy={personBusy}
         onBack={() => setFailsafe(null)}
-        onPerson={() => void askForPerson(conversationId)}
+        onPerson={openConsent}
       />
     );
   }
@@ -161,7 +209,7 @@ function Chat({ handle, kept }: { handle: string; kept: boolean }) {
         <span aria-hidden className="size-11 rounded-full bg-orb-gradient shadow-orb" />
         <div>
           <p className="text-[17px] font-medium leading-tight text-fg">{t("echo")}</p>
-          <p className="text-[14px] text-muted">{waiting ? t("withPerson") : thinking ? t("thinking") : t("listening")}</p>
+          <p className="text-[14px] text-muted">{thinking ? t("thinking") : t("listening")}</p>
         </div>
       </header>
 
@@ -193,15 +241,14 @@ function Chat({ handle, kept }: { handle: string; kept: boolean }) {
               ))}
             </ol>
 
-            {urgent && !waiting ? (
+            {urgent ? (
               <Card glow="honey">
                 <Eyebrow tone="honey">{t("urgentEyebrow")}</Eyebrow>
                 <p className="mt-1 font-serif text-[26px] leading-tight text-fg">{t("urgentTitle")}</p>
                 <div className="mt-4 grid grid-cols-[1.4fr_1fr] gap-2">
                   <button
                     type="button"
-                    disabled={personBusy}
-                    onClick={() => void askForPerson(conversationId)}
+                    onClick={openConsent}
                     className="min-h-11 rounded-full bg-sunken px-4 text-base font-semibold text-accent-ink disabled:opacity-50"
                   >
                     {t("requestPerson")}
@@ -216,7 +263,6 @@ function Chat({ handle, kept }: { handle: string; kept: boolean }) {
               </Card>
             ) : null}
 
-            {waiting ? <WaitingCard locale={locale} /> : null}
             {notice ? <p role="status" className="text-center text-[15px] text-accent-ink">{notice}</p> : null}
             <div ref={endRef} />
           </>
@@ -225,25 +271,23 @@ function Chat({ handle, kept }: { handle: string; kept: boolean }) {
 
       {phase === "ready" ? (
         <footer className="sticky bottom-0 bg-bg px-4 pb-5 pt-2">
-          {!waiting ? (
-            <div className="mb-2.5 flex gap-2.5">
-              <button
-                type="button"
-                disabled={thinking}
-                onClick={() => void send(t("safeForNow"), "safe")}
-                className="min-h-11 rounded-full border border-border bg-hero px-4 text-base text-fg"
-              >
-                {t("safeForNow")}
-              </button>
-              <button
-                type="button"
-                onClick={() => void send(t("notSafe"), "not_safe")}
-                className="min-h-11 rounded-full border border-border bg-hero px-4 text-base text-fg"
-              >
-                {t("notSafe")}
-              </button>
-            </div>
-          ) : null}
+          <div className="mb-2.5 flex gap-2.5">
+            <button
+              type="button"
+              disabled={thinking}
+              onClick={() => void send(t("safeForNow"), "safe")}
+              className="min-h-11 rounded-full border border-border bg-hero px-4 text-base text-fg"
+            >
+              {t("safeForNow")}
+            </button>
+            <button
+              type="button"
+              onClick={() => void send(t("notSafe"), "not_safe")}
+              className="min-h-11 rounded-full border border-border bg-hero px-4 text-base text-fg"
+            >
+              {t("notSafe")}
+            </button>
+          </div>
           <form
             onSubmit={(e: FormEvent) => {
               e.preventDefault();
@@ -271,32 +315,6 @@ function Chat({ handle, kept }: { handle: string; kept: boolean }) {
         </footer>
       ) : null}
     </div>
-  );
-}
-
-/** Shown once she asks for a person: the confidentiality notice before any counselor message (§7). */
-function WaitingCard({ locale }: { locale: Locale }) {
-  const t = useTranslations("ask");
-  const common = useTranslations("common");
-  const notice = confidentialityNotice[locale];
-  // She sees Ethiopian dates everywhere (CLAUDE.md §5).
-  const reviewed = toEthiopian(gregorianDayIn(new Date(`${notice.reviewedAt}T12:00:00Z`)));
-  const months = common.raw("calendar.months") as string[];
-  return (
-    // TODO(design): the live-counselor screen (Counselor.dc.html) replaces this once built.
-    <Card glow="purple">
-      <Eyebrow tone="purple">{t("waitingEyebrow")}</Eyebrow>
-      <p className="mt-1 font-serif text-[26px] leading-tight text-fg">{t("waitingTitle")}</p>
-      <p className="mt-3 text-base font-semibold text-fg">{t("noRealNames")}</p>
-      <p className="mt-3 text-[15px] font-semibold text-fg">{notice.title}</p>
-      <p className="mt-1 text-[15px] text-muted">{notice.notice}</p>
-      <ul className="mt-2 list-disc pl-5 text-[15px] text-muted">
-        {notice.limits.map((limit) => (
-          <li key={limit}>{limit}</li>
-        ))}
-      </ul>
-      <p className="mt-3 text-[13px] text-muted">{t("reviewed", { reviewer: notice.reviewer, date: `${months[reviewed.month - 1]} ${reviewed.day}, ${reviewed.year}` })}</p>
-    </Card>
   );
 }
 
@@ -329,8 +347,48 @@ function OfflineOrLost({ phase }: { phase: "offline" | "sessionLost" }) {
 function MinorView() {
   const t = useTranslations("ask");
   const common = useTranslations("common");
-  const [state, setState] = useState<"idle" | "busy" | "waiting">("idle");
-  const locale = useLocale() as Locale;
+  const [mode, setMode] = useState<"info" | "consent" | "live">("info");
+  const [live, setLive] = useState<Live | null>(null);
+
+  // If she already asked for a person, go straight back to that chat.
+  useEffect(() => {
+    let cancelled = false;
+    void loadConversation().then((loaded) => {
+      const current = loaded.ok ? liveFrom(loaded.view) : null;
+      if (cancelled || !current) return;
+      setLive(current);
+      setMode("live");
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  if (mode === "consent") {
+    return (
+      <ConsentStep
+        conversationId={null}
+        knownFacts={[]}
+        onCancel={() => setMode("info")}
+        onShared={async (id, shared) => {
+          setLive(await loadLive(id, shared));
+          setMode("live");
+        }}
+      />
+    );
+  }
+  if (mode === "live" && live) {
+    return (
+      <LiveChat
+        {...live}
+        onEnded={() => {
+          setLive(null);
+          setMode("info");
+        }}
+      />
+    );
+  }
+
   return (
     <ScreenColumn>
       <Card tone="hero" className="pb-8">
@@ -340,19 +398,8 @@ function MinorView() {
         <p className="mt-4 text-base leading-relaxed text-muted">{t("minor.body")}</p>
       </Card>
       <CrisisCard />
-      {state === "waiting" ? <WaitingCard locale={locale} /> : null}
       <div className="mt-auto flex flex-col gap-3 pt-6">
-        {state !== "waiting" ? (
-          <Button
-            disabled={state === "busy"}
-            onClick={async () => {
-              setState("busy");
-              setState((await requestPerson(null)) ? "waiting" : "idle");
-            }}
-          >
-            {t("minor.person")}
-          </Button>
-        ) : null}
+        <Button onClick={() => setMode("consent")}>{t("minor.person")}</Button>
         <Link href="/kitchen/basics" className="min-h-11 text-center text-base text-muted">
           {t("minor.lessons")}
         </Link>

@@ -38,6 +38,11 @@ export function ConsentStep({
   const [state, setState] = useState<"idle" | "sending" | "failed">("idle");
   const hasChat = conversationId !== null;
 
+  // Opens at the top, so she reads her choices from the start.
+  useEffect(() => {
+    window.scrollTo({ top: 0 });
+  }, []);
+
   // Fresh facts if her screen has none (e.g. she reopened the app or came from the fail-safe).
   useEffect(() => {
     if (!conversationId || knownFacts.length > 0) return;

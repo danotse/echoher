@@ -22,55 +22,50 @@ export function LiveChat({
   conversationId,
   shared,
   sharedAt,
-  initialMessages,
+  messages: initialMessages,
   onEnded,
 }: {
   conversationId: string;
   shared: SharedChoices | null;
   /** When she asked for a person; earlier (Echo) messages are not repeated here. */
   sharedAt: string | null;
-  initialMessages: ChatMessage[];
+  /** Messages already loaded; polling continues after the last one. */
+  messages: ChatMessage[];
   onEnded: () => void;
 }) {
   const t = useTranslations("ask.live");
   const tAsk = useTranslations("ask");
   const common = useTranslations("common");
   const { settings } = useSpace();
-  const [messages, setMessages] = useState<Map<number, ChatMessage>>(
-    () => new Map(initialMessages.map((m) => [m.id, m])),
-  );
   const [pending, setPending] = useState<Array<{ key: string; body: string }>>([]);
   const [draft, setDraft] = useState("");
   const [sendFailed, setSendFailed] = useState(false);
   const [failsafe, setFailsafe] = useState(false);
-  const lastId = useRef(Math.max(0, ...initialMessages.map((m) => m.id)));
+  // Every message seen so far, by id; polling only asks for newer ones.
+  const store = useRef(new Map(initialMessages.map((m) => [m.id, m])));
   const endRef = useRef<HTMLDivElement>(null);
 
   const poll = useQuery({
     queryKey: ["live-chat", conversationId],
-    queryFn: () => pollMessages(conversationId, lastId.current),
+    queryFn: async () => {
+      const lastId = Math.max(0, ...store.current.keys());
+      const res = await pollMessages(conversationId, lastId);
+      for (const m of res.messages) store.current.set(m.id, m);
+      return { ...res, messages: [...store.current.values()] };
+    },
+    initialData: { messages: initialMessages, status: "waiting" as const, counselorInitial: null },
+    initialDataUpdatedAt: 0,
     refetchInterval: POLL_MS,
     refetchIntervalInBackground: false,
-    // Never cached on disk; quick exit clears this cache from memory (app/providers.tsx).
+    // In memory only; quick exit clears the query cache (app/providers.tsx).
     gcTime: 0,
   });
 
-  useEffect(() => {
-    const fresh = poll.data?.messages ?? [];
-    if (fresh.length === 0) return;
-    lastId.current = Math.max(lastId.current, ...fresh.map((m) => m.id));
-    setMessages((current) => {
-      const next = new Map(current);
-      for (const m of fresh) next.set(m.id, m);
-      return next;
-    });
-  }, [poll.data]);
-
-  const status = poll.data?.status ?? "waiting";
-  const initial = poll.data?.counselorInitial ?? null;
+  const status = poll.data.status;
+  const initial = poll.data.counselorInitial;
   const joined = status === "with_counselor" && initial !== null;
 
-  const visible = [...messages.values()]
+  const visible = poll.data.messages
     .filter((m) => !sharedAt || m.createdAt >= sharedAt)
     .sort((a, b) => a.id - b.id);
 
@@ -98,14 +93,16 @@ export function LiveChat({
     const key = `p${Date.now()}`;
     setPending((p) => [...p, { key, body }]);
     const res = await sendToCounselor(conversationId, body);
-    setPending((p) => p.filter((x) => x.key !== key));
     if (!res) {
+      setPending((p) => p.filter((x) => x.key !== key));
       setSendFailed(true);
       setDraft(body);
       return;
     }
-    setMessages((current) => new Map(current).set(res.message.id, res.message));
+    store.current.set(res.message.id, res.message);
     if (res.crisis) setFailsafe(true);
+    await poll.refetch();
+    setPending((p) => p.filter((x) => x.key !== key));
   }
 
   if (failsafe) {
