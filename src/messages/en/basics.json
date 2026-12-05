@@ -2,5 +2,41 @@
   "title": "Lessons",
   "lesson": {
     "title": "Lesson"
-  }
+  },
+  "eyebrow": "Learn · {count, plural, one {# lesson} other {# lessons}}",
+  "headline": "Learn at your pace, in {language}.",
+  "offline": "works offline",
+  "checkLabel": "Start here · {count, plural, one {# situation} other {# situations}}",
+  "checkTitle": "Is this okay? check",
+  "done": "Done ✓",
+  "continue": "Continue",
+  "read": "Read lesson",
+  "upNext": "Up next",
+  "language": "Lesson language",
+  "play": "Play audio",
+  "pause": "Pause audio",
+  "rewind": "Back 10 seconds",
+  "speed": "Playback speed: {rate}×",
+  "seek": "Playback position",
+  "noAudio": "Audio is unavailable. You can read the text below.",
+  "question": "One question to finish",
+  "saveError": "Your progress couldn’t be saved on this device.",
+  "disclaimer": "Information, not legal advice.",
+  "reviewPending": "Content review pending",
+  "reviewed": "Reviewed by {reviewer} · {date}",
+  "situationPrompt": "What’s happening?",
+  "allSituations": "All situations",
+  "finish": "Back to lessons",
+  "situations": {
+    "partner": "Partner or ex",
+    "family": "Family",
+    "trusted_person": "Someone you trust",
+    "workplace_school": "Work or school",
+    "domestic_work_trafficking": "Domestic work or trafficking",
+    "stranger_public": "Strangers or public places",
+    "online": "Online",
+    "marriage_practices": "Forced marriage, abduction or FGM",
+    "conflict": "Conflict or displacement"
+  },
+  "lessonCount": "Lesson {current} of {total}"
 }

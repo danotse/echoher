@@ -1,1 +1,203 @@
-[{"id":"pressure-check","situations":["partner","family","trusted_person","workplace_school","domestic_work_trafficking","stranger_public","online","marriage_practices","conflict"],"title":"A choice under pressure","prompt":"Someone is pressuring you to do something that feels unsafe. What feels right for you now?","choices":[{"label":"Pause and consider a safe person to contact","feedback":"You can take time and choose support that feels safe."},{"label":"Ask a support service what options exist","feedback":"You can ask questions without committing to a next step."},{"label":"I am not ready to act","feedback":"That is okay. You can return to information when you choose."}],"audio":null,"review":{"reviewer":"EchoHer content team","reviewedAt":"2026-12-05"}}]
+[
+  {
+    "id": "pressure-check",
+    "situations": [
+      "partner"
+    ],
+    "title": "Economic abuse",
+    "prompt": "My partner or ex takes my pay and decides what I can buy.",
+    "resultTitle": "Economic abuse",
+    "choices": [
+      {
+        "label": "Yes, this happens to me",
+        "feedback": "What you described matters. You are not to blame. If it feels safe, you can ask someone you trust or a support worker about your options."
+      },
+      {
+        "label": "Sometimes",
+        "feedback": "It matters even if it only happens sometimes. You can take your time and decide what support feels safe."
+      },
+      {
+        "label": "Not to me",
+        "feedback": "You can recognize this kind of harm even if it has not happened to you."
+      }
+    ],
+    "audio": "/audio/en/pressure-check.mp3",
+    "review": null
+  },
+  {
+    "id": "check-02",
+    "situations": [
+      "family",
+      "trusted_person"
+    ],
+    "title": "Sexual abuse by someone you know",
+    "prompt": "A relative or someone I trusted touched me sexually without my consent, now or when I was a child.",
+    "resultTitle": "Sexual abuse by someone you know",
+    "choices": [
+      {
+        "label": "Yes, this happens to me",
+        "feedback": "What you described matters. You are not to blame. If it feels safe, you can ask someone you trust or a support worker about your options."
+      },
+      {
+        "label": "Sometimes",
+        "feedback": "It matters even if it only happens sometimes. You can take your time and decide what support feels safe."
+      },
+      {
+        "label": "Not to me",
+        "feedback": "You can recognize this kind of harm even if it has not happened to you."
+      }
+    ],
+    "audio": "/audio/en/check-02.mp3",
+    "review": null
+  },
+  {
+    "id": "check-03",
+    "situations": [
+      "workplace_school"
+    ],
+    "title": "Sexual harassment",
+    "prompt": "A supervisor or teacher hints that my job or grade depends on accepting sexual attention.",
+    "resultTitle": "Sexual harassment",
+    "choices": [
+      {
+        "label": "Yes, this happens to me",
+        "feedback": "What you described matters. You are not to blame. If it feels safe, you can ask someone you trust or a support worker about your options."
+      },
+      {
+        "label": "Sometimes",
+        "feedback": "It matters even if it only happens sometimes. You can take your time and decide what support feels safe."
+      },
+      {
+        "label": "Not to me",
+        "feedback": "You can recognize this kind of harm even if it has not happened to you."
+      }
+    ],
+    "audio": "/audio/en/check-03.mp3",
+    "review": null
+  },
+  {
+    "id": "check-04",
+    "situations": [
+      "domestic_work_trafficking"
+    ],
+    "title": "Control and exploitation at work",
+    "prompt": "The person who hired me for domestic work keeps my documents and says I cannot leave.",
+    "resultTitle": "Control and exploitation at work",
+    "choices": [
+      {
+        "label": "Yes, this happens to me",
+        "feedback": "What you described matters. You are not to blame. If it feels safe, you can ask someone you trust or a support worker about your options."
+      },
+      {
+        "label": "Sometimes",
+        "feedback": "It matters even if it only happens sometimes. You can take your time and decide what support feels safe."
+      },
+      {
+        "label": "Not to me",
+        "feedback": "You can recognize this kind of harm even if it has not happened to you."
+      }
+    ],
+    "audio": "/audio/en/check-04.mp3",
+    "review": null
+  },
+  {
+    "id": "check-05",
+    "situations": [
+      "stranger_public"
+    ],
+    "title": "Harassment in public",
+    "prompt": "A stranger follows me from a market or a taxi and makes unwanted sexual remarks.",
+    "resultTitle": "Harassment in public",
+    "choices": [
+      {
+        "label": "Yes, this happens to me",
+        "feedback": "What you described matters. You are not to blame. If it feels safe, you can ask someone you trust or a support worker about your options."
+      },
+      {
+        "label": "Sometimes",
+        "feedback": "It matters even if it only happens sometimes. You can take your time and decide what support feels safe."
+      },
+      {
+        "label": "Not to me",
+        "feedback": "You can recognize this kind of harm even if it has not happened to you."
+      }
+    ],
+    "audio": "/audio/en/check-05.mp3",
+    "review": null
+  },
+  {
+    "id": "check-06",
+    "situations": [
+      "online"
+    ],
+    "title": "Threats involving private images",
+    "prompt": "Someone online threatens to post private images if I don’t send more.",
+    "resultTitle": "Threats involving private images",
+    "choices": [
+      {
+        "label": "Yes, this happens to me",
+        "feedback": "What you described matters. You are not to blame. If it feels safe, you can ask someone you trust or a support worker about your options."
+      },
+      {
+        "label": "Sometimes",
+        "feedback": "It matters even if it only happens sometimes. You can take your time and decide what support feels safe."
+      },
+      {
+        "label": "Not to me",
+        "feedback": "You can recognize this kind of harm even if it has not happened to you."
+      }
+    ],
+    "audio": "/audio/en/check-06.mp3",
+    "review": null
+  },
+  {
+    "id": "check-07",
+    "situations": [
+      "marriage_practices"
+    ],
+    "title": "Forced marriage, abduction or FGM",
+    "prompt": "My family or community is pressuring me to marry, threatening to take me away, or threatening me with cutting (FGM).",
+    "resultTitle": "Forced marriage, abduction or FGM",
+    "choices": [
+      {
+        "label": "Yes, this happens to me",
+        "feedback": "What you described matters. You are not to blame. If it feels safe, you can ask someone you trust or a support worker about your options."
+      },
+      {
+        "label": "Sometimes",
+        "feedback": "It matters even if it only happens sometimes. You can take your time and decide what support feels safe."
+      },
+      {
+        "label": "Not to me",
+        "feedback": "You can recognize this kind of harm even if it has not happened to you."
+      }
+    ],
+    "audio": "/audio/en/check-07.mp3",
+    "review": null
+  },
+  {
+    "id": "check-08",
+    "situations": [
+      "conflict"
+    ],
+    "title": "Sexual violence during conflict",
+    "prompt": "During conflict, an armed person threatens me with sexual harm.",
+    "resultTitle": "Sexual violence during conflict",
+    "choices": [
+      {
+        "label": "Yes, this happens to me",
+        "feedback": "What you described matters. You are not to blame. If it feels safe, you can ask someone you trust or a support worker about your options."
+      },
+      {
+        "label": "Sometimes",
+        "feedback": "It matters even if it only happens sometimes. You can take your time and decide what support feels safe."
+      },
+      {
+        "label": "Not to me",
+        "feedback": "You can recognize this kind of harm even if it has not happened to you."
+      }
+    ],
+    "audio": "/audio/en/check-08.mp3",
+    "review": null
+  }
+]

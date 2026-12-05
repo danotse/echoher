@@ -1,5 +1,14 @@
-import { Screen } from "@/components/Screen";
+import { notFound } from "next/navigation";
+import { getLesson, listLessons } from "@/content";
+import { LessonPlayer } from "./LessonPlayer";
 
-export default function Page() {
-  return <Screen ns="basics" titleKey="lesson.title" backHref="/kitchen/basics" />;
+export function generateStaticParams() {
+  return listLessons("en").map(({ id }) => ({ id }));
+}
+
+// TODO(design): HTML export is absent. The checked-in Lesson PNG is the reference.
+export default async function Page({ params }: PageProps<"/kitchen/basics/[id]">) {
+  const { id } = await params;
+  if (!getLesson(id)) notFound();
+  return <LessonPlayer key={id} id={id} />;
 }

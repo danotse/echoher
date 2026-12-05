@@ -13,7 +13,8 @@ const reviewSchema = z.object({ reviewer: z.string().min(1), reviewedAt: z.strin
 export const lessonSchema = z.object({
   id: z.string().regex(/^[a-z0-9-]+$/), situations: z.array(situationSchema).min(1),
   title: z.string().min(1), summary: z.string().min(1), sections: z.array(z.object({ heading: z.string().min(1), body: z.string().min(1) })).min(1),
-  audio: z.string().nullable(), review: reviewSchema,
+  audio: z.string().nullable(), review: reviewSchema.nullable(),
+  scenarioIds: z.array(z.string().regex(/^[a-z0-9-]+$/)).min(1),
 });
 export const journeySchema = z.object({
   id: z.string().regex(/^[a-z0-9-]+$/), situations: z.array(situationSchema).min(1), title: z.string().min(1),
@@ -23,7 +24,8 @@ export const journeySchema = z.object({
 export const scenarioSchema = z.object({
   id: z.string().regex(/^[a-z0-9-]+$/), situations: z.array(situationSchema).min(1), title: z.string().min(1),
   prompt: z.string().min(1), choices: z.array(z.object({ label: z.string().min(1), feedback: z.string().min(1) })).min(2),
-  audio: z.string().nullable(), review: reviewSchema,
+  audio: z.string().nullable(), review: reviewSchema.nullable(),
+  resultTitle: z.string().min(1),
 });
 export const crisisTextSchema = z.object({ title: z.string(), intro: z.string(), numbers: z.array(z.object({ label: z.string(), number: z.string() })).min(3), footer: z.string() });
 export const confidentialitySchema = z.object({ title: z.string(), notice: z.string(), limits: z.array(z.string()).min(1), reviewer: z.string(), reviewedAt: z.string().date() });
@@ -36,3 +38,4 @@ export type Lesson = z.infer<typeof lessonSchema>;
 export type Journey = z.infer<typeof journeySchema>;
 export type Scenario = z.infer<typeof scenarioSchema>;
 export type Service = z.infer<typeof serviceSchema>;
+export type Situation = z.infer<typeof situationSchema>;

@@ -1,4 +1,124 @@
 [
- {"id":"recognize-control","situations":["partner","family","trusted_person","workplace_school","domestic_work_trafficking","stranger_public","online","marriage_practices","conflict"],"title":"Recognizing pressure and control","summary":"Behavior that harms your dignity, safety, or choices deserves attention.","sections":[{"heading":"Notice how you feel","body":"Fear, pressure, or limits on your freedom of movement can be concerning signs."},{"heading":"Choose support","body":"You can contact someone you trust or a support service. The decision is yours."}],"audio":null,"review":{"reviewer":"EchoHer content team","reviewedAt":"2026-12-05"}},
- {"id":"options-and-rights","situations":["partner","family","trusted_person","workplace_school","domestic_work_trafficking","stranger_public","online","marriage_practices","conflict"],"title":"Your support options","summary":"Support can happen at your pace and by your choice.","sections":[{"heading":"Ask for information","body":"You can first ask what may happen and what options are available."},{"heading":"Safety","body":"If there is immediate danger, call 7711 or 991. This information is not legal advice."}],"audio":null,"review":{"reviewer":"EchoHer content team","reviewedAt":"2026-12-05"}}
+  {
+    "id": "recognize-control",
+    "situations": [
+      "partner",
+      "domestic_work_trafficking"
+    ],
+    "title": "Recognizing pressure and control",
+    "summary": "Control can show up in a relationship or in the place where you work.",
+    "sections": [
+      {
+        "heading": "In a relationship",
+        "body": "A partner or ex might control what money you can spend, check your phone, or use threats or force. Emotional, physical, sexual and financial harm all matter."
+      },
+      {
+        "heading": "At work or in someone’s home",
+        "body": "An employer or recruiter might keep your pay or papers, restrict where you can go, or threaten you if you try to leave. You can ask a support worker about your options if you feel safe doing so."
+      }
+    ],
+    "audio": "/audio/en/recognize-control.mp3",
+    "review": null,
+    "scenarioIds": [
+      "pressure-check",
+      "check-04"
+    ]
+  },
+  {
+    "id": "people",
+    "situations": [
+      "family",
+      "trusted_person",
+      "marriage_practices"
+    ],
+    "title": "When it is someone you trust",
+    "summary": "Harm can come from someone close to you, including someone you depended on growing up.",
+    "sections": [
+      {
+        "heading": "When someone crosses a boundary",
+        "body": "Unwanted sexual touching by a relative or other trusted person is serious. What happened in childhood can still matter now. You decide how much you want to say."
+      },
+      {
+        "heading": "When others try to decide for you",
+        "body": "Being forced or taken into a marriage, being pressured to marry as a child, or being threatened with cutting (FGM) are serious harms. You can ask a support worker about confidential help before sharing details."
+      }
+    ],
+    "audio": "/audio/en/people.mp3",
+    "review": null,
+    "scenarioIds": [
+      "check-02",
+      "check-07"
+    ]
+  },
+  {
+    "id": "daily",
+    "situations": [
+      "workplace_school"
+    ],
+    "title": "Harassment at work or school",
+    "summary": "A job, grade or opportunity should never depend on accepting sexual pressure.",
+    "sections": [
+      {
+        "heading": "When someone uses their position",
+        "body": "A teacher or supervisor might ask for sexual favors, send unwanted messages or threaten your grade or job. The responsibility lies with the person doing it."
+      },
+      {
+        "heading": "Questions you can ask",
+        "body": "If it feels safe, you can ask a support worker who can see a complaint and what happens after it is raised. You can ask before deciding whether to make one."
+      }
+    ],
+    "audio": "/audio/en/daily.mp3",
+    "review": null,
+    "scenarioIds": [
+      "check-03"
+    ]
+  },
+  {
+    "id": "digital",
+    "situations": [
+      "online"
+    ],
+    "title": "Online safety: photos, threats and tracking",
+    "summary": "Threats and control through a phone can affect your safety in everyday life.",
+    "sections": [
+      {
+        "heading": "What this can look like",
+        "body": "Someone may threaten to share intimate images, demand money or more images, or track your location without permission. Even if you sent an image before, that does not give them permission to share it."
+      },
+      {
+        "heading": "Get help at your pace",
+        "body": "If you think your phone is monitored, think about what feels safe before changing settings or saving messages. A support worker can talk through options with you."
+      }
+    ],
+    "audio": "/audio/en/digital.mp3",
+    "review": null,
+    "scenarioIds": [
+      "check-06"
+    ]
+  },
+  {
+    "id": "options-and-rights",
+    "situations": [
+      "stranger_public",
+      "conflict"
+    ],
+    "title": "Finding support after harm in public or during conflict",
+    "summary": "You deserve support whether the person was a stranger or someone carrying a weapon.",
+    "sections": [
+      {
+        "heading": "In a public place",
+        "body": "Unwanted touching, sexual threats or being followed on the street, in a market or in transport can be frightening. You can seek support even if you do not know the person."
+      },
+      {
+        "heading": "During conflict or displacement",
+        "body": "If an armed person used threats, coercion or sexual force, what happened was not your fault. If it is safe to reach one, a health or support worker can explain care and tell you what they keep private before you share details."
+      }
+    ],
+    "audio": "/audio/en/options-and-rights.mp3",
+    "review": null,
+    "scenarioIds": [
+      "check-05",
+      "check-08"
+    ]
+  }
 ]

@@ -1,4 +1,124 @@
 [
- {"id":"recognize-control","situations":["partner","family","trusted_person","workplace_school","domestic_work_trafficking","stranger_public","online","marriage_practices","conflict"],"title":"የግዴታ እና ቁጥጥር ምልክቶችን ማወቅ","summary":"ክብርዎን፣ ደህንነትዎን ወይም ምርጫዎን የሚጎዳ ባህሪ በቁም ነገር መወሰድ አለበት።","sections":[{"heading":"የራስዎን ስሜት ያዳምጡ","body":"ፍርሃት፣ ግፊት ወይም የመንቀሳቀስ ነፃነት መገደብ የሚያስጨንቅ ምልክት ሊሆን ይችላል።"},{"heading":"ድጋፍ መምረጥ","body":"የሚያምኑትን ሰው ወይም የድጋፍ አገልግሎት ማነጋገር ይችላሉ። ውሳኔው የእርስዎ ነው።"}],"audio":null,"review":{"reviewer":"EchoHer content team","reviewedAt":"2026-12-05"}},
- {"id":"options-and-rights","situations":["partner","family","trusted_person","workplace_school","domestic_work_trafficking","stranger_public","online","marriage_practices","conflict"],"title":"የድጋፍ አማራጮችዎ","summary":"ድጋፍ በእርስዎ ፍጥነት እና ምርጫ ሊደረግ ይችላል።","sections":[{"heading":"መረጃ መጠየቅ","body":"ምን እንደሚከሰት እና ምን አማራጮች እንዳሉ መጀመሪያ መጠየቅ ይችላሉ።"},{"heading":"ደህንነት","body":"አስቸኳይ አደጋ ካለ 7711 ወይም 991 ይደውሉ። ይህ መረጃ የሕግ ምክር አይደለም።"}],"audio":null,"review":{"reviewer":"EchoHer content team","reviewedAt":"2026-12-05"}}
+  {
+    "id": "recognize-control",
+    "situations": [
+      "partner",
+      "domestic_work_trafficking"
+    ],
+    "title": "ጫናንና ቁጥጥርን ማወቅ",
+    "summary": "ቁጥጥር በግንኙነት ወይም በሥራ ቦታ ሊከሰት ይችላል።",
+    "sections": [
+      {
+        "heading": "በግንኙነት ውስጥ",
+        "body": "የአሁን ወይም የቀድሞ አጋርዎ ገንዘብዎን ሊቆጣጠር፣ ስልክዎን ሊፈትሽ፣ ሊያስፈራራዎ ወይም ኃይል ሊጠቀም ይችላል። ስሜታዊ፣ አካላዊ፣ ወሲባዊና የገንዘብ ጉዳት ሁሉ ትኩረት ይፈልጋሉ።"
+      },
+      {
+        "heading": "በሥራ ቦታ ወይም በሌላ ሰው ቤት",
+        "body": "አሠሪ ወይም ሥራ አስቀጣሪ ደመወዝዎን ወይም ሰነዶችዎን ሊይዝ፣ መንቀሳቀስዎን ሊገድብ ወይም ለመውጣት ሲሞክሩ ሊያስፈራራዎ ይችላል። ደህንነት ከተሰማዎት ስለ አማራጮችዎ የድጋፍ ሠራተኛን መጠየቅ ይችላሉ።"
+      }
+    ],
+    "audio": "/audio/am/recognize-control.mp3",
+    "review": null,
+    "scenarioIds": [
+      "pressure-check",
+      "check-04"
+    ]
+  },
+  {
+    "id": "people",
+    "situations": [
+      "family",
+      "trusted_person",
+      "marriage_practices"
+    ],
+    "title": "ጉዳቱ ከሚያምኑት ሰው ሲመጣ",
+    "summary": "በልጅነትዎ ይተማመኑበት የነበረ ሰውን ጨምሮ፣ ቅርብ ሰውም ሊጎዳዎት ይችላል።",
+    "sections": [
+      {
+        "heading": "አንድ ሰው ድንበርዎን ሲያልፍ",
+        "body": "ዘመድ ወይም ሌላ የሚያምኑት ሰው ያለፈቃድዎ በወሲባዊ መንገድ መንካቱ ከባድ ጉዳይ ነው። በልጅነትዎ የደረሰው ጉዳት አሁንም ትኩረት ይገባዋል። ምን ያህል መናገር እንደሚፈልጉ የሚወስኑት እርስዎ ነዎት።"
+      },
+      {
+        "heading": "ሌሎች በእርስዎ ፈንታ ሲወስኑ",
+        "body": "ያለፈቃድ ጋብቻ፣ ለጋብቻ ጠለፋ፣ የልጅነት ጋብቻ ወይም በሴት ልጅ ግርዛት ማስፈራራት ከባድ ጉዳቶች ናቸው። ዝርዝር መረጃ ከመስጠትዎ በፊት የድጋፍ ሠራተኛን ስለ ሚስጥራዊ ድጋፍ መጠየቅ ይችላሉ።"
+      }
+    ],
+    "audio": "/audio/am/people.mp3",
+    "review": null,
+    "scenarioIds": [
+      "check-02",
+      "check-07"
+    ]
+  },
+  {
+    "id": "daily",
+    "situations": [
+      "workplace_school"
+    ],
+    "title": "በሥራና በትምህርት ቦታ ትንኮሳ",
+    "summary": "ሥራ፣ ውጤት ወይም ዕድል ወሲባዊ ጫናን በመቀበል ላይ መመሥረት የለበትም።",
+    "sections": [
+      {
+        "heading": "አንድ ሰው ሥልጣኑን ሲጠቀም",
+        "body": "አስተማሪ ወይም ኃላፊ ወሲባዊ ግንኙነት ሊጠይቅ፣ የማይፈልጉትን መልዕክት ሊልክ ወይም ውጤትዎንና ሥራዎን በመጥቀስ ሊያስፈራራዎ ይችላል። ኃላፊነቱ የድርጊቱ ፈጻሚ ነው።"
+      },
+      {
+        "heading": "ሊጠይቋቸው የሚችሉ ጥያቄዎች",
+        "body": "ደህንነት ከተሰማዎት ቅሬታዎን ማን እንደሚያይና ቅሬታ ካቀረቡ ምን እንደሚከተል የድጋፍ ሠራተኛን መጠየቅ ይችላሉ።"
+      }
+    ],
+    "audio": "/audio/am/daily.mp3",
+    "review": null,
+    "scenarioIds": [
+      "check-03"
+    ]
+  },
+  {
+    "id": "digital",
+    "situations": [
+      "online"
+    ],
+    "title": "የመስመር ላይ ደህንነት፦ ፎቶ፣ ዛቻ እና ክትትል",
+    "summary": "በስልክ የሚደረግ ማስፈራራትና ቁጥጥር በዕለት ተዕለት ደህንነትዎ ላይ ተጽዕኖ ሊያሳድር ይችላል።",
+    "sections": [
+      {
+        "heading": "እንዴት ሊታይ ይችላል?",
+        "body": "አንድ ሰው የግል ፎቶዎን ለማሰራጨት ሊያስፈራራ፣ ገንዘብ ወይም ተጨማሪ ፎቶ ሊጠይቅ፣ ወይም ያለፈቃድዎ አካባቢዎን ሊከታተል ይችላል። ቀድሞ ፎቶ መላክዎ ለሌሎች እንዲያጋራ ፈቃድ አይሰጥም።"
+      },
+      {
+        "heading": "በሚመችዎት ጊዜ ድጋፍ ያግኙ",
+        "body": "ስልክዎ የሚከታተል ከመሰለዎት ቅንብሮችን ከመቀየርዎ ወይም መልዕክቶችን ከማስቀመጥዎ በፊት ለእርስዎ ደህንነት ያለውን ያስቡ። የድጋፍ ሠራተኛ አማራጮችን ሊያብራራልዎት ይችላል።"
+      }
+    ],
+    "audio": "/audio/am/digital.mp3",
+    "review": null,
+    "scenarioIds": [
+      "check-06"
+    ]
+  },
+  {
+    "id": "options-and-rights",
+    "situations": [
+      "stranger_public",
+      "conflict"
+    ],
+    "title": "በሕዝብ ቦታ ወይም በግጭት ጊዜ ከደረሰ ጉዳት በኋላ ድጋፍ ማግኘት",
+    "summary": "ጉዳቱን ያደረሰው እንግዳም ሆነ የታጠቀ ሰው ድጋፍ ይገባዎታል።",
+    "sections": [
+      {
+        "heading": "በሕዝብ ቦታ",
+        "body": "በመንገድ፣ በገበያ ወይም በትራንስፖርት ያለፈቃድ መነካት፣ ወሲባዊ ዛቻ ወይም መከተል ሊያስፈራ ይችላል። ሰውየውን ባያውቁትም ድጋፍ መፈለግ ይችላሉ።"
+      },
+      {
+        "heading": "በግጭት ወይም በመፈናቀል ጊዜ",
+        "body": "የታጠቀ ሰው ካስፈራራዎት፣ ካስገደድዎት ወይም ወሲባዊ ጥቃት ካደረሰብዎት ጥፋቱ የእርስዎ አይደለም። ደህንነትዎ ከፈቀደ፣ የጤና ወይም የድጋፍ ሠራተኛ ስለ እንክብካቤና ስለ ሚስጥራዊነት ሊያብራራልዎት ይችላል።"
+      }
+    ],
+    "audio": "/audio/am/options-and-rights.mp3",
+    "review": null,
+    "scenarioIds": [
+      "check-05",
+      "check-08"
+    ]
+  }
 ]

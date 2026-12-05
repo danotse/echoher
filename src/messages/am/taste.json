@@ -1,3 +1,12 @@
 {
-  "title": "ይሄ ትክክል ነው?"
+  "title": "ይሄ ትክክል ነው?",
+  "step": "ሁኔታ {current} ከ{total}",
+  "listen": "በ{language} ያዳምጡ",
+  "thisHasAName": "ይህ ስም አለው",
+  "talk": "ከኤኮ ጋር ይነጋገሩ",
+  "help": "ድጋፍ ያግኙ",
+  "next": "ቀጣይ ሁኔታ",
+  "finish": "ወደ ትምህርቶች ተመለስ",
+  "noAudio": "ድምፁ አልተገኘም።",
+  "backScenario": "ቀዳሚው ሁኔታ"
 }

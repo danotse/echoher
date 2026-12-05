@@ -1,1 +1,203 @@
-[{"id":"pressure-check","situations":["partner","family","trusted_person","workplace_school","domestic_work_trafficking","stranger_public","online","marriage_practices","conflict"],"title":"Filannoo dhiibbaa keessa jiru","prompt":"Namni tokko waan nageenya hin qabne sitti dirqisiisaa jira. Amma maaltu siif sirrii fakkaata?","choices":[{"label":"Yeroo fudhadhu, nama nageenya qabu yaadi","feedback":"Yeroo fudhachuu fi deeggarsa nageenya qabu filachuu dandeessa."},{"label":"Tajaajila deeggarsaa filannoowwan gaafadhu","feedback":"Tarkaanfii itti aanu murteessuu malee gaaffii gaafachuu dandeessa."},{"label":"Amma tarkaanfii fudhachuuf qophaa'aa miti","feedback":"Tole. Yeroo filatte odeeffannoo bira deebi'uu dandeessa."}],"audio":null,"review":{"reviewer":"EchoHer content team","reviewedAt":"2026-12-05"}}]
+[
+  {
+    "id": "pressure-check",
+    "situations": [
+      "partner"
+    ],
+    "title": "Miidhaa maallaqaa",
+    "prompt": "Michuun ammaa ykn duraanii mindaa koo fudhatee maal akka bitadhu murteessa.",
+    "resultTitle": "Miidhaa maallaqaa",
+    "choices": [
+      {
+        "label": "Eeyyee, na mudata",
+        "feedback": "Wanti ati ibsite xiyyeeffannoo barbaada. Balleessaan kan kee miti. Yoo nageenya sitti dhaga’ame nama amantu ykn nama deeggarsa kennu waa’ee filannoo kee gaafachuu dandeessa."
+      },
+      {
+        "label": "Yeroo tokko tokko",
+        "feedback": "Yeroo tokko tokko qofa yoo ta’es, xiyyeeffannoo barbaada. Yeroo fudhattee deeggarsa nageenya qabu filachuu dandeessa."
+      },
+      {
+        "label": "Na hin mudatu",
+        "feedback": "Si mudachuu baatus, mallattoolee miidhaa kanaa hubachuu dandeessa."
+      }
+    ],
+    "audio": "/audio/om/pressure-check.mp3",
+    "review": null
+  },
+  {
+    "id": "check-02",
+    "situations": [
+      "family",
+      "trusted_person"
+    ],
+    "title": "Miidhaa saalaa nama beekan irraa",
+    "prompt": "Firri ykn namni ani amanu amma ykn ijoollummaatti fedhii koo malee karaa saalaatiin na tuqe.",
+    "resultTitle": "Miidhaa saalaa nama beekan irraa",
+    "choices": [
+      {
+        "label": "Eeyyee, na mudata",
+        "feedback": "Wanti ati ibsite xiyyeeffannoo barbaada. Balleessaan kan kee miti. Yoo nageenya sitti dhaga’ame nama amantu ykn nama deeggarsa kennu waa’ee filannoo kee gaafachuu dandeessa."
+      },
+      {
+        "label": "Yeroo tokko tokko",
+        "feedback": "Yeroo tokko tokko qofa yoo ta’es, xiyyeeffannoo barbaada. Yeroo fudhattee deeggarsa nageenya qabu filachuu dandeessa."
+      },
+      {
+        "label": "Na hin mudatu",
+        "feedback": "Si mudachuu baatus, mallattoolee miidhaa kanaa hubachuu dandeessa."
+      }
+    ],
+    "audio": "/audio/om/check-02.mp3",
+    "review": null
+  },
+  {
+    "id": "check-03",
+    "situations": [
+      "workplace_school"
+    ],
+    "title": "Doorsisa saalaa",
+    "prompt": "Hogganaan ykn barsiisaan, gaaffii saalaa isaa fudhachuu koo irratti hojiin ykn qabxiin koo akka hundaa’u akeeka.",
+    "resultTitle": "Doorsisa saalaa",
+    "choices": [
+      {
+        "label": "Eeyyee, na mudata",
+        "feedback": "Wanti ati ibsite xiyyeeffannoo barbaada. Balleessaan kan kee miti. Yoo nageenya sitti dhaga’ame nama amantu ykn nama deeggarsa kennu waa’ee filannoo kee gaafachuu dandeessa."
+      },
+      {
+        "label": "Yeroo tokko tokko",
+        "feedback": "Yeroo tokko tokko qofa yoo ta’es, xiyyeeffannoo barbaada. Yeroo fudhattee deeggarsa nageenya qabu filachuu dandeessa."
+      },
+      {
+        "label": "Na hin mudatu",
+        "feedback": "Si mudachuu baatus, mallattoolee miidhaa kanaa hubachuu dandeessa."
+      }
+    ],
+    "audio": "/audio/om/check-03.mp3",
+    "review": null
+  },
+  {
+    "id": "check-04",
+    "situations": [
+      "domestic_work_trafficking"
+    ],
+    "title": "To’annoo fi saamicha bakka hojii",
+    "prompt": "Namni hojii manaaf na qacare sanada koo qabatee akka ani ba’uu hin dandeenye natti hima.",
+    "resultTitle": "To’annoo fi saamicha bakka hojii",
+    "choices": [
+      {
+        "label": "Eeyyee, na mudata",
+        "feedback": "Wanti ati ibsite xiyyeeffannoo barbaada. Balleessaan kan kee miti. Yoo nageenya sitti dhaga’ame nama amantu ykn nama deeggarsa kennu waa’ee filannoo kee gaafachuu dandeessa."
+      },
+      {
+        "label": "Yeroo tokko tokko",
+        "feedback": "Yeroo tokko tokko qofa yoo ta’es, xiyyeeffannoo barbaada. Yeroo fudhattee deeggarsa nageenya qabu filachuu dandeessa."
+      },
+      {
+        "label": "Na hin mudatu",
+        "feedback": "Si mudachuu baatus, mallattoolee miidhaa kanaa hubachuu dandeessa."
+      }
+    ],
+    "audio": "/audio/om/check-04.mp3",
+    "review": null
+  },
+  {
+    "id": "check-05",
+    "situations": [
+      "stranger_public"
+    ],
+    "title": "Doorsisa bakka uummataa",
+    "prompt": "Namni ani hin beekne gabaa ykn taaksii irraa na hordofee dubbii saalaa ani hin barbaadne dubbata.",
+    "resultTitle": "Doorsisa bakka uummataa",
+    "choices": [
+      {
+        "label": "Eeyyee, na mudata",
+        "feedback": "Wanti ati ibsite xiyyeeffannoo barbaada. Balleessaan kan kee miti. Yoo nageenya sitti dhaga’ame nama amantu ykn nama deeggarsa kennu waa’ee filannoo kee gaafachuu dandeessa."
+      },
+      {
+        "label": "Yeroo tokko tokko",
+        "feedback": "Yeroo tokko tokko qofa yoo ta’es, xiyyeeffannoo barbaada. Yeroo fudhattee deeggarsa nageenya qabu filachuu dandeessa."
+      },
+      {
+        "label": "Na hin mudatu",
+        "feedback": "Si mudachuu baatus, mallattoolee miidhaa kanaa hubachuu dandeessa."
+      }
+    ],
+    "audio": "/audio/om/check-05.mp3",
+    "review": null
+  },
+  {
+    "id": "check-06",
+    "situations": [
+      "online"
+    ],
+    "title": "Suuraa dhuunfaatiin doorsisuu",
+    "prompt": "Namni toora interneetii irratti suuraa dabalataa yoo hin ergine suuraa dhuunfaa koo maxxansuuf na doorsisa.",
+    "resultTitle": "Suuraa dhuunfaatiin doorsisuu",
+    "choices": [
+      {
+        "label": "Eeyyee, na mudata",
+        "feedback": "Wanti ati ibsite xiyyeeffannoo barbaada. Balleessaan kan kee miti. Yoo nageenya sitti dhaga’ame nama amantu ykn nama deeggarsa kennu waa’ee filannoo kee gaafachuu dandeessa."
+      },
+      {
+        "label": "Yeroo tokko tokko",
+        "feedback": "Yeroo tokko tokko qofa yoo ta’es, xiyyeeffannoo barbaada. Yeroo fudhattee deeggarsa nageenya qabu filachuu dandeessa."
+      },
+      {
+        "label": "Na hin mudatu",
+        "feedback": "Si mudachuu baatus, mallattoolee miidhaa kanaa hubachuu dandeessa."
+      }
+    ],
+    "audio": "/audio/om/check-06.mp3",
+    "review": null
+  },
+  {
+    "id": "check-07",
+    "situations": [
+      "marriage_practices"
+    ],
+    "title": "Heeruma dirqii, butii ykn dhaqna qabaa shamarranii",
+    "prompt": "Maatiin ykn hawaasni koo heerumuuf dhiibbaa natti godha, na butuuf ykn dhaqna na qabuuf na doorsisa.",
+    "resultTitle": "Heeruma dirqii, butii ykn dhaqna qabaa shamarranii",
+    "choices": [
+      {
+        "label": "Eeyyee, na mudata",
+        "feedback": "Wanti ati ibsite xiyyeeffannoo barbaada. Balleessaan kan kee miti. Yoo nageenya sitti dhaga’ame nama amantu ykn nama deeggarsa kennu waa’ee filannoo kee gaafachuu dandeessa."
+      },
+      {
+        "label": "Yeroo tokko tokko",
+        "feedback": "Yeroo tokko tokko qofa yoo ta’es, xiyyeeffannoo barbaada. Yeroo fudhattee deeggarsa nageenya qabu filachuu dandeessa."
+      },
+      {
+        "label": "Na hin mudatu",
+        "feedback": "Si mudachuu baatus, mallattoolee miidhaa kanaa hubachuu dandeessa."
+      }
+    ],
+    "audio": "/audio/om/check-07.mp3",
+    "review": null
+  },
+  {
+    "id": "check-08",
+    "situations": [
+      "conflict"
+    ],
+    "title": "Miidhaa saalaa yeroo walitti bu’iinsaa",
+    "prompt": "Yeroo walitti bu’iinsaa namni hidhate miidhaa saalaa akka narraan ga’u na doorsisa.",
+    "resultTitle": "Miidhaa saalaa yeroo walitti bu’iinsaa",
+    "choices": [
+      {
+        "label": "Eeyyee, na mudata",
+        "feedback": "Wanti ati ibsite xiyyeeffannoo barbaada. Balleessaan kan kee miti. Yoo nageenya sitti dhaga’ame nama amantu ykn nama deeggarsa kennu waa’ee filannoo kee gaafachuu dandeessa."
+      },
+      {
+        "label": "Yeroo tokko tokko",
+        "feedback": "Yeroo tokko tokko qofa yoo ta’es, xiyyeeffannoo barbaada. Yeroo fudhattee deeggarsa nageenya qabu filachuu dandeessa."
+      },
+      {
+        "label": "Na hin mudatu",
+        "feedback": "Si mudachuu baatus, mallattoolee miidhaa kanaa hubachuu dandeessa."
+      }
+    ],
+    "audio": "/audio/om/check-08.mp3",
+    "review": null
+  }
+]
