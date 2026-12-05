@@ -36,16 +36,22 @@ function resolve(id: string): LanguageModel {
   return openrouter(id);
 }
 
-// Gemini spends output tokens on hidden "thinking"; with the short listener budget it ran out
-// before writing any words (finish "length", empty text). Emergency mode turns thinking off
-// and allows more room in case a model ignores that. The prompt still asks for < 70 words.
+// Reasoning models spend output tokens on hidden "thinking" before any words. With the short
+// listener budget (350) google/gemini-4-hydrogen used all of it on thinking and returned no
+// text at all (finish "length"), so every reply silently came from the fallback model and the
+// fail-safe showed whenever that was slow. Its thinking cannot be disabled ("reasoning is
+// mandatory"), so we ask for low effort and allow room for thinking + the short reply.
+// The prompt still asks for under 70 words.
 const isGoogle = () => process.env.AI_PROVIDER === "google";
+const REASONING_HEADROOM = 3;
 
-function providerOptions() {
-  return isGoogle() ? { google: { thinkingConfig: { thinkingBudget: 0 } } } : undefined;
+function providerOptions(): Parameters<typeof streamText>[0]["providerOptions"] {
+  return isGoogle()
+    ? { google: { thinkingConfig: { thinkingBudget: 0 } } }
+    : { openrouter: { reasoning: { effort: "low" } } };
 }
 
-const outputCap = (base: number) => (isGoogle() ? base * 4 : base);
+const outputCap = (base: number) => base * REASONING_HEADROOM;
 
 /** Primary then fallback models for a role (just the Gemini ones when AI_PROVIDER=google). */
 function chain(role: Role): LanguageModel[] {
