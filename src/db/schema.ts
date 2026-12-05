@@ -311,6 +311,8 @@ export const story = pgTable(
     status: storyStatus("status").notNull().default("pending"),
     publishAfter: timestamp("publish_after").notNull(),
     deleteTokenHash: text("delete_token_hash").notNull(),
+    // Her choice on the share screen: "Let counselors reply".
+    counselorReplies: boolean("counselor_replies").notNull().default(true),
     createdAt: createdAt(),
   },
   (t) => [index("story_status_publish_idx").on(t.status, t.publishAfter)],

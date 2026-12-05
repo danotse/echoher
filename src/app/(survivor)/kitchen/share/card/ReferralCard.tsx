@@ -142,7 +142,7 @@ export function ReferralCard() {
   return (
     <ScreenColumn>
       <BackLink href={backHref} label={common("back")} />
-      <div className="mt-2 flex flex-col gap-1">
+      <div className="mt-2 flex flex-col gap-1 px-1.5">
         <Eyebrow tone="purple">{t("eyebrow")}</Eyebrow>
         <h1 className="font-serif text-[34px] leading-[1.05] text-fg">{t("heading")}</h1>
       </div>

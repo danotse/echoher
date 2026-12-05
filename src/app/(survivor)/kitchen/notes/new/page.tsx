@@ -1,5 +1,5 @@
-import { Screen } from "@/components/Screen";
+import { ShareStory } from "./ShareStory";
 
 export default function Page() {
-  return <Screen ns="notes" titleKey="new.title" backHref="/kitchen/notes" />;
+  return <ShareStory />;
 }

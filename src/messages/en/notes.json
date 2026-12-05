@@ -1,9 +1,73 @@
 {
   "title": "Stories",
+  "eyebrow": "From other women",
+  "heading": "You are not the only one.",
+  "storyEyebrow": "Story",
+  "sample": "Sample",
+  "anonymous": "Anonymous",
+  "minutes": "{n} min",
+  "minutesRead": "{n} min read",
+  "footnote": "Sample stories · kebele, church, iddir names removed",
+  "shareCta": "Share your story",
+  "loading": "Loading stories…",
+  "offline": "Stories need a connection. You can still read lessons offline, or call 7711 for free.",
+  "empty": "No stories yet.",
+  "mine": {
+    "title": "Your stories",
+    "note": "Only this phone can delete them. Nothing links them to you.",
+    "in_review": "In review",
+    "published": "Published",
+    "rejected": "Not published",
+    "delete": "Delete",
+    "confirm": "Delete this story and its comments for everyone?",
+    "yes": "Yes, delete",
+    "failed": "Couldn't delete it. Try again."
+  },
   "story": {
-    "title": "Story"
+    "title": "Story",
+    "removedByAi": "Names and places removed by AI",
+    "comments": "{n, plural, =0 {No comments} one {# comment} other {# comments}}",
+    "reviewed": "reviewed before they appear",
+    "counselor": "Counselor {initial}.",
+    "counselorBadge": "Counselor",
+    "write": "Write something kind…",
+    "post": "Post",
+    "posting": "Checking…",
+    "blocked": "This comment wasn't posted.",
+    "blockedFallback": "It couldn't be reviewed right now, so it wasn't posted. Try again later.",
+    "failed": "Not posted. Try again.",
+    "sampleClosed": "This is a sample story, so comments are closed.",
+    "notFound": "This story isn't available.",
+    "loading": "Loading the story…"
   },
   "new": {
-    "title": "Share a story"
+    "title": "Share a story",
+    "eyebrow": "Share your story",
+    "heading": "Tell it your way.",
+    "placeholder": "Write what you want other women to know. Echo will take out names and places before anyone sees it.",
+    "check": "Check with Echo",
+    "checking": "Echo is reading…",
+    "removed": "Echo removed {n, plural, =0 {no details} one {# detail} other {# details}}",
+    "nothingRemoved": "Echo found nothing that could identify you. Read it once more before sending.",
+    "edit": "Edit",
+    "replies": "Let counselors reply",
+    "send": "Send for review",
+    "sending": "Sending…",
+    "tooShort": "Write a little more (at least 20 characters).",
+    "cleanFailed": "Echo couldn't check it right now. Nothing was shared. Try again in a moment.",
+    "sendFailed": "It didn't send. Nothing was shared. Try again.",
+    "sent": {
+      "eyebrow": "Sent for review",
+      "title": "Thank you for sharing.",
+      "body": "It will appear in 30 to 120 minutes, so nobody can match the time to you. Only this phone can delete it, from Your stories.",
+      "done": "Back to stories"
+    },
+    "markers": {
+      "place": "Kebele or woreda number",
+      "phone": "Phone number",
+      "email": "Email",
+      "link": "Link",
+      "name": "Name"
+    }
   }
 }

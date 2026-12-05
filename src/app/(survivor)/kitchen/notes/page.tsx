@@ -1,5 +1,5 @@
-import { Screen } from "@/components/Screen";
+import { StoriesScreen } from "./StoriesScreen";
 
 export default function Page() {
-  return <Screen ns="notes" backHref="/kitchen" />;
+  return <StoriesScreen />;
 }
