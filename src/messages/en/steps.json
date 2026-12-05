@@ -1,3 +1,32 @@
 {
-  "title": "Step by step"
+  "title": "Step by step",
+  "eyebrow": "Your path",
+  "tabs": "Choose a path",
+  "here": "You are here",
+  "done": "Done",
+  "upcoming": "Upcoming",
+  "review": "Review my referral card",
+  "find": "Find a service",
+  "updated": "Last updated {date}",
+  "unavailable": "Referral status is unavailable. You can still read the steps.",
+  "stale": "Last known status · {date}",
+  "accepted": "Referral received",
+  "sent": "Awaiting a reply",
+  "meeting_booked": "Meeting booked",
+  "completed": "Referral complete",
+  "declined": "Referral declined",
+  "withdrawn": "Referral withdrawn",
+  "proposed": "Waiting for your approval",
+  "disclaimer": "Information, not legal advice.",
+  "showAll": "Guides for every situation",
+  "emergency": "Find help now",
+  "paths": {
+    "legal": "Legal",
+    "health": "Health",
+    "safety": "Leaving safely",
+    "police": "Police",
+    "work": "Workplace or school",
+    "office": "Women’s affairs office",
+    "digital": "Online abuse"
+  }
 }

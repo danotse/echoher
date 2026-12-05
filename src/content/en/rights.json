@@ -1,0 +1,39 @@
+{
+  "situations": [
+    "partner",
+    "family",
+    "trusted_person",
+    "workplace_school",
+    "domestic_work_trafficking",
+    "stranger_public",
+    "online",
+    "marriage_practices",
+    "conflict"
+  ],
+  "eyebrow": "What the law says",
+  "title": "The honest version.",
+  "intro": "Laws and official procedures have limits. A lawyer can explain which rules apply to your situation.",
+  "itemsTitle": "What Ethiopian law covers",
+  "items": [
+    "Violence that injures a spouse or cohabiting partner",
+    "Abduction for marriage",
+    "Early marriage: the federal minimum is generally 18",
+    "Female genital mutilation (FGM)"
+  ],
+  "extra": {
+    "label": "Where it falls short",
+    "title": "The federal rape provision is written for acts outside marriage.",
+    "body": "Forced sex within marriage causes harm. You can still ask a health worker or a legal adviser about options that may apply to you."
+  },
+  "review": null,
+  "sources": [
+    {
+      "title": "Federal Criminal Code, Proclamation 414/2004, Articles 564–566, 587, 620 and 648",
+      "url": "https://www.ecoi.net/en/file/local/1193932/1504_1227611462_criminal-code-of-the-federal-democratic-republic-of-ethiopia-2004.pdf"
+    },
+    {
+      "title": "Revised Family Code, Proclamation 213/2000, Articles 6–7",
+      "url": "https://www.refworld.org/legal/legislation/natlegbod/2000/73176"
+    }
+  ]
+}

@@ -1,9 +1,484 @@
 [
- {"id":"demo-family-support","type":"family_support","region":"Demo region","city":"Demo city","name":{"am":"የሙከራ የቤተሰብ ድጋፍ","om":"Deeggarsa maatii fakkeenyaa","en":"Demo family support"},"phone":null,"hours":"Demo data only","isFree":true,"languages":["am","om","en"],"accessibility":"Demo entry; verify details before relying on it","verifiedAt":null,"situations":["partner","family","trusted_person"]},
- {"id":"demo-workplace-support","type":"workplace_school","region":"Demo region","city":"Demo city","name":{"am":"የሙከራ የሥራ ወይም ትምህርት ድጋፍ","om":"Deeggarsa hojii ykn barnootaa fakkeenyaa","en":"Demo workplace or school support"},"phone":null,"hours":"Demo data only","isFree":true,"languages":["am","om","en"],"accessibility":"Demo entry; verify details before relying on it","verifiedAt":null,"situations":["workplace_school"]},
- {"id":"demo-domestic-work-support","type":"domestic_work_trafficking","region":"Demo region","city":"Demo city","name":{"am":"የሙከራ የሠራተኛ ድጋፍ","om":"Deeggarsa hojjettootaa fakkeenyaa","en":"Demo worker support"},"phone":null,"hours":"Demo data only","isFree":true,"languages":["am","om","en"],"accessibility":"Demo entry; verify details before relying on it","verifiedAt":null,"situations":["domestic_work_trafficking"]},
- {"id":"demo-public-safety","type":"public_safety","region":"Demo region","city":"Demo city","name":{"am":"የሙከራ የሕዝብ ቦታ ድጋፍ","om":"Deeggarsa nageenya bakka uummataa fakkeenyaa","en":"Demo public safety support"},"phone":null,"hours":"Demo data only","isFree":true,"languages":["am","om","en"],"accessibility":"Demo entry; verify details before relying on it","verifiedAt":null,"situations":["stranger_public"]},
- {"id":"demo-online-safety","type":"online_safety","region":"Demo region","city":"Demo city","name":{"am":"የሙከራ የመስመር ላይ ደህንነት ድጋፍ","om":"Deeggarsa nageenya interneetii fakkeenyaa","en":"Demo online safety support"},"phone":null,"hours":"Demo data only","isFree":true,"languages":["am","om","en"],"accessibility":"Demo entry; verify details before relying on it","verifiedAt":null,"situations":["online"]},
- {"id":"demo-marriage-practices","type":"marriage_practices","region":"Demo region","city":"Demo city","name":{"am":"የሙከራ የቤተሰብ ድጋፍ","om":"Deeggarsa maatii fakkeenyaa","en":"Demo family support"},"phone":null,"hours":"Demo data only","isFree":true,"languages":["am","om","en"],"accessibility":"Demo entry; verify details before relying on it","verifiedAt":null,"situations":["marriage_practices"]},
- {"id":"demo-conflict-support","type":"conflict_support","region":"Demo region","city":"Demo city","name":{"am":"የሙከራ የግጭት ድጋፍ","om":"Deeggarsa walitti bu'iinsaa fakkeenyaa","en":"Demo conflict support"},"phone":null,"hours":"Demo data only","isFree":true,"languages":["am","om","en"],"accessibility":"Demo entry; verify details before relying on it","verifiedAt":null,"situations":["conflict"]}
+  {
+    "id": "demo-legal",
+    "type": "legal",
+    "region": "Oromia",
+    "city": "Adama",
+    "area": "adama",
+    "name": {
+      "en": "Legal aid desk",
+      "am": "የሕግ እርዳታ ዴስክ",
+      "om": "Waajjira gargaarsa seeraa"
+    },
+    "description": {
+      "en": "Ask about legal options",
+      "am": "ስለ ሕጋዊ አማራጮች ይጠይቁ",
+      "om": "Waa’ee filannoo seeraa gaafadhu"
+    },
+    "phone": null,
+    "hours": "Demo data only",
+    "isFree": true,
+    "languages": [
+      "am",
+      "om",
+      "en"
+    ],
+    "accessibility": "Demo entry",
+    "verifiedAt": "2026-11-19T09:00:00.000Z",
+    "situations": [
+      "partner",
+      "family",
+      "trusted_person",
+      "workplace_school",
+      "domestic_work_trafficking",
+      "stranger_public",
+      "online",
+      "marriage_practices",
+      "conflict"
+    ],
+    "categories": [
+      "legal"
+    ],
+    "journey": "legal",
+    "distanceKm": {
+      "adama": 1.2
+    }
+  },
+  {
+    "id": "demo-health",
+    "type": "health",
+    "region": "Oromia",
+    "city": "Adama",
+    "area": "adama",
+    "name": {
+      "en": "One-stop centre",
+      "am": "ሁሉን አቀፍ የድጋፍ ማዕከል",
+      "om": "Giddugala deeggarsa bakka tokkoo"
+    },
+    "description": {
+      "en": "Health care and support in one place",
+      "am": "ሕክምናና ድጋፍ በአንድ ቦታ",
+      "om": "Kunuunsa fayyaa fi deeggarsa bakka tokkotti"
+    },
+    "phone": null,
+    "hours": "Demo data only",
+    "isFree": true,
+    "languages": [
+      "am",
+      "om",
+      "en"
+    ],
+    "accessibility": "Demo entry",
+    "verifiedAt": "2026-11-18T09:00:00.000Z",
+    "situations": [
+      "partner",
+      "family",
+      "trusted_person",
+      "stranger_public",
+      "conflict"
+    ],
+    "categories": [
+      "health",
+      "legal",
+      "shelter"
+    ],
+    "journey": "health",
+    "distanceKm": {
+      "adama": 3
+    }
+  },
+  {
+    "id": "demo-family-support",
+    "type": "family_support",
+    "region": "Oromia",
+    "city": "Adama",
+    "area": "adama",
+    "name": {
+      "en": "Counseling service",
+      "am": "የምክር አገልግሎት",
+      "om": "Tajaajila gorsaa"
+    },
+    "description": {
+      "en": "Someone to talk it through with",
+      "am": "የሚያዳምጥዎት ሰው",
+      "om": "Nama si dhaggeeffatu"
+    },
+    "phone": null,
+    "hours": "Demo data only",
+    "isFree": true,
+    "languages": [
+      "am",
+      "om",
+      "en"
+    ],
+    "accessibility": "Demo entry",
+    "verifiedAt": "2026-11-17T09:00:00.000Z",
+    "situations": [
+      "partner",
+      "family",
+      "trusted_person"
+    ],
+    "categories": [
+      "support"
+    ],
+    "journey": "safety",
+    "distanceKm": {}
+  },
+  {
+    "id": "demo-marriage-practices",
+    "type": "marriage_practices",
+    "region": "Oromia",
+    "city": "Adama",
+    "area": "adama",
+    "name": {
+      "en": "Women and children’s affairs desk",
+      "am": "የሴቶችና የሕፃናት ጉዳይ ዴስክ",
+      "om": "Waajjira dhimma dubartootaa fi daa’immanii"
+    },
+    "description": {
+      "en": "Ask about local protection and support",
+      "am": "ስለ አካባቢው ጥበቃና ድጋፍ ይጠይቁ",
+      "om": "Waa’ee eegumsaa fi deeggarsa naannoo gaafadhu"
+    },
+    "phone": null,
+    "hours": "Demo data only",
+    "isFree": true,
+    "languages": [
+      "am",
+      "om",
+      "en"
+    ],
+    "accessibility": "Demo entry",
+    "verifiedAt": "2026-11-16T09:00:00.000Z",
+    "situations": [
+      "marriage_practices",
+      "family",
+      "trusted_person"
+    ],
+    "categories": [
+      "office",
+      "child"
+    ],
+    "journey": "office",
+    "distanceKm": {
+      "adama": 2
+    }
+  },
+  {
+    "id": "demo-shelter",
+    "type": "shelter",
+    "region": "Oromia",
+    "city": "Adama",
+    "area": "adama",
+    "name": {
+      "en": "Shelter intake service",
+      "am": "የመጠለያ ድጋፍ",
+      "om": "Tajaajila bakka qubannaa"
+    },
+    "description": {
+      "en": "Ask about a safe place to stay",
+      "am": "ደህንነት ስላለው የማረፊያ ቦታ ይጠይቁ",
+      "om": "Waa’ee bakka nageenya qabu itti turan gaafadhu"
+    },
+    "phone": null,
+    "hours": "Demo data only",
+    "isFree": true,
+    "languages": [
+      "am",
+      "om",
+      "en"
+    ],
+    "accessibility": "Demo entry",
+    "verifiedAt": null,
+    "situations": [
+      "partner",
+      "family",
+      "domestic_work_trafficking",
+      "marriage_practices",
+      "conflict"
+    ],
+    "categories": [
+      "shelter"
+    ],
+    "journey": "safety",
+    "distanceKm": {}
+  },
+  {
+    "id": "demo-workplace-support",
+    "type": "workplace_school",
+    "region": "Oromia",
+    "city": "Adama",
+    "area": "adama",
+    "name": {
+      "en": "Work and school support desk",
+      "am": "የሥራና ትምህርት ድጋፍ ዴስክ",
+      "om": "Waajjira deeggarsa hojii fi barnootaa"
+    },
+    "description": {
+      "en": "Ask about harassment reporting and support",
+      "am": "ስለ ትንኮሳ ሪፖርትና ድጋፍ ይጠይቁ",
+      "om": "Waa’ee gabaasa doorsisaa fi deeggarsaa gaafadhu"
+    },
+    "phone": null,
+    "hours": "Demo data only",
+    "isFree": true,
+    "languages": [
+      "am",
+      "om",
+      "en"
+    ],
+    "accessibility": "Demo entry",
+    "verifiedAt": null,
+    "situations": [
+      "workplace_school"
+    ],
+    "categories": [
+      "work"
+    ],
+    "journey": "work",
+    "distanceKm": {
+      "adama": 2.4
+    }
+  },
+  {
+    "id": "demo-domestic-work-support",
+    "type": "domestic_work_trafficking",
+    "region": "Addis Ababa",
+    "city": "Addis Ababa",
+    "area": "addis",
+    "name": {
+      "en": "Returnee and migrant support desk",
+      "am": "የተመላሾችና ስደተኞች ድጋፍ ዴስክ",
+      "om": "Waajjira deeggarsa deebi’anii fi godaantotaa"
+    },
+    "description": {
+      "en": "Support after exploitation or an unsafe return",
+      "am": "ከብዝበዛ ወይም አደጋ ካለበት መመለስ በኋላ ድጋፍ",
+      "om": "Saamicha ykn deebi’uu balaa qabu booda deeggarsa"
+    },
+    "phone": null,
+    "hours": "Demo data only",
+    "isFree": true,
+    "languages": [
+      "am",
+      "om",
+      "en"
+    ],
+    "accessibility": "Demo entry",
+    "verifiedAt": null,
+    "situations": [
+      "domestic_work_trafficking",
+      "conflict"
+    ],
+    "categories": [
+      "migrant",
+      "support"
+    ],
+    "journey": "safety",
+    "distanceKm": {
+      "addis": 3.1
+    }
+  },
+  {
+    "id": "demo-public-safety",
+    "type": "public_safety",
+    "region": "Oromia",
+    "city": "Adama",
+    "area": "adama",
+    "name": {
+      "en": "Police support desk",
+      "am": "የፖሊስ ድጋፍ ዴስክ",
+      "om": "Waajjira deeggarsa poolisii"
+    },
+    "description": {
+      "en": "Ask what making a report may involve",
+      "am": "ሪፖርት ማድረግ ምን እንደሚጠይቅ ይጠይቁ",
+      "om": "Gabaasa dhiheessuun maal akka gaafatu gaafadhu"
+    },
+    "phone": null,
+    "hours": "Demo data only",
+    "isFree": true,
+    "languages": [
+      "am",
+      "om",
+      "en"
+    ],
+    "accessibility": "Demo entry",
+    "verifiedAt": null,
+    "situations": [
+      "stranger_public",
+      "marriage_practices",
+      "partner"
+    ],
+    "categories": [
+      "police"
+    ],
+    "journey": "police",
+    "distanceKm": {
+      "adama": 1.8
+    }
+  },
+  {
+    "id": "demo-online-safety",
+    "type": "online_safety",
+    "region": "Addis Ababa",
+    "city": "Addis Ababa",
+    "area": "addis",
+    "name": {
+      "en": "Digital support desk",
+      "am": "የዲጂታል ድጋፍ ዴስክ",
+      "om": "Waajjira deeggarsa dijitaalaa"
+    },
+    "description": {
+      "en": "Support for online threats and harassment",
+      "am": "ለመስመር ላይ ዛቻና ትንኮሳ ድጋፍ",
+      "om": "Doorsisaa fi jeequmsa interneetiif deeggarsa"
+    },
+    "phone": null,
+    "hours": "Demo data only",
+    "isFree": true,
+    "languages": [
+      "am",
+      "om",
+      "en"
+    ],
+    "accessibility": "Demo entry",
+    "verifiedAt": null,
+    "situations": [
+      "online"
+    ],
+    "categories": [
+      "digital",
+      "support"
+    ],
+    "journey": "digital",
+    "distanceKm": {}
+  },
+  {
+    "id": "demo-conflict-support",
+    "type": "conflict_support",
+    "region": "Addis Ababa",
+    "city": "Addis Ababa",
+    "area": "addis",
+    "name": {
+      "en": "Care after conflict or displacement",
+      "am": "ከግጭት ወይም መፈናቀል በኋላ እንክብካቤ",
+      "om": "Kunuunsa walitti bu’iinsa ykn buqqa’insa boodaa"
+    },
+    "description": {
+      "en": "Ask about care and local support",
+      "am": "ስለ እንክብካቤና አካባቢያዊ ድጋፍ ይጠይቁ",
+      "om": "Waa’ee kunuunsaa fi deeggarsa naannoo gaafadhu"
+    },
+    "phone": null,
+    "hours": "Demo data only",
+    "isFree": true,
+    "languages": [
+      "am",
+      "om",
+      "en"
+    ],
+    "accessibility": "Demo entry",
+    "verifiedAt": null,
+    "situations": [
+      "conflict",
+      "stranger_public"
+    ],
+    "categories": [
+      "health",
+      "support"
+    ],
+    "journey": "health",
+    "distanceKm": {
+      "addis": 4
+    }
+  },
+  {
+    "id": "demo-disability",
+    "type": "disability",
+    "region": "Addis Ababa",
+    "city": "Addis Ababa",
+    "area": "addis",
+    "name": {
+      "en": "Disability support organisation",
+      "am": "የአካል ጉዳተኞች ድጋፍ ድርጅት",
+      "om": "Dhaabbata deeggarsa namoota qaama miidhamtootaa"
+    },
+    "description": {
+      "en": "Ask about accessible services or communication support",
+      "am": "ስለ ተደራሽ አገልግሎት ወይም የመግባቢያ ድጋፍ ይጠይቁ",
+      "om": "Waa’ee tajaajila dhaqqabamaa ykn deeggarsa qunnamtii gaafadhu"
+    },
+    "phone": null,
+    "hours": "Demo data only",
+    "isFree": true,
+    "languages": [
+      "am",
+      "om",
+      "en"
+    ],
+    "accessibility": "Demo entry",
+    "verifiedAt": null,
+    "situations": [
+      "partner",
+      "family",
+      "trusted_person",
+      "workplace_school",
+      "domestic_work_trafficking",
+      "stranger_public",
+      "online",
+      "marriage_practices",
+      "conflict"
+    ],
+    "categories": [
+      "disability",
+      "support"
+    ],
+    "journey": "office",
+    "distanceKm": {
+      "addis": 2.6
+    }
+  },
+  {
+    "id": "demo-child",
+    "type": "child",
+    "region": "Addis Ababa",
+    "city": "Addis Ababa",
+    "area": "addis",
+    "name": {
+      "en": "Child protection desk",
+      "am": "የሕፃናት ጥበቃ ዴስክ",
+      "om": "Waajjira eegumsa daa’immanii"
+    },
+    "description": {
+      "en": "Ask about support for children and teenagers",
+      "am": "ለሕፃናትና ለታዳጊዎች ስለሚገኝ ድጋፍ ይጠይቁ",
+      "om": "Waa’ee deeggarsa daa’immanii fi dargaggoota gaafadhu"
+    },
+    "phone": null,
+    "hours": "Demo data only",
+    "isFree": true,
+    "languages": [
+      "am",
+      "om",
+      "en"
+    ],
+    "accessibility": "Demo entry",
+    "verifiedAt": null,
+    "situations": [
+      "family",
+      "trusted_person",
+      "workplace_school",
+      "marriage_practices",
+      "online"
+    ],
+    "categories": [
+      "child",
+      "office"
+    ],
+    "journey": "office",
+    "distanceKm": {
+      "addis": 1.7
+    }
+  }
 ]

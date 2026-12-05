@@ -1,0 +1,31 @@
+{
+  "situations": [
+    "partner",
+    "family",
+    "marriage_practices"
+  ],
+  "eyebrow": "Before an elders’ meeting",
+  "title": "You can listen. You can also say no.",
+  "intro": "Here are some things you can think about before a meeting.",
+  "itemsTitle": "Questions and choices in the room",
+  "items": [
+    "You can say you do not agree to reconciliation.",
+    "You can ask to postpone the meeting.",
+    "If an agreement is proposed, ask a legal adviser what it would mean before you decide."
+  ],
+  "extra": {
+    "label": "What you can ask for",
+    "title": "Requests you could bring",
+    "prompts": [
+      "My earnings back",
+      "Time apart",
+      "Stay with someone I trust",
+      "Advice about my children"
+    ]
+  },
+  "advocate": {
+    "label": "Support at the meeting",
+    "title": "Ask someone you trust to come with you"
+  },
+  "review": null
+}

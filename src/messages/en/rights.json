@@ -1,3 +1,7 @@
 {
-  "title": "Your rights"
+  "title": "Your rights",
+  "find": "See who can help",
+  "disclaimer": "Not legal advice.",
+  "reviewed": "Reviewed by {reviewer} · {date}",
+  "pending": "Legal and translation review pending."
 }

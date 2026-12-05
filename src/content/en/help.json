@@ -1,0 +1,20 @@
+{
+  "hotline": {
+    "label": "Toll-free national helpline",
+    "languages": "Amharic · Afaan Oromo · Tigrinya"
+  },
+  "featured": [
+    {
+      "serviceId": "demo-legal",
+      "label": "Legal aid"
+    },
+    {
+      "serviceId": "demo-family-support",
+      "label": "Support"
+    },
+    {
+      "serviceId": "demo-health",
+      "label": "Care"
+    }
+  ]
+}

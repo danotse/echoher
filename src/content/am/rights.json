@@ -1,0 +1,39 @@
+{
+  "situations": [
+    "partner",
+    "family",
+    "trusted_person",
+    "workplace_school",
+    "domestic_work_trafficking",
+    "stranger_public",
+    "online",
+    "marriage_practices",
+    "conflict"
+  ],
+  "eyebrow": "ሕጉ ምን ይላል?",
+  "title": "ሕጉን በግልጽ።",
+  "intro": "ሕጎችና ይፋዊ ሂደቶች ገደብ አላቸው። በሁኔታዎ ላይ የሚተገበረውን ደንብ የሕግ ባለሙያ ሊያብራራልዎት ይችላል።",
+  "itemsTitle": "የኢትዮጵያ ሕግ የሚመለከታቸው ጉዳዮች",
+  "items": [
+    "የትዳር አጋርን ወይም አብሮ የሚኖርን ሰው የሚጎዳ ጥቃት",
+    "ለጋብቻ መጥለፍ",
+    "ያለዕድሜ ጋብቻ፦ በፌዴራል ሕጉ ዝቅተኛው ዕድሜ በአጠቃላይ 18 ነው",
+    "የሴት ልጅ ግርዛት"
+  ],
+  "extra": {
+    "label": "ሕጉ የሚገደብበት",
+    "title": "የፌዴራል ሕጉ የአስገድዶ መድፈር ድንጋጌ ከጋብቻ ውጭ በሚፈጸም ድርጊት ላይ ያተኩራል።",
+    "body": "በጋብቻ ውስጥ የግዳጅ ወሲብ ጉዳት ነው። ስለ አማራጮችዎ የጤና ባለሙያን ወይም የሕግ አማካሪን መጠየቅ ይችላሉ።"
+  },
+  "review": null,
+  "sources": [
+    {
+      "title": "Federal Criminal Code, Proclamation 414/2004, Articles 564–566, 587, 620 and 648",
+      "url": "https://www.ecoi.net/en/file/local/1193932/1504_1227611462_criminal-code-of-the-federal-democratic-republic-of-ethiopia-2004.pdf"
+    },
+    {
+      "title": "Revised Family Code, Proclamation 213/2000, Articles 6–7",
+      "url": "https://www.refworld.org/legal/legislation/natlegbod/2000/73176"
+    }
+  ]
+}

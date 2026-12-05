@@ -1,0 +1,31 @@
+{
+  "situations": [
+    "partner",
+    "family",
+    "marriage_practices"
+  ],
+  "eyebrow": "Walgahii jaarsolii dura",
+  "title": "Dhaggeeffachuu dandeessa. Lakki jechuu ni dandeessa.",
+  "intro": "Waan walgahii dura yaaduu dandeessu tokko tokko.",
+  "itemsTitle": "Gaaffii fi filannoo walgahii keessatti",
+  "items": [
+    "Araara irratti walii hin galle jechuu dandeessa.",
+    "Walgahiin akka yeroo biraatti darbu gaafachuu dandeessa.",
+    "Yoo waliigalteen dhihaate, murteessuu kee dura hiika isaa gorsaa seeraa gaafadhu."
+  ],
+  "extra": {
+    "label": "Waan gaafachuu dandeessu",
+    "title": "Gaaffii dhiheessuu dandeessu",
+    "prompts": [
+      "Galiin koo akka naaf deebi’u",
+      "Yeroo adda turuu",
+      "Nama amanu bira turuu",
+      "Waa’ee ijoollee koo gorsa argachuu"
+    ]
+  },
+  "advocate": {
+    "label": "Deeggarsa walgahii irratti",
+    "title": "Nama amantu akka si wajjin dhufu gaafadhu"
+  },
+  "review": null
+}
