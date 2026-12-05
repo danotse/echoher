@@ -1,4 +1,4 @@
-import { desc, eq, sql } from "drizzle-orm";
+import { and, desc, eq, sql } from "drizzle-orm";
 import { services } from "@/content";
 import { journeyIdSchema } from "@/content/schema";
 import { db } from "@/db";
@@ -26,13 +26,13 @@ export async function GET(request: Request) {
       type: service.type,
     }).from(referral)
       .innerJoin(service, eq(referral.serviceId, service.id))
-      .where(eq(referral.survivorUserId, session.user.id))
+      .where(and(eq(referral.survivorUserId, session.user.id), eq(referral.kind, "referral")))
       .orderBy(desc(sql`${referral.expiresAt} > (clock_timestamp() AT TIME ZONE 'UTC')`),
         desc(referral.createdAt), desc(referral.id));
 
     const journeys: ReferralSnapshot["journeys"] = {};
     for (const row of rows) {
-      const journey = byService.get(row.serviceId) ?? journeyIdSchema.safeParse(row.type).data;
+      const journey = (row.serviceId ? byService.get(row.serviceId) : undefined) ?? journeyIdSchema.safeParse(row.type).data;
       if (journey && !journeys[journey]) {
         journeys[journey] = { referralId: row.referralId, status: row.status, expiresAt: row.expiresAt.toISOString() };
       }

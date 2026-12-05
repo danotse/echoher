@@ -1,4 +1,4 @@
-import { and, desc, eq, inArray, max } from "drizzle-orm";
+import { and, desc, eq, inArray, max, isNotNull } from "drizzle-orm";
 import { NextResponse } from "next/server";
 import { db } from "@/db";
 import { referral, referralMessage } from "@/db/schema";
@@ -24,7 +24,8 @@ export async function GET(request: Request) {
       proposedSummary: referral.proposedSummary,
     })
     .from(referral)
-    .where(eq(referral.survivorUserId, session.user.id))
+    // Service referrals only; her Secure Reports are listed by /api/reports/mine.
+    .where(and(eq(referral.survivorUserId, session.user.id), eq(referral.kind, "referral"), isNotNull(referral.serviceId)))
     .orderBy(desc(referral.createdAt))
     .limit(20);
 
@@ -41,7 +42,7 @@ export async function GET(request: Request) {
   const body: ListMyReferralsResponse = {
     referrals: rows.map((r) => ({
       referralId: r.id,
-      serviceId: r.serviceId,
+      serviceId: r.serviceId ?? "",
       status: r.status,
       expiresAt: r.expiresAt.toISOString(),
       createdAt: r.createdAt.toISOString(),

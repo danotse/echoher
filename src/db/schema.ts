@@ -41,12 +41,35 @@ export const referralStatus = pgEnum("referral_status", [
   "proposed",
   "sent",
   "accepted",
+  "in_progress",
   "meeting_booked",
   "completed",
   "declined",
   "withdrawn",
 ]);
 export const referralSender = pgEnum("referral_sender", ["survivor", "provider"]);
+// Secure Report (kind = "report") lives in the referral table next to service referrals.
+export const referralKind = pgEnum("referral_kind", ["referral", "report"]);
+export const organizationType = pgEnum("organization_type", [
+  "counseling",
+  "legal_aid",
+  "one_stop_centre",
+  "womens_affairs",
+  "hotline",
+]);
+export const referralEventStatus = pgEnum("referral_event_status", [
+  "sent",
+  "delivered",
+  "opened",
+  "accepted",
+  "declined",
+  "in_progress",
+  "meeting_booked",
+  "completed",
+  "withdrawn",
+  "overdue",
+]);
+export const eventActorRole = pgEnum("event_actor_role", ["survivor", "provider", "counselor", "admin", "system"]);
 export const storyStatus = pgEnum("story_status", ["pending", "published", "rejected"]);
 export const commentAuthorRole = pgEnum("comment_author_role", ["community", "counselor"]);
 export const commentStatus = pgEnum("comment_status", ["pending", "published", "rejected"]);
@@ -54,6 +77,22 @@ export const commentStatus = pgEnum("comment_status", ["pending", "published", "
 // ---------------------------------------------------------------------------
 // Better Auth (core + anonymous, username, admin plugins)
 // ---------------------------------------------------------------------------
+
+export type LocalizedText = { am?: string; om?: string; en?: string };
+
+// ---------------------------------------------------------------------------
+// Organizations that receive reports and referrals (legal aid, one-stop centres, ...)
+// ---------------------------------------------------------------------------
+
+export const organization = pgTable("organization", {
+  id: id(),
+  name: jsonb("name").$type<LocalizedText>().notNull(),
+  type: organizationType("type").notNull(),
+  verified: boolean("verified").notNull().default(false),
+  /** A demo partner (e.g. 7711 in the hackathon demo): shown with a "Demo" badge. */
+  isDemo: boolean("is_demo").notNull().default(false),
+  createdAt: createdAt(),
+});
 
 export const user = pgTable("user", {
   id: text("id").primaryKey(),
@@ -75,6 +114,8 @@ export const user = pgTable("user", {
   banned: boolean("banned").default(false),
   banReason: text("ban_reason"),
   banExpires: timestamp("ban_expires"),
+  // Staff only: the organization a provider works for (counselors and admins may have none).
+  organizationId: text("organization_id").references(() => organization.id, { onDelete: "set null" }),
 });
 
 export const session = pgTable(
@@ -216,7 +257,6 @@ export const counselorAccessLog = pgTable(
 // Directory + referrals
 // ---------------------------------------------------------------------------
 
-export type LocalizedText = { am?: string; om?: string; en?: string };
 
 export const service = pgTable(
   "service",
@@ -250,9 +290,13 @@ export const referral = pgTable(
     // A counselor's suggested summary while status = proposed; nulled when she approves
     // (her approved card carries it, encrypted). Never holds her name or contact details.
     proposedSummary: text("proposed_summary"),
-    serviceId: text("service_id")
-      .notNull()
-      .references(() => service.id),
+    // Service referrals point at a directory service; reports point at an organization.
+    kind: referralKind("kind").notNull().default("referral"),
+    serviceId: text("service_id").references(() => service.id),
+    recipientOrganizationId: text("recipient_organization_id").references(() => organization.id),
+    // Reports only: her answers, AES-GCM encrypted at rest with REPORT_ENCRYPTION_KEY
+    // (lib/report/seal.ts). Nulled when she withdraws, so the organization loses access.
+    sealedPayload: text("sealed_payload"),
     survivorUserId: text("survivor_user_id").references(() => user.id, { onDelete: "cascade" }),
     proposedByCounselorId: text("proposed_by_counselor_id").references(() => user.id, {
       onDelete: "set null",
@@ -265,6 +309,7 @@ export const referral = pgTable(
   (t) => [
     uniqueIndex("referral_code_hash_idx").on(t.codeHash),
     index("referral_survivor_idx").on(t.survivorUserId),
+    index("referral_recipient_idx").on(t.recipientOrganizationId, t.kind),
   ],
 );
 
@@ -333,4 +378,29 @@ export const comment = pgTable(
     createdAt: createdAt(),
   },
   (t) => [index("comment_story_idx").on(t.storyId, t.createdAt)],
+);
+
+// ---------------------------------------------------------------------------
+// Report / referral timeline she can see (sent → delivered → opened → ... → completed)
+// ---------------------------------------------------------------------------
+
+export const referralEvent = pgTable(
+  "referral_event",
+  {
+    id: integer("id").primaryKey().generatedAlwaysAsIdentity(),
+    referralId: text("referral_id")
+      .notNull()
+      .references(() => referral.id, { onDelete: "cascade" }),
+    status: referralEventStatus("status").notNull(),
+    at: timestamp("at").notNull().defaultNow(),
+    actorRole: eventActorRole("actor_role").notNull(),
+    organizationId: text("organization_id").references(() => organization.id, { onDelete: "set null" }),
+    /** Short code only (e.g. a decline reason id). Never her words or identity. */
+    note: text("note"),
+    /** When declining: another organization the provider suggests to her. */
+    suggestedOrganizationId: text("suggested_organization_id").references(() => organization.id, {
+      onDelete: "set null",
+    }),
+  },
+  (t) => [index("referral_event_referral_idx").on(t.referralId, t.id)],
 );

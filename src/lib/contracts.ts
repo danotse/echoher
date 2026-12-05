@@ -183,6 +183,7 @@ export const ReferralStatusSchema = z.enum([
   "proposed",
   "sent",
   "accepted",
+  "in_progress",
   "meeting_booked",
   "completed",
   "declined",
@@ -549,3 +550,152 @@ export const CounselorConversationSchema = z.object({
   lastActivityAt: z.iso.datetime(),
 });
 export type CounselorConversation = z.infer<typeof CounselorConversationSchema>;
+
+// ---------------------------------------------------------------------------
+// Secure Report (kind = "report" in the referral table)
+// No name, phone, address or vault contents: see NOTE(safety-conflict) in lib/report/server.ts.
+// ---------------------------------------------------------------------------
+
+export const ETHIOPIAN_REGIONS = [
+  "addis_ababa", "afar", "amhara", "benishangul_gumuz", "central_ethiopia", "dire_dawa", "gambela",
+  "harari", "oromia", "sidama", "somali", "south_ethiopia", "south_west_ethiopia", "tigray",
+] as const;
+export const RegionSchema = z.enum(ETHIOPIAN_REGIONS);
+
+export const ReportWhenSchema = z.enum(["today", "this_week", "this_month", "longer_ago", "ongoing"]);
+export const ReportWantSchema = z.enum(["information", "counseling", "legal", "medical", "police_help"]);
+export const OrganizationTypeSchema = z.enum(["counseling", "legal_aid", "one_stop_centre", "womens_affairs", "hotline"]);
+
+/** Everything the report form can hold. She chooses which fields the organization receives. */
+export const ReportAnswersSchema = z.object({
+  abuseTypes: z.array(AbuseTypeSchema).max(6),
+  when: ReportWhenSchema.nullable(),
+  who: PerpetratorSchema.nullable(),
+  region: RegionSchema.nullable(),
+  dangerNow: z.boolean(),
+  wants: z.array(ReportWantSchema).min(1).max(5),
+  /** Her own yes/no: she has evidence she can show in person. Vault contents never leave her phone. */
+  hasEvidence: z.boolean(),
+});
+export type ReportAnswers = z.infer<typeof ReportAnswersSchema>;
+
+export const REPORT_FIELDS = ["abuseTypes", "when", "who", "region", "dangerNow", "hasEvidence"] as const;
+export const ReportFieldSchema = z.enum(REPORT_FIELDS);
+export type ReportField = z.infer<typeof ReportFieldSchema>;
+
+/** What is sealed and stored: only the fields she switched on, plus what she wants (always). */
+export const ReportPayloadSchema = ReportAnswersSchema.partial().extend({
+  v: z.literal(1),
+  wants: z.array(ReportWantSchema).min(1).max(5),
+  locale: LocaleSchema,
+});
+export type ReportPayload = z.infer<typeof ReportPayloadSchema>;
+
+export const CreateReportRequestSchema = z.object({
+  organizationId: Id,
+  answers: ReportAnswersSchema,
+  shared: z.array(ReportFieldSchema).max(REPORT_FIELDS.length),
+  locale: LocaleSchema,
+});
+export type CreateReportRequest = z.infer<typeof CreateReportRequestSchema>;
+
+export const CreateReportResponseSchema = z.object({
+  reportId: Id,
+  /** Her case code, shown once; only its peppered hash is stored. */
+  code: z.string(),
+});
+export type CreateReportResponse = z.infer<typeof CreateReportResponseSchema>;
+
+export const OrganizationSummarySchema = z.object({
+  id: Id,
+  name: z.string(),
+  type: OrganizationTypeSchema,
+  verified: z.boolean(),
+  isDemo: z.boolean(),
+});
+export type OrganizationSummary = z.infer<typeof OrganizationSummarySchema>;
+
+export const ReferralEventStatusSchema = z.enum([
+  "sent", "delivered", "opened", "accepted", "declined", "in_progress", "meeting_booked", "completed", "withdrawn", "overdue",
+]);
+export type ReferralEventStatus = z.infer<typeof ReferralEventStatusSchema>;
+
+export const DeclineReasonSchema = z.enum(["out_of_area", "not_our_service", "at_capacity", "other"]);
+export type DeclineReason = z.infer<typeof DeclineReasonSchema>;
+
+export const TimelineEventSchema = z.object({
+  id: z.number().int(),
+  status: ReferralEventStatusSchema,
+  at: z.iso.datetime(),
+  organizationName: z.string().nullable(),
+  /** Decline reason id, if any. */
+  reason: DeclineReasonSchema.nullable(),
+  suggestedOrganization: OrganizationSummarySchema.nullable(),
+});
+export type TimelineEvent = z.infer<typeof TimelineEventSchema>;
+
+export const ReportMessageSchema = z.object({
+  id: z.number().int(),
+  sender: z.enum(["survivor", "provider"]),
+  body: z.string(),
+  createdAt: z.iso.datetime(),
+});
+
+export const MyReportSchema = z.object({
+  reportId: Id,
+  organization: OrganizationSummarySchema,
+  status: ReferralStatusSchema,
+  createdAt: z.iso.datetime(),
+  events: z.array(TimelineEventSchema),
+  messages: z.array(ReportMessageSchema),
+  /** Highest event or message id, for the "changed since you last looked" badge. */
+  changeMark: z.number().int(),
+});
+export type MyReport = z.infer<typeof MyReportSchema>;
+
+export const MyReportsResponseSchema = z.object({ reports: z.array(MyReportSchema) });
+
+export const MyReportActionSchema = z.discriminatedUnion("action", [
+  z.object({ action: z.literal("withdraw"), reportId: Id }),
+  z.object({ action: z.literal("message"), reportId: Id, body: z.string().trim().min(1).max(1000) }),
+]);
+export type MyReportAction = z.infer<typeof MyReportActionSchema>;
+
+/** Partner console: one inbox item (no contents until opened). */
+export const InboxItemSchema = z.object({
+  id: Id,
+  kind: z.enum(["referral", "report"]),
+  status: ReferralStatusSchema,
+  createdAt: z.iso.datetime(),
+  opened: z.boolean(),
+  overdue: z.boolean(),
+  lastSurvivorMessageId: z.number().int().nullable(),
+});
+export type InboxItem = z.infer<typeof InboxItemSchema>;
+
+export const InboxActionSchema = z.discriminatedUnion("action", [
+  z.object({ action: z.literal("open"), id: Id }),
+  z.object({ action: z.literal("accept"), id: Id }),
+  z.object({
+    action: z.literal("decline"),
+    id: Id,
+    reason: DeclineReasonSchema,
+    suggestedOrganizationId: Id.nullable(),
+  }),
+  z.object({ action: z.literal("in_progress"), id: Id }),
+  z.object({ action: z.literal("book"), id: Id }),
+  z.object({ action: z.literal("complete"), id: Id }),
+  z.object({ action: z.literal("message"), id: Id, body: z.string().trim().min(1).max(1000) }),
+]);
+export type InboxAction = z.infer<typeof InboxActionSchema>;
+
+export const OpenedReportSchema = z.object({
+  id: Id,
+  kind: z.enum(["referral", "report"]),
+  status: ReferralStatusSchema,
+  createdAt: z.iso.datetime(),
+  payload: ReportPayloadSchema.nullable(),
+  events: z.array(TimelineEventSchema),
+  messages: z.array(ReportMessageSchema),
+});
+export type OpenedReport = z.infer<typeof OpenedReportSchema>;
