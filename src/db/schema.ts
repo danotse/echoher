@@ -240,12 +240,16 @@ export const referral = pgTable(
   "referral",
   {
     id: id(),
-    // sha256(code + REFERRAL_CODE_PEPPER); the code itself is never stored.
-    codeHash: text("code_hash").notNull(),
-    // Card encrypted on her phone with a key derived from the code.
-    ciphertext: text("ciphertext").notNull(),
-    iv: text("iv").notNull(),
-    salt: text("salt").notNull(),
+    // sha256(`${code}:${REFERRAL_CODE_PEPPER}`); the code itself is never stored.
+    // The four card columns are null only while a counselor's proposal waits for her approval.
+    codeHash: text("code_hash"),
+    // Card encrypted on her phone with a key derived from the code (lib/referral/crypto.ts).
+    ciphertext: text("ciphertext"),
+    iv: text("iv"),
+    salt: text("salt"),
+    // A counselor's suggested summary while status = proposed; nulled when she approves
+    // (her approved card carries it, encrypted). Never holds her name or contact details.
+    proposedSummary: text("proposed_summary"),
     serviceId: text("service_id")
       .notNull()
       .references(() => service.id),

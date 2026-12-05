@@ -1,5 +1,10 @@
-import { Screen } from "@/components/Screen";
+import { Suspense } from "react";
+import { ReferralCard } from "./ReferralCard";
 
 export default function Page() {
-  return <Screen ns="share" titleKey="card.title" backHref="/kitchen/share" />;
+  return (
+    <Suspense>
+      <ReferralCard />
+    </Suspense>
+  );
 }
