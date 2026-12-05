@@ -17,7 +17,7 @@ export const FEATURES: readonly Feature[] = [
   { id: "pattern-mirror", name: "Pattern Mirror", status: "real", note: "Weekly check-in ratings and note tags are processed on her phone with local copy templates." },
   { id: "provider-messages", name: "Provider ↔ her messages about a referral", status: "real", note: "Inside the app; providers never get her phone unless she shares it." },
   { id: "provider-booking", name: "Booking a first meeting with a provider", status: "simulated", note: "No real calendar is contacted." },
-  { id: "telegram", name: "Telegram Mini App", status: "simulated", note: "Same app inside Telegram if time allows; simulated until then." },
+  { id: "telegram", name: "Telegram Mini App", status: "real", note: "Ken Calendar bot (grammY webhook) opens the same app; initData checked on the server, Telegram ID never stored. Outside Telegram, /telegram shows a labelled preview." },
   { id: "anonymous-identity", name: "Anonymous identity + recovery phrase", status: "real", note: "Random handle only; lost phrase means starting fresh." },
   { id: "offline-learning", name: "Offline lessons, \"Is this okay?\" check, audio", status: "real", note: "Precached for offline use." },
   { id: "directory-journeys", name: "Directory + journey maps", status: "real", note: "Offline guides and area filters. Directory listings, distances and check dates are synthetic. Journey progress reflects actual referral status." },

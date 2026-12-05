@@ -1,5 +1,5 @@
-import { Screen } from "@/components/Screen";
+import { TelegramScreen } from "./TelegramScreen";
 
 export default function Page() {
-  return <Screen ns="telegram" backHref="/kitchen" />;
+  return <TelegramScreen />;
 }

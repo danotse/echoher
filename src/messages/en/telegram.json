@@ -1,3 +1,15 @@
 {
-  "title": "Telegram"
+  "title": "Telegram",
+  "bot": {
+    "today": "Today is {date}. Tap below to open your calendar.",
+    "open": "Open calendar"
+  },
+  "chatName": "Ken Calendar",
+  "chatSub": "bot · your messages are deleted",
+  "today": "Today is {date}. Tap below to open your calendar.",
+  "miniApp": "Ken · mini app",
+  "privacy": "Your Telegram ID is never stored. The bot deletes your messages.",
+  "demo": "Preview: open the Ken Calendar bot in Telegram to use this as a Mini App.",
+  "opening": "Opening…",
+  "invalid": "This didn't open from the Ken Calendar bot. You can still use the app here."
 }
