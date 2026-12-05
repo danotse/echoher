@@ -1,1 +1,12 @@
-{}
+{
+  "title": "Kun sirrii dhaa?",
+  "step": "Haala {current} keessaa {total}",
+  "listen": "Afaan {language} dhaggeeffadhu",
+  "thisHasAName": "Kun maqaa qaba",
+  "talk": "Echo waliin dubbadhu",
+  "help": "Deeggarsa barbaadi",
+  "next": "Haala itti aanu",
+  "finish": "Gara barnootaatti deebi’i",
+  "noAudio": "Sagaleen hin jiru.",
+  "backScenario": "Haala duraa"
+}

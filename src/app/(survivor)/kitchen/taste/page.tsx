@@ -1,5 +1,6 @@
-import { Screen } from "@/components/Screen";
+import { CheckScreen } from "./CheckScreen";
 
+// TODO(design): HTML export is absent. The checked-in Check PNG is the reference.
 export default function Page() {
-  return <Screen ns="taste" backHref="/kitchen" />;
+  return <CheckScreen />;
 }

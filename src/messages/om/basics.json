@@ -1,1 +1,42 @@
-{}
+{
+  "title": "Barnoota",
+  "lesson": {
+    "title": "Barnoota"
+  },
+  "eyebrow": "Baradhu · barnoota {count}",
+  "headline": "Saffisa keetiin afaan {language} baradhu.",
+  "offline": "interneetii malee ni hojjeta",
+  "checkLabel": "As irraa jalqabi · haala {count}",
+  "checkTitle": "Kun sirrii dhaa? Ilaali",
+  "done": "Xumurame ✓",
+  "continue": "Itti fufi",
+  "read": "Barnoota dubbisi",
+  "upNext": "Kan itti aanu",
+  "language": "Afaan barnootaa",
+  "play": "Sagalee taphachiisi",
+  "pause": "Sagalee dhaabi",
+  "rewind": "Sekondii 10 duubatti",
+  "speed": "Saffisa sagalee: {rate}×",
+  "seek": "Bakka sagaleen ga’e",
+  "noAudio": "Sagaleen hin jiru. Barruu armaan gadii dubbisuu dandeessa.",
+  "question": "Gaaffii xumuraa tokko",
+  "saveError": "Adeemsi kee meeshaa kana irratti hin kuufamne.",
+  "disclaimer": "Odeeffannoo dha, gorsa seeraa miti.",
+  "reviewPending": "Qabiyyeen gamaaggama eeggata",
+  "reviewed": "Kan gamaaggame {reviewer} · {date}",
+  "situationPrompt": "Maal ta’aa jira?",
+  "allSituations": "Haala hunda",
+  "finish": "Gara barnootaatti deebi’i",
+  "situations": {
+    "partner": "Michuu ammaa ykn duraanii",
+    "family": "Maatii",
+    "trusted_person": "Nama ati amantu",
+    "workplace_school": "Hojii ykn mana barumsaa",
+    "domestic_work_trafficking": "Hojii manaa ykn daldala namaa",
+    "stranger_public": "Nama hin beekne ykn bakka uummataa",
+    "online": "Toora interneetii",
+    "marriage_practices": "Heeruma dirqii, butii ykn dhaqna qabaa",
+    "conflict": "Walitti bu’iinsa ykn buqqa’insa"
+  },
+  "lessonCount": "Barnoota {current} keessaa {total}"
+}

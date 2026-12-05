@@ -1,4 +1,124 @@
 [
- {"id":"recognize-control","situations":["partner","family","trusted_person","workplace_school","domestic_work_trafficking","stranger_public","online","marriage_practices","conflict"],"title":"Mallattoolee dirqamsuu fi to'annoo hubachuu","summary":"Amala kabaja, nageenya ykn filannoo kee miidhu xiyyeeffannoo argachuu qaba.","sections":[{"heading":"Miira kee dhaggeeffadhu","body":"Sodaan, dhiibbaan ykn bilisummaa sochii daangeffamu mallattoo yaaddessaa ta'uu danda'a."},{"heading":"Deeggarsa filadhu","body":"Nama amanattu ykn tajaajila deeggarsaa qunnamuu dandeessa. Murtiin kan kee ti."}],"audio":null,"review":{"reviewer":"EchoHer content team","reviewedAt":"2026-12-05"}},
- {"id":"options-and-rights","situations":["partner","family","trusted_person","workplace_school","domestic_work_trafficking","stranger_public","online","marriage_practices","conflict"],"title":"Filannoowwan deeggarsa kee","summary":"Deeggarsi saffisa fi filannoo kee hordofuu danda'a.","sections":[{"heading":"Odeeffannoo gaafadhu","body":"Dura maal akka ta'u fi filannoowwan jiran gaafachuu dandeessa."},{"heading":"Nageenya","body":"Yoo balaa hatattamaa jiraate 7711 ykn 991 bilbili. Kun gorsa seeraa miti."}],"audio":null,"review":{"reviewer":"EchoHer content team","reviewedAt":"2026-12-05"}}
+  {
+    "id": "recognize-control",
+    "situations": [
+      "partner",
+      "domestic_work_trafficking"
+    ],
+    "title": "Dhiibbaa fi to’annoo hubachuu",
+    "summary": "To’annoon hariiroo keessatti ykn bakka hojii irratti uumamuu danda’a.",
+    "sections": [
+      {
+        "heading": "Hariiroo keessatti",
+        "body": "Michuun ammaa ykn duraanii maallaqa kee to’achuu, bilbila kee sakatta’uu, si doorsisuu ykn humna fayyadamuu danda’a. Miidhaan miiraa, qaamaa, saalaa fi maallaqaa hundi xiyyeeffannoo barbaada."
+      },
+      {
+        "heading": "Bakka hojii ykn mana namaa keessatti",
+        "body": "Qacaraan mindaa ykn sanada kee qabachuu, sochii kee daangessuu ykn yoo ba’uuf yaalte si doorsisuu danda’a. Yoo nageenya sitti dhaga’ame, waa’ee filannoo kee nama deeggarsa kennu gaafachuu dandeessa."
+      }
+    ],
+    "audio": "/audio/om/recognize-control.mp3",
+    "review": null,
+    "scenarioIds": [
+      "pressure-check",
+      "check-04"
+    ]
+  },
+  {
+    "id": "people",
+    "situations": [
+      "family",
+      "trusted_person",
+      "marriage_practices"
+    ],
+    "title": "Yeroo nama amantu ta’u",
+    "summary": "Namni sitti dhihaatu, namni yeroo ijoollummaa irratti hirkattes, si miidhuu danda’a.",
+    "sections": [
+      {
+        "heading": "Yeroo namni daangaa kee darbu",
+        "body": "Fira ykn nama amantuun fedhii kee malee karaa saalaatiin tuqamuu dhimma cimaa dha. Wanti ijoollummaatti ta’e ammas xiyyeeffannoo barbaada. Hammam akka dubbattu ati murteessita."
+      },
+      {
+        "heading": "Yeroo warri kaan siif murteessan",
+        "body": "Dirqiin heerumsiisuu, fuudhaaf butuu, ijoollummaatti heerumsiisuu fi dhaqna qabaa shamarraniin doorsisuun miidhaa cimaa dha. Bal’inaan himuu kee dura waa’ee deeggarsa iccitii gaafachuu dandeessa."
+      }
+    ],
+    "audio": "/audio/om/people.mp3",
+    "review": null,
+    "scenarioIds": [
+      "check-02",
+      "check-07"
+    ]
+  },
+  {
+    "id": "daily",
+    "situations": [
+      "workplace_school"
+    ],
+    "title": "Hojii ykn mana barumsaa keessatti doorsisa saalaa",
+    "summary": "Hojiin, qabxiin ykn carraan dhiibbaa saalaa fudhachuu irratti hundaa’uu hin qabu.",
+    "sections": [
+      {
+        "heading": "Yeroo namni aangoo isaa fayyadamu",
+        "body": "Barsiisaan ykn hogganaan gaaffii saalaa dhiheessuu, ergaa hin barbaadamne erguu ykn qabxii fi hojii keetiin si doorsisuu danda’a. Itti gaafatamummaan kan nama kana raawwatee ti."
+      },
+      {
+        "heading": "Gaaffii gaafachuu dandeessu",
+        "body": "Yoo nageenya sitti dhaga’ame, eenyutu komii akka argu fi komii dhiheessite booda maal akka ta’u nama deeggarsa kennu gaafadhu. Murteessuu kee dura gaafachuu dandeessa."
+      }
+    ],
+    "audio": "/audio/om/daily.mp3",
+    "review": null,
+    "scenarioIds": [
+      "check-03"
+    ]
+  },
+  {
+    "id": "digital",
+    "situations": [
+      "online"
+    ],
+    "title": "Nageenya toora interneetii: suuraa, doorsisaa fi hordoffii",
+    "summary": "Doorsisaa fi to’annoon bilbilaan raawwatamu nageenya jireenya guyyaa guyyaa kee miidhuu danda’a.",
+    "sections": [
+      {
+        "heading": "Akkamitti mul’ata?",
+        "body": "Namni suuraa dhuunfaa kee facaasuuf si doorsisuu, maallaqa ykn suuraa dabalataa gaafachuu, yookiin hayyama malee bakka jirtu hordofuu danda’a. Dura suuraa ergiteetta ta’us, akka inni qoodu hayyama hin kennine."
+      },
+      {
+        "heading": "Yeroo siif mijatutti deeggarsa argadhu",
+        "body": "Bilbilli kee hordofamaa jira jettee yoo yaadde, qindaa’ina jijjiiruu ykn ergaa kuusuu dura waan nageenya qabu yaadi. Namni deeggarsa kennu filannoowwan siif ibsuu danda’a."
+      }
+    ],
+    "audio": "/audio/om/digital.mp3",
+    "review": null,
+    "scenarioIds": [
+      "check-06"
+    ]
+  },
+  {
+    "id": "options-and-rights",
+    "situations": [
+      "stranger_public",
+      "conflict"
+    ],
+    "title": "Miidhaa bakka uummataa ykn yeroo walitti bu’iinsaa booda deeggarsa argachuu",
+    "summary": "Namni si miidhe nama hin beekne ta’us ykn nama hidhate ta’us, deeggarsi siif mala.",
+    "sections": [
+      {
+        "heading": "Bakka uummataa keessatti",
+        "body": "Karaa, gabaa ykn geejjiba keessatti fedhii malee tuqamuu, doorsisa saalaa ykn hordofamuun sodaachisaa ta’uu danda’a. Nama sana beekuu baattus deeggarsa gaafachuu dandeessa."
+      },
+      {
+        "heading": "Yeroo walitti bu’iinsaa ykn buqqa’insaa",
+        "body": "Namni hidhate yoo si doorsise, si dirqisiise ykn miidhaa saalaa sirraan ga’e, balleessaan kan kee miti. Yoo nageenyaan bira ga’uu dandeesse, hojjetaan fayyaa ykn deeggarsaa kunuunsa jiruu fi maal akka iccitiin eegamu sitti himuu danda’a."
+      }
+    ],
+    "audio": "/audio/om/options-and-rights.mp3",
+    "review": null,
+    "scenarioIds": [
+      "check-05",
+      "check-08"
+    ]
+  }
 ]
