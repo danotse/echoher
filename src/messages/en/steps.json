@@ -28,5 +28,16 @@
     "work": "Workplace or school",
     "office": "Women’s affairs office",
     "digital": "Online abuse"
+  },
+  "views": {
+    "title": "Who opened this referral",
+    "loading": "Checking views…",
+    "empty": "No one has opened this referral yet.",
+    "unavailable": "Views aren’t available right now.",
+    "viewed": "Opened by {provider}",
+    "older": "Show earlier views",
+    "history": "View history for recent referrals",
+    "noReferrals": "No other referrals to show.",
+    "referral": "Referral"
   }
 }

@@ -1,10 +1,11 @@
-import { and, asc, eq, gt } from "drizzle-orm";
+import { and, asc, eq, gt, sql } from "drizzle-orm";
 import { NextResponse } from "next/server";
 import { db } from "@/db";
-import { referralMessage } from "@/db/schema";
+import { referral, referralMessage } from "@/db/schema";
 import { survivorSession } from "@/lib/chat/server";
 import {
   PollReferralMessagesQuerySchema,
+  ReferralMessageSchema,
   SendReferralMessageRequestSchema,
   type PollReferralMessagesResponse,
   type ReferralMessage,
@@ -52,14 +53,20 @@ export async function POST(request: Request) {
   if (!parsed.success) return apiError("bad_request", 400);
   const row = await ownReferral(session.user.id, parsed.data.referralId);
   if (!row) return apiError("not_found", 404);
-  if (row.status === "proposed" || row.status === "withdrawn" || row.status === "declined") {
-    return apiError("bad_request", 409);
-  }
-
-  const [created] = await db
-    .insert(referralMessage)
-    .values({ referralId: row.id, sender: "survivor", body: parsed.data.body })
-    .returning();
-  const body: SendReferralMessageResponse = { message: toMessage(created) };
+  // The row lock orders a send and a simultaneous withdrawal.
+  const { rows } = await db.execute(sql`
+    WITH active AS (
+      SELECT id FROM ${referral} WHERE id = ${row.id}
+        AND survivor_user_id = ${session.user.id}
+        AND status IN ('sent', 'accepted', 'meeting_booked')
+        AND expires_at > (clock_timestamp() AT TIME ZONE 'UTC')
+      FOR UPDATE
+    )
+    INSERT INTO ${referralMessage} (referral_id, sender, body)
+    SELECT id, 'survivor', ${parsed.data.body} FROM active
+    RETURNING id, sender, body, to_char(created_at, 'YYYY-MM-DD"T"HH24:MI:SS.MS"Z"') AS "createdAt"
+  `);
+  if (!rows[0]) return apiError("bad_request", 409);
+  const body: SendReferralMessageResponse = { message: ReferralMessageSchema.parse(rows[0]) };
   return NextResponse.json(body, { status: 201, headers: privateHeaders });
 }

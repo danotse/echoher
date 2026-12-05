@@ -1,4 +1,4 @@
-import { and, desc, eq, gt } from "drizzle-orm";
+import { desc, eq, sql } from "drizzle-orm";
 import { services } from "@/content";
 import { journeyIdSchema } from "@/content/schema";
 import { db } from "@/db";
@@ -19,20 +19,22 @@ export async function GET(request: Request) {
 
     const now = new Date();
     const rows = await db.select({
+      referralId: referral.id,
       status: referral.status,
       expiresAt: referral.expiresAt,
       serviceId: referral.serviceId,
       type: service.type,
     }).from(referral)
       .innerJoin(service, eq(referral.serviceId, service.id))
-      .where(and(eq(referral.survivorUserId, session.user.id), gt(referral.expiresAt, now)))
-      .orderBy(desc(referral.createdAt), desc(referral.id));
+      .where(eq(referral.survivorUserId, session.user.id))
+      .orderBy(desc(sql`${referral.expiresAt} > (clock_timestamp() AT TIME ZONE 'UTC')`),
+        desc(referral.createdAt), desc(referral.id));
 
     const journeys: ReferralSnapshot["journeys"] = {};
     for (const row of rows) {
       const journey = byService.get(row.serviceId) ?? journeyIdSchema.safeParse(row.type).data;
       if (journey && !journeys[journey]) {
-        journeys[journey] = { status: row.status, expiresAt: row.expiresAt.toISOString() };
+        journeys[journey] = { referralId: row.referralId, status: row.status, expiresAt: row.expiresAt.toISOString() };
       }
     }
     return Response.json(referralSnapshotSchema.parse({ handle, checkedAt: now.toISOString(), journeys }), {

@@ -28,5 +28,16 @@
     "work": "Hojii ykn mana barumsaa",
     "office": "Waajjira dhimma dubartootaa",
     "digital": "Miidhaa interneetii"
+  },
+  "views": {
+    "title": "Eenyutu dabarsa kana bane",
+    "loading": "Galmee ilaalaa jira…",
+    "empty": "Hanga ammaatti namni dabarsa kana bane hin jiru.",
+    "unavailable": "Galmeen amma hin argamu.",
+    "viewed": "Kan bane {provider}",
+    "older": "Galmee duraanii agarsiisi",
+    "history": "Seenaa dabarsa dhiyoo ilaali",
+    "noReferrals": "Dabarsi biraa hin jiru.",
+    "referral": "Dabarsa"
   }
 }

@@ -1,4 +1,4 @@
-import { and, eq } from "drizzle-orm";
+import { and, eq, gt } from "drizzle-orm";
 import { NextResponse } from "next/server";
 import { db } from "@/db";
 import { referral } from "@/db/schema";
@@ -31,7 +31,8 @@ export async function POST(request: Request) {
     const [updated] = await db
       .update(referral)
       .set({ codeHash, ciphertext, iv, salt, status: "sent", proposedSummary: null, expiresAt, updatedAt: new Date() })
-      .where(and(eq(referral.id, row.id), eq(referral.status, "proposed")))
+      .where(and(eq(referral.id, row.id), eq(referral.survivorUserId, session.user.id),
+        eq(referral.status, "proposed"), gt(referral.expiresAt, new Date())))
       .returning({ id: referral.id, status: referral.status, expiresAt: referral.expiresAt });
     if (!updated) return apiError("bad_request", 409);
     const body: CreateReferralResponse = {

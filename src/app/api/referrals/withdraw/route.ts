@@ -1,4 +1,4 @@
-import { and, eq, ne } from "drizzle-orm";
+import { and, eq } from "drizzle-orm";
 import { NextResponse } from "next/server";
 import { db } from "@/db";
 import { referral } from "@/db/schema";
@@ -19,13 +19,13 @@ export async function POST(request: Request) {
 
   const row = await ownReferral(session.user.id, parsed.data.referralId);
   if (!row) return apiError("not_found", 404);
-  if (row.status === "completed") return apiError("bad_request", 409);
-
   if (row.status !== "withdrawn") {
-    await db
+    const [updated] = await db
       .update(referral)
       .set({ status: "withdrawn", ciphertext: null, iv: null, salt: null, proposedSummary: null, updatedAt: new Date() })
-      .where(and(eq(referral.id, row.id), ne(referral.status, "completed")));
+      .where(and(eq(referral.id, row.id), eq(referral.survivorUserId, session.user.id)))
+      .returning({ id: referral.id });
+    if (!updated) return apiError("not_found", 404);
   }
   const body: UpdateReferralStatusResponse = { referralId: row.id, status: "withdrawn" };
   return NextResponse.json(body, { headers: privateHeaders });

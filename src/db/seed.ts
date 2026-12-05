@@ -1,7 +1,8 @@
-import { createCipheriv, createHash, randomBytes } from "node:crypto";
+import { createHash } from "node:crypto";
 import { hashPassword } from "better-auth/crypto";
 import { and, eq, sql } from "drizzle-orm";
 import { SharedFieldsSchema } from "../lib/contracts";
+import { encryptCard, normalizeCode } from "../lib/referral/crypto";
 import { db } from "./index";
 import { account, counselorApplication, conversation, message, referral, service, user } from "./schema";
 import { services as directoryServices } from "../content";
@@ -96,19 +97,32 @@ async function main() {
   ]);
 
   const code = "DEMO-4821";
-  const salt = randomBytes(16);
-  const key = createHash("sha256").update(`${code}:${pepper}`).digest();
-  const iv = randomBytes(12);
-  const cipher = createCipheriv("aes-256-gcm", key, iv);
-  const card = Buffer.concat([cipher.update(JSON.stringify({ demo: true, serviceId: "demo-workplace-support", note: "Synthetic referral for walkthrough only." }), "utf8"), cipher.final(), cipher.getAuthTag()]);
-  const codeHash = createHash("sha256").update(`${code}:${pepper}`).digest("hex");
+  const serviceId = "demo-workplace-support";
+  const card = await encryptCard({
+    v: 1,
+    serviceId,
+    handle: "buna-4821",
+    summary: "Synthetic demo: asked for help understanding options after unwanted pressure at school.",
+    createdAt: now.toISOString(),
+  }, code);
+  const codeHash = createHash("sha256").update(`${normalizeCode(code)}:${pepper}`).digest("hex");
+  const legacyHash = createHash("sha256").update(`${code}:${pepper}`).digest("hex");
   await db.insert(referral).values({
-    id: "seed-demo-referral", codeHash, ciphertext: card.toString("base64"), iv: iv.toString("base64"), salt: salt.toString("base64"),
-    serviceId: "demo-workplace-support", survivorUserId: uid.survivor, proposedByCounselorId: uid.counselor,
-    status: "accepted", expiresAt: new Date(now.getTime() + 30 * 24 * 60 * 60 * 1000),
-  }).onConflictDoUpdate({ target: referral.id, set: { codeHash, ciphertext: card.toString("base64"), iv: iv.toString("base64"), salt: salt.toString("base64"), status: "accepted", updatedAt: now } });
+    id: "seed-demo-referral", codeHash, ...card,
+    serviceId, survivorUserId: uid.survivor, proposedByCounselorId: uid.counselor,
+    status: "sent", expiresAt: new Date(now.getTime() + 7 * 24 * 60 * 60 * 1000),
+  }).onConflictDoUpdate({
+    target: referral.id,
+    set: { codeHash, ...card, updatedAt: now },
+    setWhere: and(
+      eq(referral.survivorUserId, uid.survivor),
+      eq(referral.serviceId, serviceId),
+      eq(referral.codeHash, legacyHash),
+      eq(referral.status, "accepted"),
+    ),
+  });
 
-  console.info(`Seeded ${directoryServices.length} synthetic services, 3 staff accounts, demo survivor buna-4821, 1 conversation (2 messages), and 1 accepted demo referral (code ${code}).`);
+  console.info(`Seeded ${directoryServices.length} synthetic services, 3 staff accounts, demo survivor buna-4821, 1 conversation (2 messages), and 1 demo referral (code ${code}).`);
 }
 
 main().catch((error: unknown) => {

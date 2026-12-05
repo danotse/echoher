@@ -23,7 +23,7 @@ export const FEATURES: readonly Feature[] = [
   { id: "directory-journeys", name: "Directory + journey maps", status: "real", note: "Offline guides and area filters. Directory listings, distances and check dates are synthetic. Journey progress reflects actual referral status." },
   { id: "ai-listener", name: "AI listener, triage, fail-safe", status: "real", note: "Models via OpenRouter; keyword fail-safe runs first." },
   { id: "live-counselor", name: "Live counselor chat + warm handoff", status: "real", note: "Polling every 2 s." },
-  { id: "consent-referral", name: "Consent dial, referral card, provider console", status: "real", note: "Nothing is shared without her explicit action." },
+  { id: "consent-referral", name: "Consent dial, referral card, provider console", status: "real", note: "Providers open cards with her code. The card decrypts in their browser and each opening is logged." },
   { id: "community", name: "Community stories + AI cleaning + moderation", status: "real", note: "No identity stored on stories or comments." },
   { id: "on-device-stores", name: "Vault, safety plan, savings tracker", status: "real", note: "Encrypted on her phone only." },
   { id: "counselor-approval", name: "Staff application and admin review", status: "real", note: "Staff sign in with email and password after an administrator approves counselor or provider access." },
