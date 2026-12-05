@@ -1,3 +1,43 @@
 {
-  "title": "My space"
+  "title": "My space",
+  "status": "private",
+  "greeting": "Selam.",
+  "subtitle": "ብቻሽን አይደለሽም",
+  "happening": "What's happening?",
+  "situations": {
+    "home": "At home",
+    "trusted": "By someone I trusted",
+    "work_school": "At work or school",
+    "domestic_work": "Working in someone's home",
+    "online": "Online",
+    "stranger": "By a stranger",
+    "marriage": "Being forced to marry",
+    "conflict": "During conflict",
+    "rather_not": "Rather not say"
+  },
+  "situationNote": {
+    "home": "At home, with a partner or family. You are not alone in this.",
+    "trusted": "By someone you trusted. You are not alone in this.",
+    "work_school": "At work or school. You are not alone in this.",
+    "domestic_work": "Working in someone's home, here or abroad. You are not alone in this.",
+    "online": "Online. You are not alone in this.",
+    "stranger": "By a stranger. You are not alone in this.",
+    "marriage": "Being pushed into a marriage. You are not alone in this.",
+    "conflict": "During conflict. You are not alone in this.",
+    "rather_not": "That's fine. You don't have to say. You are not alone.",
+    "none": "Choose one if you like. It stays only on this phone."
+  },
+  "tiles": {
+    "recognize": "Recognize",
+    "recognizeTitle": "Is this okay?",
+    "share": "Share",
+    "shareTitle": "Talk to Echo",
+    "learn": "Learn",
+    "learnTitle": "5 short lessons",
+    "help": "Get help",
+    "helpTitle": "People who help"
+  },
+  "danger": "In danger right now?",
+  "dangerSub": "Free · Amharic, Oromo, Tigrinya",
+  "call": "Call 7711"
 }

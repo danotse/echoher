@@ -28,5 +28,6 @@
   },
   "deleteDigit": "Delete",
   "pinDots": "PIN digits entered",
-  "cancel": "Cancel"
+  "cancel": "Cancel",
+  "reviewedBy": "Reviewed by {reviewer} · {date}"
 }

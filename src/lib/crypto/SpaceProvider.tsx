@@ -2,6 +2,7 @@
 
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { registerSensitiveState } from "@/components/safety/quick-exit";
+import type { SituationChoiceId } from "@/lib/situation";
 import {
   dummyDerive,
   generateDataKey,
@@ -28,6 +29,8 @@ export type SpaceSettings = {
   /** Simulated "also alert my sister": stored only here, nothing is ever sent. */
   alertContact: boolean;
   trustedContact: TrustedContact | null;
+  /** "What's happening?" choice on the home screen (lib/situation.ts); null = not chosen. */
+  situation?: SituationChoiceId | null;
   /** True once she has a recovery phrase ("Keep my space"). */
   kept: boolean;
   /** When the space was last locked (ms since epoch). */

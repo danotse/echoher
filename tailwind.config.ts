@@ -33,10 +33,17 @@ const config: Config = {
         honey: "var(--color-honey)",
         "honey-ink": "var(--color-honey-ink)",
         "on-accent": "var(--color-on-accent)",
+        "line-strong": "var(--color-line-strong)",
+        "ink-card": "var(--color-ink-card)",
+        "on-ink-muted": "var(--color-on-ink-muted)",
+        "on-ink-eyebrow": "var(--color-on-ink-eyebrow)",
       },
       borderRadius: {
         card: "var(--radius-card)",
         tile: "var(--radius-tile)",
+      },
+      boxShadow: {
+        orb: "var(--shadow-orb)",
       },
       fontFamily: {
         serif: ["var(--font-serif)"],
@@ -46,6 +53,9 @@ const config: Config = {
       },
       backgroundImage: {
         "accent-gradient": "linear-gradient(180deg, var(--color-accent-from), var(--color-accent-to))",
+        "danger-gradient":
+          "linear-gradient(135deg, var(--color-danger-from), var(--color-danger-via) 45%, var(--color-danger-to))",
+        "orb-gradient": "radial-gradient(circle at 40% 35%, var(--color-orb-from), var(--color-orb-to))",
       },
     },
   },

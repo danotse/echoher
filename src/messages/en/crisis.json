@@ -3,5 +3,23 @@
   "helpline": "National GBV Helpline (toll-free)",
   "police": "Police",
   "legalAid": "EWLA Legal Aid",
-  "call": "Call {number}"
+  "call": "Call {number}",
+  "hotlineEyebrow": "GBV hotline · free · 24/7",
+  "hotlineSub": "Trained women counselors, in Amharic",
+  "policeEyebrow": "Police · emergency",
+  "policeSub": "If someone is hurting you right now",
+  "legalEyebrow": "EWLA · free legal aid",
+  "legalSub": "Ethiopian Women Lawyers Association",
+  "failsafe": {
+    "eyebrow": "You might be in danger",
+    "heading": "Let's get you to a person, now.",
+    "body": {
+      "ai_error": "Echo wasn't sure it understood, so it is showing you this. You can go back anytime.",
+      "keyword": "Something you wrote sounded like you may be in danger. You can go back anytime.",
+      "not_safe": "You said you're not safe. Here is who can help right now. You can go back anytime.",
+      "manual": "Here is who can help right now. You can go back anytime."
+    },
+    "chatPerson": "Chat with a person",
+    "safeBack": "I'm safe, go back"
+  }
 }
