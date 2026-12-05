@@ -3,6 +3,7 @@ import { Card, Eyebrow } from "@/components/ui";
 import { isLocale } from "@/i18n/config";
 import { loadAdminPanel } from "../_lib/applications";
 import { StaffShell } from "../_ui/StaffShell";
+import { CoordinatorPanel } from "./CoordinatorPanel";
 import { ReviewActions } from "./ReviewActions";
 
 // TODO(design): no frame for this screen. Uses the desktop Dashboard PNG as a reference.
@@ -46,6 +47,7 @@ export default async function Page() {
           ))}
         </ul>
       )}
+      <CoordinatorPanel />
     </StaffShell>
   );
 }

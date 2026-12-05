@@ -128,5 +128,39 @@
     "fromProvider": "From you",
     "failed": "That didn't work. Refresh and try again.",
     "close": "Close"
+  },
+  "coordinator": {
+    "eyebrow": "Status only · no report contents are shown",
+    "title": "Reports and referrals",
+    "overdue": "Overdue",
+    "overdueTitle": "Not opened in time",
+    "overdueNone": "Nothing is overdue.",
+    "waiting": "{minutes} min waiting",
+    "organizations": "Organizations",
+    "verified": "Verified",
+    "notVerified": "Not verified",
+    "demo": "Demo partner",
+    "verify": "Mark verified",
+    "unverify": "Remove verification",
+    "noItems": "No reports yet",
+    "add": "Add an organization",
+    "nameEn": "Name (English)",
+    "nameAm": "Name (Amharic, optional)",
+    "nameOm": "Name (Afaan Oromo, optional)",
+    "type": "Type",
+    "addButton": "Add organization",
+    "added": "Added. Mark it verified when it is checked.",
+    "errors": {
+      "invalid": "Check the name and type.",
+      "forbidden": "Only a coordinator can do this."
+    },
+    "unaddressed": "Service referrals (by case code)"
+  },
+  "counselorOverdue": {
+    "eyebrow": "Follow up",
+    "title": "Reports not opened yet",
+    "note": "Sent by people you are supporting, and not opened by the organization in time. No contents are shown.",
+    "none": "Nothing to follow up right now.",
+    "item": "{handle} → {org}"
   }
 }
