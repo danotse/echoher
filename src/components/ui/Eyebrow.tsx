@@ -7,6 +7,10 @@ const tones = {
   green: "text-green",
   slate: "text-slate",
   muted: "text-muted",
+  honey: "text-honey-ink",
+  "accent-ink": "text-accent-ink",
+  "on-ink": "text-on-ink-eyebrow",
+  "on-accent": "text-on-accent",
 } as const;
 
 export function Eyebrow({

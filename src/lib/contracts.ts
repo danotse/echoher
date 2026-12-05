@@ -96,28 +96,45 @@ export type PollMessagesQuery = z.infer<typeof PollMessagesQuerySchema>;
 export const PollMessagesResponseSchema = z.object({
   messages: z.array(ChatMessageSchema),
   status: ConversationStatusSchema,
-  /** Present once a counselor has claimed the conversation; no names. */
-  counselorLabel: z.string().nullable(),
+  /** Once a counselor has joined: the first letter of their name only (shown as "Counselor M."). */
+  counselorInitial: z.string().max(2).nullable(),
 });
 export type PollMessagesResponse = z.infer<typeof PollMessagesResponseSchema>;
 
-/** What she consents to show the counselor at handoff (consent dial). */
-export const SharedFieldsSchema = z.object({
+/** A short fact from triage she can choose to share, e.g. "threats increasing". */
+export const KeyFactSchema = z.string().trim().min(1).max(60);
+
+/**
+ * What she chooses to show the counselor before a handoff (her explicit action, rules 7–8).
+ * The counselor always sees her handle and the risk level (for the queue); everything
+ * else only if chosen here. Apply it with counselorView() in lib/chat/server.ts.
+ */
+export const SharedChoicesSchema = z.object({
+  /** The fact chips she kept selected. */
+  facts: z.array(KeyFactSchema).max(6),
+  /** Echo's short summary of the chat. */
   summary: z.boolean(),
-  riskLevel: z.boolean(),
-  abuseTypes: z.boolean(),
+  /** Her chat with Echo before the handoff. If false, the counselor sees only later messages. */
   transcript: z.boolean(),
+});
+export type SharedChoices = z.infer<typeof SharedChoicesSchema>;
+
+/** Stored in conversation.sharedFields: her choices plus when she made them. */
+export const SharedFieldsSchema = SharedChoicesSchema.extend({
+  sharedAt: z.iso.datetime(),
 });
 export type SharedFields = z.infer<typeof SharedFieldsSchema>;
 
 export const HandoffRequestSchema = z.object({
-  conversationId: Id,
-  sharedFields: SharedFieldsSchema,
+  /** Omitted when she asks for a person before writing anything (fail-safe screen). */
+  conversationId: Id.optional(),
+  shared: SharedChoicesSchema,
 });
 export type HandoffRequest = z.infer<typeof HandoffRequestSchema>;
 
 export const HandoffResponseSchema = z.object({
-  status: z.literal("waiting"),
+  conversationId: Id,
+  status: z.enum(["waiting", "with_counselor"]),
 });
 export type HandoffResponse = z.infer<typeof HandoffResponseSchema>;
 
@@ -125,14 +142,36 @@ export type HandoffResponse = z.infer<typeof HandoffResponseSchema>;
 // Triage (generateObject output; lib/ai/schemas.ts reuses this)
 // ---------------------------------------------------------------------------
 
+export const PerpetratorSchema = z.enum([
+  "partner",
+  "ex_partner",
+  "family",
+  "trusted_person",
+  "employer",
+  "colleague_or_teacher",
+  "stranger",
+  "online",
+  "armed_actor",
+  "community",
+  "unknown",
+]);
+export type Perpetrator = z.infer<typeof PerpetratorSchema>;
+
 export const TriageResultSchema = z.object({
   riskLevel: RiskLevelSchema,
+  /** Short English tags for what raised the risk, e.g. "threat to kill", "weapon". */
+  dangerSignals: z.array(z.string().max(60)).max(6),
   abuseTypes: z.array(AbuseTypeSchema).max(6),
-  /** Neutral, no names or places: "the person who hurt her", never an assumed husband. */
+  /** Who hurt her, in categories; never an assumed husband. */
+  perpetrator: z.array(PerpetratorSchema).max(3),
+  possiblyUnder18: z.boolean(),
+  /** Neutral English summary for a counselor: no names or places; "the person who hurt her". */
   summary: z.string().max(600),
   /** Must exist in the content index; unknown ids are dropped server-side. */
   suggestedContentIds: z.array(z.string().max(80)).max(5),
   needsHuman: z.boolean(),
+  /** 2–5 word facts in her language for the consent chips; no names, places or numbers. */
+  keyFacts: z.array(z.string().max(60)).max(5),
 });
 export type TriageResult = z.infer<typeof TriageResultSchema>;
 
@@ -323,3 +362,85 @@ export const SpaceErrorSchema = z.object({
   error: z.enum(["bad_request", "rate_limited", "handle_taken", "no_match", "not_anonymous", "server_error"]),
 });
 export type SpaceError = z.infer<typeof SpaceErrorSchema>;
+
+// ---------------------------------------------------------------------------
+// AI listener and helpers (CLAUDE.md §9)
+// ---------------------------------------------------------------------------
+
+export const FailsafeReasonSchema = z.enum(["keyword", "ai_error", "not_safe"]);
+export type FailsafeReason = z.infer<typeof FailsafeReasonSchema>;
+
+export const ListenerRequestSchema = z.object({
+  conversationId: Id.optional(),
+  body: MessageBody,
+  locale: LocaleSchema,
+  /** Quick replies under the chat: "I'm safe for now" / "I'm not safe". */
+  quick: z.enum(["safe", "not_safe"]).optional(),
+});
+export type ListenerRequest = z.infer<typeof ListenerRequestSchema>;
+
+/** JSON answer instead of a text stream: fail-safe, or a person is already handling the chat. */
+export const ListenerJsonResponseSchema = z.object({
+  conversationId: Id,
+  failsafe: FailsafeReasonSchema.nullable(),
+  handoff: z.boolean(),
+});
+export type ListenerJsonResponse = z.infer<typeof ListenerJsonResponseSchema>;
+
+/** Sent at the end of a text stream if the model fails part-way. */
+export const STREAM_FAILSAFE_MARKER = "\u0000FAILSAFE";
+
+export const TriageRequestSchema = z.object({ conversationId: Id });
+export type TriageRequest = z.infer<typeof TriageRequestSchema>;
+
+export const TriageResponseSchema = z.object({
+  riskLevel: RiskLevelSchema,
+  needsHuman: z.boolean(),
+  suggestedContentIds: z.array(z.string()),
+  keyFacts: z.array(KeyFactSchema),
+});
+export type TriageResponse = z.infer<typeof TriageResponseSchema>;
+
+export const CleanStoryRequestSchema = z.object({ text: z.string().trim().min(20).max(5000), locale: LocaleSchema });
+export type CleanStoryRequest = z.infer<typeof CleanStoryRequestSchema>;
+
+export const ModerateRequestSchema = z.object({ text: z.string().trim().min(1).max(1000), locale: LocaleSchema });
+export type ModerateRequest = z.infer<typeof ModerateRequestSchema>;
+
+export const ConversationViewSchema = z.object({
+  conversationId: Id.nullable(),
+  status: ConversationStatusSchema.nullable(),
+  riskLevel: RiskLevelSchema.nullable(),
+  messages: z.array(ChatMessageSchema),
+  /** Her own choices from the handoff, so her screen can show what was shared. */
+  shared: SharedFieldsSchema.nullable(),
+});
+export type ConversationView = z.infer<typeof ConversationViewSchema>;
+
+// ---------------------------------------------------------------------------
+// Live counselor (her side: /api/chat/messages; counselor side: owner B)
+// Both sides poll with PollMessagesQuery → PollMessagesResponse every 2 s and send with
+// SendMessageRequest → SendMessageResponse.
+// ---------------------------------------------------------------------------
+
+/**
+ * What a counselor may see about one conversation (safety rule 7). Build it only with
+ * counselorView() in lib/chat/server.ts, which applies her SharedFields.
+ */
+export const CounselorConversationSchema = z.object({
+  conversationId: Id,
+  /** Her generated handle, e.g. her-7c1a. Never anything else about her. */
+  handle: z.string(),
+  riskLevel: RiskLevelSchema,
+  /** Set when she opened the app with her duress PIN (silent alert). */
+  duressAlertAt: z.iso.datetime().nullable(),
+  status: ConversationStatusSchema,
+  facts: z.array(KeyFactSchema),
+  /** Echo's summary, only if she chose to share it. */
+  summary: z.string().nullable(),
+  /** Whether she shared her chat with Echo from before the handoff. */
+  transcriptShared: z.boolean(),
+  sharedAt: z.iso.datetime().nullable(),
+  lastActivityAt: z.iso.datetime(),
+});
+export type CounselorConversation = z.infer<typeof CounselorConversationSchema>;

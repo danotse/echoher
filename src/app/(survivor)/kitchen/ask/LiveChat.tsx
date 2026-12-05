@@ -1,0 +1,242 @@
+"use client";
+
+import { useQuery } from "@tanstack/react-query";
+import Link from "next/link";
+import { useTranslations } from "next-intl";
+import { useEffect, useRef, useState, type FormEvent } from "react";
+import { FailsafeScreen } from "@/components/safety";
+import { BackLink, Card, Eyebrow } from "@/components/ui";
+import { checkFailsafe } from "@/lib/ai/failsafe";
+import { pollMessages, sendToCounselor } from "@/lib/chat/client";
+import type { ChatMessage, SharedChoices } from "@/lib/contracts";
+import { useSpace } from "@/lib/crypto";
+import { cn } from "@/lib/utils";
+
+export const POLL_MS = 2000;
+
+/**
+ * Live counselor, her side (Counselor.dc.html). Polls every 2 s; shows only the part of the
+ * conversation from her handoff on, the facts she agreed to share, and her quick links.
+ */
+export function LiveChat({
+  conversationId,
+  shared,
+  sharedAt,
+  initialMessages,
+  onEnded,
+}: {
+  conversationId: string;
+  shared: SharedChoices | null;
+  /** When she asked for a person; earlier (Echo) messages are not repeated here. */
+  sharedAt: string | null;
+  initialMessages: ChatMessage[];
+  onEnded: () => void;
+}) {
+  const t = useTranslations("ask.live");
+  const tAsk = useTranslations("ask");
+  const common = useTranslations("common");
+  const { settings } = useSpace();
+  const [messages, setMessages] = useState<Map<number, ChatMessage>>(
+    () => new Map(initialMessages.map((m) => [m.id, m])),
+  );
+  const [pending, setPending] = useState<Array<{ key: string; body: string }>>([]);
+  const [draft, setDraft] = useState("");
+  const [sendFailed, setSendFailed] = useState(false);
+  const [failsafe, setFailsafe] = useState(false);
+  const lastId = useRef(Math.max(0, ...initialMessages.map((m) => m.id)));
+  const endRef = useRef<HTMLDivElement>(null);
+
+  const poll = useQuery({
+    queryKey: ["live-chat", conversationId],
+    queryFn: () => pollMessages(conversationId, lastId.current),
+    refetchInterval: POLL_MS,
+    refetchIntervalInBackground: false,
+    // Never cached on disk; quick exit clears this cache from memory (app/providers.tsx).
+    gcTime: 0,
+  });
+
+  useEffect(() => {
+    const fresh = poll.data?.messages ?? [];
+    if (fresh.length === 0) return;
+    lastId.current = Math.max(lastId.current, ...fresh.map((m) => m.id));
+    setMessages((current) => {
+      const next = new Map(current);
+      for (const m of fresh) next.set(m.id, m);
+      return next;
+    });
+  }, [poll.data]);
+
+  const status = poll.data?.status ?? "waiting";
+  const initial = poll.data?.counselorInitial ?? null;
+  const joined = status === "with_counselor" && initial !== null;
+
+  const visible = [...messages.values()]
+    .filter((m) => !sharedAt || m.createdAt >= sharedAt)
+    .sort((a, b) => a.id - b.id);
+
+  useEffect(() => {
+    endRef.current?.scrollIntoView({ block: "end", behavior: "smooth" });
+  }, [visible.length, pending.length, status]);
+
+  // Exit sits inside the 80px header here, as on the Echo screen.
+  useEffect(() => {
+    if (failsafe) return;
+    document.documentElement.style.setProperty("--exit-top", "20px");
+    return () => {
+      document.documentElement.style.removeProperty("--exit-top");
+    };
+  }, [failsafe]);
+
+  async function send(event: FormEvent) {
+    event.preventDefault();
+    const body = draft.trim();
+    if (!body) return;
+    setDraft("");
+    setSendFailed(false);
+    // The fail-safe still works with a person here: numbers first, instantly.
+    if (checkFailsafe(body).hit) setFailsafe(true);
+    const key = `p${Date.now()}`;
+    setPending((p) => [...p, { key, body }]);
+    const res = await sendToCounselor(conversationId, body);
+    setPending((p) => p.filter((x) => x.key !== key));
+    if (!res) {
+      setSendFailed(true);
+      setDraft(body);
+      return;
+    }
+    setMessages((current) => new Map(current).set(res.message.id, res.message));
+    if (res.crisis) setFailsafe(true);
+  }
+
+  if (failsafe) {
+    return <FailsafeScreen reason="keyword" onBack={() => setFailsafe(false)} onPerson={() => setFailsafe(false)} />;
+  }
+
+  // NOTE(design-conflict): "The elders' meeting" is marriage-specific (CLAUDE.md §1: one path
+  // among many, never the default), so it shows only if she chose "At home" or "forced marriage".
+  const showElders = settings?.situation === "home" || settings?.situation === "marriage";
+  const sharedChips = [
+    ...(shared?.facts ?? []),
+    ...(shared?.summary ? [t("summaryChip")] : []),
+    ...(shared?.transcript ? [t("transcriptChip")] : []),
+  ];
+
+  return (
+    <div className="mx-auto flex min-h-dvh w-full max-w-[430px] flex-col">
+      <header className="flex h-20 items-center gap-3 border-b border-line-strong px-[18px]">
+        <BackLink href="/kitchen" label={common("back")} />
+        {joined ? (
+          <span aria-hidden className="flex size-11 items-center justify-center rounded-full bg-green font-serif text-2xl text-on-accent">
+            {initial}
+          </span>
+        ) : (
+          <span aria-hidden className="size-11 rounded-full bg-orb-gradient shadow-orb" />
+        )}
+        <div>
+          <p className="text-[17px] font-medium leading-tight text-fg">
+            {joined ? t("counselor", { initial }) : tAsk("echo")}
+          </p>
+          <p className={cn("flex items-center gap-1.5 text-[14px]", joined ? "text-green" : "text-muted")}>
+            {joined ? <span aria-hidden className="size-1.5 rounded-full bg-green" /> : null}
+            {joined ? t("joined") : t("waiting")}
+          </p>
+        </div>
+      </header>
+
+      <main className="flex flex-1 flex-col gap-3.5 px-4 pb-4 pt-5">
+        <Card glow="accent">
+          <Eyebrow>{t("sharedEyebrow")}</Eyebrow>
+          {sharedChips.length > 0 ? (
+            <ul className="mt-3 flex flex-wrap gap-2">
+              {sharedChips.map((chip) => (
+                <li key={chip} className="rounded-full bg-sunken px-3 py-2 text-base text-fg">
+                  {chip}
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p className="mt-3 text-base text-fg">{t("nothingShared")}</p>
+          )}
+          <p className="mt-3 text-[15px] text-muted">{tAsk("consent.hidden")}</p>
+        </Card>
+
+        {!joined && status !== "closed" ? (
+          // TODO(design): no frame for the waiting state; built from the shared card style.
+          <Card glow="purple">
+            <p className="font-serif text-[24px] leading-tight text-fg">{t("waitingTitle")}</p>
+            <p className="mt-2 text-[15px] text-muted">{t("waitingBody")}</p>
+          </Card>
+        ) : null}
+
+        <ol aria-live="polite" className="flex flex-col gap-3.5">
+          {visible.map((m) => (
+            <li
+              key={m.id}
+              className={cn(
+                "max-w-[88%] whitespace-pre-wrap px-[18px] py-4 text-base leading-relaxed text-fg",
+                m.sender === "survivor"
+                  ? "self-end rounded-[28px] rounded-br-md bg-accent-soft"
+                  : "self-start rounded-[28px] rounded-bl-md bg-surface",
+              )}
+            >
+              {m.body}
+            </li>
+          ))}
+          {pending.map((p) => (
+            <li key={p.key} className="max-w-[88%] self-end rounded-[28px] rounded-br-md bg-accent-soft px-[18px] py-4 text-base text-fg opacity-60">
+              {p.body}
+            </li>
+          ))}
+        </ol>
+
+        {status === "closed" ? (
+          <Card>
+            <p className="font-serif text-[24px] leading-tight text-fg">{t("closedTitle")}</p>
+            <button type="button" onClick={onEnded} className="mt-3 text-base font-semibold text-accent-ink">
+              {t("talkAgain")}
+            </button>
+          </Card>
+        ) : null}
+        <div ref={endRef} />
+      </main>
+
+      {status !== "closed" ? (
+        <footer className="sticky bottom-0 bg-bg px-4 pb-5 pt-2">
+          <div className="mb-2.5 flex flex-wrap gap-2.5">
+            <Link href="/kitchen/plan" className="flex min-h-11 items-center rounded-full border border-border bg-hero px-4 text-base text-fg">
+              {t("safetyPlan")}
+            </Link>
+            {showElders ? (
+              <Link href="/kitchen/elders" className="flex min-h-11 items-center rounded-full border border-border bg-hero px-4 text-base text-fg">
+                {t("elders")}
+              </Link>
+            ) : null}
+          </div>
+          {sendFailed ? (
+            <p role="alert" className="mb-2 text-center text-[15px] text-accent-ink">
+              {t("sendFailed")}
+            </p>
+          ) : null}
+          <form onSubmit={send} className="flex items-center gap-2 rounded-full bg-surface p-1.5 pl-5">
+            <input
+              value={draft}
+              onChange={(e) => setDraft(e.target.value)}
+              placeholder={t("placeholder")}
+              aria-label={t("placeholder")}
+              maxLength={4000}
+              autoComplete="off"
+              className="min-w-0 flex-1 bg-transparent text-base text-fg placeholder:text-muted focus:outline-none"
+            />
+            <button
+              type="submit"
+              disabled={!draft.trim()}
+              className="h-11 shrink-0 rounded-full bg-accent-gradient px-5 text-base font-semibold text-on-accent disabled:opacity-60"
+            >
+              {tAsk("send")}
+            </button>
+          </form>
+        </footer>
+      ) : null}
+    </div>
+  );
+}

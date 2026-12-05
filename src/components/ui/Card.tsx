@@ -1,13 +1,14 @@
 import type { HTMLAttributes } from "react";
 import { cn } from "@/lib/utils";
 
-type Glow = "accent" | "purple" | "green" | "slate";
+type Glow = "accent" | "purple" | "green" | "slate" | "honey";
 
 const glowColor: Record<Glow, string> = {
   accent: "var(--color-accent-soft)",
   purple: "var(--color-purple-soft)",
   green: "var(--color-green-soft)",
   slate: "var(--color-slate-soft)",
+  honey: "var(--color-honey)",
 };
 
 type Props = HTMLAttributes<HTMLElement> & {

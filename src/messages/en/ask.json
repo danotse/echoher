@@ -1,3 +1,71 @@
 {
-  "title": "Talk"
+  "title": "Talk",
+  "echo": "Echo",
+  "listening": "listening",
+  "thinking": "thinking…",
+  "withPerson": "a person is joining",
+  "greeting": {
+    "morning": "Good morning.",
+    "afternoon": "Good afternoon.",
+    "evening": "Good evening."
+  },
+  "intro": "Say it your way. No names needed.",
+  "urgentEyebrow": "Marked urgent",
+  "urgentTitle": "A counselor can join now.",
+  "requestPerson": "Request a person",
+  "call7711": "Call 7711",
+  "safeForNow": "I'm safe for now",
+  "notSafe": "I'm not safe",
+  "placeholder": "Say whatever's on your mind…",
+  "send": "Send",
+  "waitingEyebrow": "A person is coming",
+  "waitingTitle": "A counselor will join this chat.",
+  "noRealNames": "You don't need to use real names.",
+  "reviewed": "Reviewed by {reviewer} · {date}",
+  "minor": {
+    "eyebrow": "For you",
+    "heading": "You deserve to be safe.",
+    "body": "Echo, our AI listener, is for women 18 and older. You can still talk to a real person, call 7711 for free, and read everything in this app.",
+    "person": "Talk to a person",
+    "lessons": "Read the lessons"
+  },
+  "offline": {
+    "eyebrow": "You're offline",
+    "heading": "Echo needs the internet.",
+    "body": "These numbers work without it."
+  },
+  "sessionLost": "We couldn't open your chats on this phone.",
+  "comeBack": "Come back with your words",
+  "error": "Something went wrong. Try again.",
+  "rateLimited": "Let's slow down a little. Try again in a few minutes.",
+  "consent": {
+    "eyebrow": "Before a person joins",
+    "heading": "Choose what the counselor sees.",
+    "body": "They see your anonymous name and how urgent this is. Everything else only if you choose it here.",
+    "factsLabel": "From your chat with Echo",
+    "noFacts": "Echo has nothing to share yet. You can tell the counselor yourself.",
+    "summary": "Echo's short summary",
+    "transcript": "Our chat so far",
+    "hidden": "Your name, phone and place stay hidden.",
+    "confirm": "Share and ask for a person",
+    "sending": "Asking for a person…",
+    "failed": "We couldn't reach a counselor. Please call 7711."
+  },
+  "live": {
+    "counselor": "Counselor {initial}.",
+    "joined": "trained counselor · joined",
+    "waiting": "a counselor is coming",
+    "sharedEyebrow": "Echo shared, with your OK",
+    "summaryChip": "Echo's summary",
+    "transcriptChip": "your chat with Echo",
+    "nothingShared": "You chose not to share anything yet.",
+    "waitingTitle": "A counselor will join this chat.",
+    "waitingBody": "Stay here, or leave and come back. Your chat will wait for you.",
+    "closedTitle": "This chat has ended.",
+    "talkAgain": "Talk to Echo again",
+    "placeholder": "Write to your counselor…",
+    "sendFailed": "Not sent. Check your connection and try again.",
+    "safetyPlan": "Safety plan",
+    "elders": "The elders' meeting"
+  }
 }

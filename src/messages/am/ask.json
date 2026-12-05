@@ -1,3 +1,71 @@
 {
-  "title": "እናውራ"
+  "title": "እናውራ",
+  "echo": "Echo",
+  "listening": "እያዳመጠ ነው",
+  "thinking": "እያሰበ ነው…",
+  "withPerson": "ሰው እየመጣ ነው",
+  "greeting": {
+    "morning": "እንደምን አደርሽ።",
+    "afternoon": "እንደምን ዋልሽ።",
+    "evening": "እንደምን አመሸሽ።"
+  },
+  "intro": "በራስሽ መንገድ ተናገሪ። ስም አያስፈልግም።",
+  "urgentEyebrow": "አስቸኳይ ተብሏል",
+  "urgentTitle": "አማካሪ አሁን ሊቀላቀል ይችላል።",
+  "requestPerson": "ሰው ጠይቂ",
+  "call7711": "7711 ደውዪ",
+  "safeForNow": "ለአሁን ደህና ነኝ",
+  "notSafe": "ደህና አይደለሁም",
+  "placeholder": "የተሰማሽን ሁሉ ተናገሪ…",
+  "send": "ላኪ",
+  "waitingEyebrow": "ሰው እየመጣ ነው",
+  "waitingTitle": "አማካሪ ይህን ውይይት ይቀላቀላል።",
+  "noRealNames": "እውነተኛ ስም መጠቀም አያስፈልግሽም።",
+  "reviewed": "የገመገመው፦ {reviewer} · {date}",
+  "minor": {
+    "eyebrow": "ለአንቺ",
+    "heading": "ደህንነትሽ ሊጠበቅ ይገባል።",
+    "body": "የAI አድማጫችን Echo ዕድሜያቸው 18 እና ከዚያ በላይ ለሆኑ ሴቶች ነው። አሁንም ከእውነተኛ ሰው ጋር ማውራት፣ 7711 በነፃ መደወል እና በዚህ መተግበሪያ ያለውን ሁሉ ማንበብ ትችያለሽ።",
+    "person": "ከሰው ጋር አውሪ",
+    "lessons": "ትምህርቶቹን አንብቢ"
+  },
+  "offline": {
+    "eyebrow": "ኢንተርኔት የለም",
+    "heading": "Echo ኢንተርኔት ያስፈልገዋል።",
+    "body": "እነዚህ ቁጥሮች ያለ ኢንተርኔት ይሰራሉ።"
+  },
+  "sessionLost": "በዚህ ስልክ ውይይቶችሽን መክፈት አልቻልንም።",
+  "comeBack": "በቃላትሽ ተመለሺ",
+  "error": "ችግር ተፈጥሯል። እንደገና ሞክሪ።",
+  "rateLimited": "ትንሽ እንረጋጋ። ከጥቂት ደቂቃዎች በኋላ እንደገና ሞክሪ።",
+  "consent": {
+    "eyebrow": "ሰው ከመቀላቀሉ በፊት",
+    "heading": "አማካሪው ምን እንደሚያይ ምረጪ።",
+    "body": "ስም-አልባ ስምሽንና ጉዳዩ ምን ያህል አስቸኳይ እንደሆነ ያያሉ። ሌላውን ሁሉ እዚህ ከመረጥሽ ብቻ።",
+    "factsLabel": "ከEcho ጋር ካደረግሽው ውይይት",
+    "noFacts": "Echo እስካሁን የሚያጋራው የለም። ለአማካሪው ራስሽ መናገር ትችያለሽ።",
+    "summary": "የEcho አጭር ማጠቃለያ",
+    "transcript": "እስካሁን ያደረግነው ውይይት",
+    "hidden": "ስምሽ፣ ስልክሽና ቦታሽ ተደብቀው ይቆያሉ።",
+    "confirm": "አጋሪና ሰው ጠይቂ",
+    "sending": "ሰው እየጠየቅን ነው…",
+    "failed": "አማካሪ ማግኘት አልቻልንም። እባክሽ 7711 ደውዪ።"
+  },
+  "live": {
+    "counselor": "አማካሪ {initial}.",
+    "joined": "የሰለጠነ አማካሪ · ተቀላቅሏል",
+    "waiting": "አማካሪ እየመጣ ነው",
+    "sharedEyebrow": "Echo ያጋራው፣ በፈቃድሽ",
+    "summaryChip": "የEcho ማጠቃለያ",
+    "transcriptChip": "ከEcho ጋር ያደረግሽው ውይይት",
+    "nothingShared": "እስካሁን ምንም ላለማጋራት መርጠሻል።",
+    "waitingTitle": "አማካሪ ይህን ውይይት ይቀላቀላል።",
+    "waitingBody": "እዚህ ቆዪ፣ ወይም ወጥተሽ ተመለሺ። ውይይትሽ ይጠብቅሻል።",
+    "closedTitle": "ይህ ውይይት አብቅቷል።",
+    "talkAgain": "ከEcho ጋር እንደገና አውሪ",
+    "placeholder": "ለአማካሪሽ ጻፊ…",
+    "sendFailed": "አልተላከም። ግንኙነትሽን አረጋግጠሽ እንደገና ሞክሪ።",
+    "safetyPlan": "የደህንነት እቅድ",
+    "elders": "የሽማግሌዎች ስብሰባ"
+  }
 }

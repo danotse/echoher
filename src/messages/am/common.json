@@ -28,5 +28,6 @@
   },
   "deleteDigit": "አጥፊ",
   "pinDots": "የገቡ የፒን አሃዞች",
-  "cancel": "ተይው"
+  "cancel": "ተይው",
+  "reviewedBy": "የገመገመው፦ {reviewer} · {date}"
 }

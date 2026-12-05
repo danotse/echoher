@@ -1,5 +1,5 @@
-import { Screen } from "@/components/Screen";
+import { AskScreen } from "./AskScreen";
 
 export default function Page() {
-  return <Screen ns="ask" backHref="/kitchen" />;
+  return <AskScreen />;
 }

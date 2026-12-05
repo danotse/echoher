@@ -40,6 +40,20 @@
   --color-honey: #fbefd0;
   --color-honey-ink: #8a6a12;
   --color-on-accent: #ffffff;
+  --color-line-strong: #e6e1da; /* chat header rule */
+
+  /* fail-safe hero (Failsafe.dc.html) and dark police card */
+  --color-danger-from: #cf5925;
+  --color-danger-via: #e6702f;
+  --color-danger-to: #f19d66;
+  --color-ink-card: #2d2a26;
+  --color-on-ink-muted: #cec6bc;
+  --color-on-ink-eyebrow: #f2c1a9;
+
+  /* Echo orb (Guide.dc.html) */
+  --color-orb-from: #f09360;
+  --color-orb-to: #e36a35;
+  --shadow-orb: 0 12px 24px -8px rgb(227 106 53 / 0.45);
 
   /* shape */
   --radius-card: 28px;
