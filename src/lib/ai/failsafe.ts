@@ -13,6 +13,7 @@ const ENGLISH = [
   "raped", "rape me", "forced me to have sex", "sexually assaulted",
   "bleeding", "locked me in", "locked in", "won't let me leave", "took my passport", "can't escape",
   "he is coming", "she is coming", "they are coming", "help me now", "in danger", "not safe",
+  "beat me", "beats me", "beating me", "he hit me", "hit me again", "punched me", "kicked me",
 ];
 
 // Ge'ez script Amharic.
@@ -24,6 +25,8 @@ const AMHARIC = [
   "ደፈረኝ", "ደፈሩኝ", "አስገድዶ", "ተደፈርኩ",
   "ደም እየፈሰሰኝ", "ደም እየፈሰሰ", "ቆለፈብኝ", "ዘግቶብኝ", "ፓስፖርቴን ወሰደ", "ማምለጥ አልችልም",
   "እየመጣ ነው", "አድኑኝ", "እርዱኝ", "ደህና አይደለሁም", "አደጋ ላይ ነኝ",
+  // physical violence (he beat / hit / kicked me)
+  "ደበደበኝ", "ደበደቡኝ", "ይደበድበኛል", "እየደበደበኝ", "መታኝ", "ይመታኛል", "ረገጠኝ",
 ];
 
 // Amharic written in Latin letters (common spellings; matched after normalising).
@@ -32,7 +35,7 @@ const AMHARIC_LATIN = [
   "rasen lateffa", "rasen latefa", "rasen ategfa", "rasen megdel", "memot efelgalehu", "mot efelgalehu", "lmot new",
   "bilawa", "shigut", "shiguT", "temenja", "gejera", "asid",
   "anekegn", "yanekegnal", "deferegn", "deferugn", "tedeferku", "asgeddo",
-  "dem eyefese", "kolefebign", "adinugn", "adnugn", "irdugn", "erdugn", "dehna aydelehum", "adega lay negn",
+  "dem eyefese", "kolefebign", "debedebegn", "yidebedibegnal", "metagn", "adinugn", "adnugn", "irdugn", "erdugn", "dehna aydelehum", "adega lay negn",
 ];
 
 // Afaan Oromo.
@@ -44,6 +47,7 @@ const OROMO = [
   "na gudeede", "gudeeddii", "humnaan na", "na gudeedan",
   "dhiigni", "dhiiga", "na cufe", "paaspoortii koo fudhate", "baqachuu hin danda'u",
   "na oolchaa", "na gargaaraa", "nagaa miti", "balaa keessa jira",
+  "na rukute", "na rukuta", "na reebe", "na reeba",
 ];
 
 const ALL = [...ENGLISH, ...AMHARIC, ...AMHARIC_LATIN, ...OROMO].map(normalize);

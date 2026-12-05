@@ -41,7 +41,8 @@ export function LiveChat({
   const locale = useLocale() as Locale;
   // Echo's reply while it streams in (before polling picks up the saved message).
   const [echoDraft, setEchoDraft] = useState<string | null>(null);
-  const [pending, setPending] = useState<Array<{ key: string; body: string }>>([]);
+  // Her message while it is being sent. `afterId` = newest message id when she sent it.
+  const [pending, setPending] = useState<Array<{ key: string; body: string; afterId: number }>>([]);
   const [draft, setDraft] = useState("");
   const [sendFailed, setSendFailed] = useState(false);
   const [failsafe, setFailsafe] = useState(false);
@@ -95,7 +96,8 @@ export function LiveChat({
     // The fail-safe still works with a person here: numbers first, instantly.
     if (checkFailsafe(body).hit) setFailsafe(true);
     const key = `p${Date.now()}`;
-    setPending((p) => [...p, { key, body }]);
+    const afterId = Math.max(0, ...store.current.keys());
+    setPending((p) => [...p, { key, body, afterId }]);
 
     // Until a counselor joins, Echo keeps her company (she is never left talking to silence).
     if (!joined) {
@@ -137,7 +139,7 @@ export function LiveChat({
 
   return (
     <div className="mx-auto flex min-h-dvh w-full max-w-[430px] flex-col">
-      <header className="flex h-20 items-center gap-3 border-b border-line-strong px-[18px]">
+      <header className="sticky top-0 z-40 flex h-20 items-center gap-3 border-b border-line-strong bg-bg px-[18px]">
         <BackLink href="/kitchen" label={common("back")} />
         {joined ? (
           <span aria-hidden className="flex size-11 items-center justify-center rounded-full bg-green font-serif text-2xl text-on-accent">
@@ -196,14 +198,16 @@ export function LiveChat({
               {m.body}
             </li>
           ))}
-          {pending.map((p) => (
+          {/* Once polling brings back her saved message, the "sending" copy disappears (no duplicate). */}
+          {pending.filter((p) => !visible.some((m) => m.sender === "survivor" && m.id > p.afterId)).map((p) => (
             <li key={p.key} className="max-w-[88%] self-end rounded-[28px] rounded-br-md bg-accent-soft px-[18px] py-4 text-base text-fg opacity-60">
               {p.body}
             </li>
           ))}
-          {echoDraft ? (
+          {echoDraft !== null ? (
             <li className="max-w-[88%] self-start whitespace-pre-wrap rounded-[28px] rounded-bl-md bg-surface px-[18px] py-4 text-base leading-relaxed text-fg">
-              {echoDraft}
+              {/* Replies in Amharic can take several seconds: show that Echo is answering. */}
+              {echoDraft || <span aria-label={tAsk("thinking")} className="tracking-[0.3em] text-muted">…</span>}
             </li>
           ) : null}
         </ol>
