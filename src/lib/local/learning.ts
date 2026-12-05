@@ -4,7 +4,7 @@ import Dexie, { liveQuery, type Table } from "dexie";
 import { useEffect, useState } from "react";
 import { z } from "zod";
 import { registerSensitiveState } from "@/components/safety/quick-exit";
-import { situationSchema, type Situation } from "@/content/schema";
+import { situationSchema } from "@/content/schema";
 import { useEncryption, type Sealed } from "@/lib/crypto";
 
 type Encryption = NonNullable<ReturnType<typeof useEncryption>>;

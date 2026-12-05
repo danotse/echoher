@@ -1,6 +1,7 @@
 "use client";
 
 import { useQuery } from "@tanstack/react-query";
+import { useEffect, useState } from "react";
 import type { JourneyId } from "@/content/schema";
 import { useSpace } from "@/lib/crypto";
 import { referralSnapshotSchema } from "@/lib/referral-summary";
@@ -10,6 +11,11 @@ export function useReferralStatus(journey: JourneyId) {
   const { settings, status } = useSpace();
   const { value, write } = usePrivateValue("c", referralSnapshotSchema);
   const handle = settings?.handle;
+  const [now, setNow] = useState(Date.now);
+  useEffect(() => {
+    const timer = window.setInterval(() => setNow(Date.now()), 5_000);
+    return () => window.clearInterval(timer);
+  }, []);
   const query = useQuery({
     queryKey: ["r", handle],
     enabled: status === "open" && Boolean(handle),
@@ -29,7 +35,7 @@ export function useReferralStatus(journey: JourneyId) {
   const matching = handle && snapshot?.handle === handle ? snapshot : undefined;
   const entry = matching?.journeys[journey];
   return {
-    status: entry && Date.parse(entry.expiresAt) > Date.now() ? entry.status : undefined,
+    status: entry && Date.parse(entry.expiresAt) > now ? entry.status : undefined,
     checkedAt: matching?.checkedAt,
     stale: query.isError || query.isPaused || (!query.data && Boolean(matching)),
   };
