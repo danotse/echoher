@@ -28,7 +28,7 @@ export function StoriesScreen() {
   const stories = query.data ?? [];
 
   return (
-    <ScreenColumn>
+    <ScreenColumn className="lg:max-w-[1040px]">
       <Card tone="hero" className="pb-8">
         <BackLink href="/kitchen" label={common("back")} />
         <Eyebrow className="mt-8">{t("eyebrow")}</Eyebrow>
@@ -73,7 +73,7 @@ export function StoriesScreen() {
       <ScreenFooter>
         <Link
           href="/kitchen/notes/new"
-          className="flex min-h-[52px] w-full items-center justify-center rounded-full bg-surface px-6 text-base font-semibold text-accent-ink"
+          className="flex min-h-[52px] w-full items-center justify-center rounded-full bg-surface px-6 text-base font-semibold text-accent-ink lg:w-auto lg:min-w-80"
         >
           {t("shareCta")}
         </Link>

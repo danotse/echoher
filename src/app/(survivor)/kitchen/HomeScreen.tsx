@@ -35,17 +35,17 @@ export function HomeScreen() {
   }
 
   return (
-    <ScreenColumn>
+    <ScreenColumn className="lg:grid lg:max-w-[1040px] lg:grid-cols-[minmax(0,1fr)_340px] lg:content-start lg:items-start">
       {/* Report abuse first: the most important action, one tap from Home. Right padding keeps
           the text clear of the fixed Exit control. TODO(design): not in Home.dc.html. */}
       <Link
         href="/kitchen/share/report"
-        className="flex min-h-[76px] flex-col justify-center rounded-card bg-accent-gradient py-3 pl-5 pr-28 text-on-accent"
+        className="flex min-h-[76px] flex-col justify-center rounded-card bg-accent-gradient py-3 pl-5 pr-28 text-on-accent lg:col-span-2"
       >
         <span className="font-serif text-[24px] leading-tight">{t("reportTop.title")}</span>
         <span className="mt-0.5 text-[14px] opacity-90">{t("reportTop.sub")}</span>
       </Link>
-      <Card tone="hero" className="pb-7">
+      <Card tone="hero" className="pb-7 lg:col-start-1">
         <p className="flex items-center gap-2.5 text-[15px] text-muted">
           <span aria-hidden className="size-2 rounded-full bg-green-dot" />
           {t("status")}
@@ -74,7 +74,7 @@ export function HomeScreen() {
         <p className="mt-4 text-[15px] leading-relaxed text-muted">{t(`situationNote.${choice ?? "none"}`)}</p>
       </Card>
 
-      <div className="grid grid-cols-2 gap-2.5 lg:gap-4">
+      <div className="grid grid-cols-2 gap-2.5 lg:col-start-1 lg:gap-4">
         {TILES.map((tile) => (
           <Link key={tile.href} href={tile.href} className="block">
             <Card glow={tile.glow} className="flex h-[111px] flex-col justify-between p-4 md:h-auto md:min-h-32 md:p-5" as="div">
@@ -85,7 +85,7 @@ export function HomeScreen() {
         ))}
       </div>
 
-      <div className="mt-1 flex items-center justify-between gap-3 rounded-card bg-surface py-3 pl-5 pr-3">
+      <div className="mt-1 flex items-center justify-between gap-3 rounded-card bg-surface py-3 pl-5 pr-3 lg:col-start-2 lg:row-span-2 lg:row-start-2 lg:mt-0">
         <div className="min-w-0">
           <p className="text-[17px] font-semibold text-fg">{t("danger")}</p>
           <p className="text-[14px] text-muted">{t("dangerSub")}</p>

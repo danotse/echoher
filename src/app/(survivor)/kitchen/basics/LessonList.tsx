@@ -29,8 +29,8 @@ export function LessonList() {
   const lessons = listLessons(locale, situation);
 
   return (
-    <ScreenColumn>
-      <Card tone="hero" className="rounded-[32px] pb-7">
+    <ScreenColumn className="lg:grid lg:max-w-[1040px] lg:grid-cols-2 lg:content-start lg:items-start">
+      <Card tone="hero" className="rounded-[32px] pb-7 lg:col-span-2">
         <LearningBack href="/kitchen" />
         <div className="mt-5 flex items-center justify-between gap-2">
           <Eyebrow>{t("eyebrow", { count: lessons.length })}</Eyebrow>
@@ -41,7 +41,7 @@ export function LessonList() {
         <h1 className="mt-2 font-serif text-[31px] leading-[1.08]">{t("headline", { language: languageNames[locale] })}</h1>
       </Card>
 
-      <Link href="/kitchen/taste" className={cn(learningHero, "flex items-center justify-between gap-3 rounded-tile px-[18px] py-4")}>
+      <Link href="/kitchen/taste" className={cn(learningHero, "flex items-center justify-between gap-3 rounded-tile px-[18px] py-4 lg:col-span-2")}>
         <div>
           <Eyebrow className="text-on-accent">{t("checkLabel", { count: listScenarios(locale, situation).length })}</Eyebrow>
           <span className="block font-serif text-[22px] leading-tight">{t("checkTitle")}</span>
@@ -49,7 +49,7 @@ export function LessonList() {
         <span className="text-2xl" aria-hidden>→</span>
       </Link>
 
-      <ol className="grid gap-3.5 lg:grid-cols-2 lg:gap-4">
+      <ol className="grid gap-3.5 lg:col-span-2 lg:grid-cols-2 lg:gap-4">
         {lessons.map((lesson, index) => {
           const color = styles[listLessons(locale).findIndex(({ id }) => id === lesson.id) % styles.length];
           const otherLocale = locale === "am" ? "en" : "am";
