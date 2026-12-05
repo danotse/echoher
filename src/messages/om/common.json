@@ -1,1 +1,10 @@
-{}
+{
+  "nav": {
+    "label": "Kutaalee",
+    "home": "Mana",
+    "talk": "Haasa'i",
+    "learn": "Baradhu",
+    "help": "Gargaarsa",
+    "safety": "Nageenya"
+  }
+}

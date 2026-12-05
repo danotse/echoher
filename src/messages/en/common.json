@@ -29,5 +29,18 @@
   "deleteDigit": "Delete",
   "pinDots": "PIN digits entered",
   "cancel": "Cancel",
-  "reviewedBy": "Reviewed by {reviewer} · {date}"
+  "reviewedBy": "Reviewed by {reviewer} · {date}",
+  "nav": {
+    "label": "Sections",
+    "home": "Home",
+    "talk": "Talk",
+    "learn": "Learn",
+    "help": "Help",
+    "safety": "Safety"
+  },
+  "safetyHub": {
+    "eyebrow": "Safety",
+    "heading": "Your private tools.",
+    "body": "Plans, evidence and savings stay encrypted on this phone. Only your PIN opens them."
+  }
 }

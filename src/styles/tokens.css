@@ -55,6 +55,7 @@
   --color-orb-from: #f09360;
   --color-orb-to: #e36a35;
   --shadow-orb: 0 12px 24px -8px rgb(227 106 53 / 0.45);
+  --shadow-nav: 0 14px 34px -14px rgb(45 42 38 / 0.22); /* bottom navigation (Home.dc.html) */
 
   /* shape */
   --radius-card: 28px;

@@ -41,5 +41,7 @@
   },
   "danger": "In danger right now?",
   "dangerSub": "Free · Amharic, Oromo, Tigrinya",
-  "call": "Call 7711"
+  "call": "Call 7711",
+  "moreSituations": "More…",
+  "fewerSituations": "Fewer"
 }

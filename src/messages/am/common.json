@@ -29,5 +29,18 @@
   "deleteDigit": "አጥፊ",
   "pinDots": "የገቡ የፒን አሃዞች",
   "cancel": "ተይው",
-  "reviewedBy": "የገመገመው፦ {reviewer} · {date}"
+  "reviewedBy": "የገመገመው፦ {reviewer} · {date}",
+  "nav": {
+    "label": "ክፍሎች",
+    "home": "መነሻ",
+    "talk": "አውሪ",
+    "learn": "ተማሪ",
+    "help": "እርዳታ",
+    "safety": "ደህንነት"
+  },
+  "safetyHub": {
+    "eyebrow": "ደህንነት",
+    "heading": "የግል መሳሪያዎችሽ።",
+    "body": "እቅዶች፣ ማስረጃዎችና ቁጠባ በዚህ ስልክ ላይ ተመስጥረው ይቀመጣሉ። የሚከፍታቸው ፒንሽ ብቻ ነው።"
+  }
 }

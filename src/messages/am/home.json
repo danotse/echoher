@@ -41,5 +41,7 @@
   },
   "danger": "አሁን አደጋ ላይ ነሽ?",
   "dangerSub": "ነፃ · አማርኛ፣ ኦሮምኛ፣ ትግርኛ",
-  "call": "7711 ደውዪ"
+  "call": "7711 ደውዪ",
+  "moreSituations": "ተጨማሪ…",
+  "fewerSituations": "ያነሰ"
 }

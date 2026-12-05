@@ -1,5 +1,6 @@
 "use client";
 
+import { SectionLinks } from "@/components/nav/SectionLinks";
 import Link from "next/link";
 import { useLocale, useTranslations } from "next-intl";
 import { SimulatedBadge } from "@/components/safety";
@@ -59,6 +60,7 @@ export default function Page() {
         );
       })}
 
+      <SectionLinks section="help" />
       <nav aria-label={t("title")} className="mt-auto flex flex-wrap justify-center gap-x-4 pt-2 text-sm font-semibold text-accent-ink">
         <Link className="flex min-h-11 items-center" href="/kitchen/places">{t("directory")}</Link>
         <Link className="flex min-h-11 items-center" href="/kitchen/steps">{t("journey")}</Link>
