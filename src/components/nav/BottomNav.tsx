@@ -20,7 +20,7 @@ export function BottomNav() {
     <>
       {/* Keeps the last content clear of the fixed bar. */}
       <div aria-hidden className="h-24 shrink-0" />
-      <nav aria-label={t("label")} className="fixed inset-x-0 bottom-5 z-40 mx-auto w-full max-w-[430px] px-4">
+      <nav aria-label={t("label")} className="fixed inset-x-0 bottom-5 z-40 mx-auto w-full max-w-[430px] px-4 md:max-w-[720px] md:px-6">
         <ul className="flex items-center justify-between rounded-full bg-surface p-2.5 shadow-nav">
           {TABS.map(({ section, href }) => {
             const current = section === active;

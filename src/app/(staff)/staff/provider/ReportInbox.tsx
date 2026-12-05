@@ -82,7 +82,7 @@ export function ReportInbox() {
         <Eyebrow tone="muted">{data ? t("eyebrow", { org: data.organization.name }) : t("title")}</Eyebrow>
         <h2 id="inbox-title" className="mt-1 font-serif text-3xl leading-tight">{t("title")}</h2>
       </div>
-      <div className="grid items-start gap-4 xl:grid-cols-[minmax(0,1fr)_minmax(24rem,0.75fr)]">
+      <div className="grid items-start gap-4 xl:grid-cols-[minmax(0,1fr)_minmax(24rem,0.75fr)] lg:grid-cols-[minmax(0,1fr)_minmax(18rem,0.75fr)]">
         <div className="grid gap-2.5">
           {data && data.items.length === 0 ? <Card className="rounded-tile"><p className="text-muted">{t("empty")}</p></Card> : null}
           {data?.items.map((item) => (

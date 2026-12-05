@@ -80,8 +80,8 @@ export function KenCalendar({ today, empty = false, onToday }: Props) {
   ];
 
   return (
-    <main className="mx-auto flex w-full max-w-[430px] flex-1 flex-col px-4 pb-6 pt-[30px]">
-      <header className="flex items-center justify-between px-2">
+    <main className="mx-auto flex w-full max-w-[430px] flex-1 flex-col px-4 pb-6 pt-[30px] md:max-w-[720px] md:px-6 lg:grid lg:max-w-6xl lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)] lg:content-start lg:gap-x-6">
+      <header className="flex items-center justify-between px-2 lg:col-span-2">
         <p className="text-[15px] text-muted">{t("appLabel")}</p>
         <div className="flex gap-2">
           <RoundButton aria-label={t("prevMonth")} onClick={() => step(-1)}>
@@ -93,10 +93,10 @@ export function KenCalendar({ today, empty = false, onToday }: Props) {
         </div>
       </header>
 
-      <h1 className="mt-6 px-2 font-serif text-5xl leading-none text-fg">
+      <h1 className="mt-6 px-2 font-serif text-5xl leading-none text-fg lg:col-start-1">
         {monthsGeez[view.month - 1]} {view.year}
       </h1>
-      <p className="mt-3 px-2 text-[15px] text-muted">
+      <p className="mt-3 px-2 text-[15px] text-muted lg:col-start-1">
         {t("subtitle", {
           ethMonth: months[view.month - 1],
           gregMonth,
@@ -104,7 +104,7 @@ export function KenCalendar({ today, empty = false, onToday }: Props) {
         })}
       </p>
 
-      <section className="mt-6 rounded-card bg-surface px-2 pb-5 pt-6">
+      <section className="mt-6 rounded-card bg-surface px-2 pb-5 pt-6 md:px-5 lg:col-start-1">
         <div className="grid grid-cols-7 text-center text-[13px] text-muted">
           {weekdays.map((w) => (
             <span key={w}>{w}</span>
@@ -112,7 +112,7 @@ export function KenCalendar({ today, empty = false, onToday }: Props) {
         </div>
         <div className="mt-2 grid grid-cols-7 text-center">
           {cells.map((day, i) => {
-            if (day === null) return <span key={`blank-${i}`} className="h-[52px]" />;
+            if (day === null) return <span key={`blank-${i}`} className="h-[52px] md:h-20" />;
             const isToday = isTodayMonth && day === today.day;
             const ev = empty ? undefined : eventOn(view.month, day);
             return (
@@ -121,7 +121,7 @@ export function KenCalendar({ today, empty = false, onToday }: Props) {
                 type="button"
                 onClick={isToday && !empty ? onToday : undefined}
                 aria-current={isToday ? "date" : undefined}
-                className="flex h-[52px] flex-col items-center justify-center"
+                className="flex h-[52px] flex-col items-center justify-center md:h-20"
               >
                 <span
                   className={cn(
@@ -140,7 +140,7 @@ export function KenCalendar({ today, empty = false, onToday }: Props) {
       </section>
 
       {!empty ? (
-        <section className="mt-7">
+        <section className="mt-7 lg:col-start-2 lg:row-start-2 lg:row-span-3 lg:self-start">
           <p className="px-2 text-[13px] font-medium uppercase tracking-[0.14em] text-muted">{t("comingUp")}</p>
           <div className="mt-3 flex items-center justify-between rounded-card bg-surface px-5 py-4">
             {next ? (

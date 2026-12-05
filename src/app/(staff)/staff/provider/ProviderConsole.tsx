@@ -149,7 +149,7 @@ export function ProviderConsole() {
   const service = visible && services.find((item) => item.id === visible.serviceId);
 
   return (
-    <div className="grid items-start gap-4 xl:grid-cols-[minmax(0,1fr)_minmax(21rem,0.65fr)]">
+    <div className="grid items-start gap-4 xl:grid-cols-[minmax(0,1fr)_minmax(21rem,0.65fr)] lg:grid-cols-[minmax(0,1fr)_minmax(18rem,0.75fr)]">
       <div className="grid gap-3">
         <Card className="rounded-tile">
           <form onSubmit={openCard} className="grid gap-2 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-end">

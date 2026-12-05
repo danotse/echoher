@@ -31,17 +31,17 @@ export function MyReportsScreen() {
   if (crisis) return <FailsafeScreen reason="keyword" onBack={() => setCrisis(false)} onPerson={() => setCrisis(false)} />;
 
   return (
-    <ScreenColumn>
-      <Card tone="hero" className="pb-8">
+    <ScreenColumn className="lg:grid lg:grid-cols-2 lg:content-start lg:items-start">
+      <Card tone="hero" className="pb-8 lg:col-span-2">
         <BackLink href="/kitchen" label={common("back")} />
         <Eyebrow className="mt-8">{t("eyebrow")}</Eyebrow>
         <h1 className="mt-3 font-serif text-[32px] leading-[1.1] text-fg">{t("heading")}</h1>
         <p className="mt-4 text-base text-muted">{t("note")}</p>
       </Card>
 
-      {query.isError ? <p className="px-1 text-[15px] text-muted">{t("offline")}</p> : null}
+      {query.isError ? <p className="px-1 text-[15px] text-muted lg:col-span-2">{t("offline")}</p> : null}
       {query.isSuccess && reports.length === 0 ? (
-        <Card>
+        <Card className="lg:col-span-2">
           <p className="text-base text-fg">{t("empty")}</p>
           <Link href="/kitchen/share/report" className="mt-3 inline-block text-base font-semibold text-accent-ink">{t("newReport")}</Link>
         </Card>

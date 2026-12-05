@@ -203,9 +203,9 @@ function Chat({ handle, kept }: { handle: string; kept: boolean }) {
   }
 
   return (
-    <div className="mx-auto flex min-h-dvh w-full max-w-[430px] flex-col">
+    <div className="mx-auto flex min-h-dvh w-full max-w-[430px] flex-col md:max-w-[720px]">
       {/* Sticky, so the Exit control always sits on the header, never over her messages. */}
-      <header className="sticky top-0 z-40 flex h-20 items-center gap-3 border-b border-line-strong bg-bg px-[18px]">
+      <header className="sticky top-0 z-40 flex h-20 items-center gap-3 border-b border-line-strong bg-bg px-[18px] md:px-6">
         <BackLink href="/kitchen" label={t("echo")} />
         <span aria-hidden className="size-11 rounded-full bg-orb-gradient shadow-orb" />
         <div>
@@ -271,7 +271,7 @@ function Chat({ handle, kept }: { handle: string; kept: boolean }) {
       </main>
 
       {phase === "ready" ? (
-        <footer className="sticky bottom-0 bg-bg px-4 pb-5 pt-2">
+        <footer className="sticky bottom-0 bg-bg px-4 pb-5 pt-2 md:px-6">
           <div className="mb-2.5 flex gap-2.5">
             <button
               type="button"
@@ -303,7 +303,7 @@ function Chat({ handle, kept }: { handle: string; kept: boolean }) {
               aria-label={t("placeholder")}
               maxLength={4000}
               autoComplete="off"
-              className="min-w-0 flex-1 bg-transparent text-base text-fg placeholder:text-muted focus:outline-none"
+              className="min-w-0 flex-1 bg-transparent text-base text-fg placeholder:text-muted focus:outline-none md:focus-visible:outline-2 md:focus-visible:outline-offset-2 md:focus-visible:outline-accent-ink"
             />
             <button
               type="submit"

@@ -43,7 +43,7 @@ export function JourneyScreen() {
   return (
     <ScreenColumn>
       <SupportHeading eyebrow={t("eyebrow")} title={content?.title ?? t("title")} tone="purple" />
-      <div role="group" aria-label={t("tabs")} className="flex gap-2 overflow-x-auto p-0.5">
+      <div role="group" aria-label={t("tabs")} className="flex gap-2 overflow-x-auto p-0.5 md:flex-wrap md:overflow-visible">
         {available.map((id) => (
           <ChoicePill key={id} selected={current === id} onClick={() => setSelected(id)}>{t(`paths.${id}`)}</ChoicePill>
         ))}

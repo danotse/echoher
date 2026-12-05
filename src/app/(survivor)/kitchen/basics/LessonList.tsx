@@ -49,7 +49,7 @@ export function LessonList() {
         <span className="text-2xl" aria-hidden>→</span>
       </Link>
 
-      <ol className="grid gap-3.5">
+      <ol className="grid gap-3.5 lg:grid-cols-2 lg:gap-4">
         {lessons.map((lesson, index) => {
           const color = styles[listLessons(locale).findIndex(({ id }) => id === lesson.id) % styles.length];
           const otherLocale = locale === "am" ? "en" : "am";
@@ -57,8 +57,8 @@ export function LessonList() {
           const state = progress?.[lesson.id];
           return (
             <li key={lesson.id}>
-              <Link href={`/kitchen/basics/${lesson.id}`} className="block rounded-card">
-                <Card as="div" glow={color.glow} className="px-[18px] py-3">
+              <Link href={`/kitchen/basics/${lesson.id}`} className="block rounded-card lg:h-full">
+                <Card as="div" glow={color.glow} className="px-[18px] py-3 lg:h-full">
                   <div className="flex min-h-[68px] items-center gap-3.5">
                     <span aria-hidden className={cn("flex size-10 shrink-0 items-center justify-center rounded-full font-serif text-xl", color.ink, color.badge)}>{index + 1}</span>
                     <div className="min-w-0 flex-1">
